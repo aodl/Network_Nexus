@@ -1,0 +1,105 @@
+import { jsonWithin } from './composition.js';
+
+export const protocol = 'network-nexus/0.1';
+
+function canisterLabel(label) {
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz234567';
+  const compact = label.replaceAll('-', '');
+  if (!/^[a-z2-7]{8,53}$/.test(compact) || compact.match(/.{1,5}/g).join('-') !== label) return false;
+  const bytes = [];
+  let bits = 0, carry = 0;
+  for (const char of compact) {
+    carry = (carry << 5) | alphabet.indexOf(char);
+    bits += 5;
+    if (bits >= 8) {
+      bits -= 8;
+      bytes.push((carry >>> bits) & 255);
+    }
+  }
+  if (bits >= 5 || (carry & ((1 << bits) - 1)) || bytes.length < 5 || bytes.length > 33) return false;
+  let crc = -1;
+  for (const byte of bytes.slice(4)) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  const claimed = bytes.slice(0, 4).reduce((value, byte) => (value << 8) | byte, 0);
+  return (crc ^ -1) === claimed && bytes.at(-1) === 1;
+}
+
+export function validateEmbed(origin, path, { local = false } = {}) {
+  const url = new URL(origin);
+  const host = /^([a-z2-7-]+)\.icp\.net$/.exec(url.hostname);
+  const validHost = host && canisterLabel(host[1]) && url.protocol === 'https:' && !url.port;
+  const loopback = local && (url.hostname === '127.0.0.1' || /^[a-z0-9-]+\.localhost$/.test(url.hostname))
+    && url.protocol === 'http:' && !!url.port;
+  if ((!validHost && !loopback) || url.origin !== origin || !/^\/[a-zA-Z0-9][\w/.-]*$/.test(path)) {
+    throw new Error('Invalid widget origin or embed path.');
+  }
+  const entry = new URL(path, origin);
+  if (entry.pathname !== path) throw new Error('Invalid widget embed path.');
+  return entry;
+}
+
+export function mountFrame({ iframe, entry, instance, connect, change, status, local = false }) {
+  const url = validateEmbed(entry.origin, entry.pathname, { local });
+  if (entry.href !== url.href || location.origin === url.origin) throw new Error('Widget requires a separate exact origin.');
+  let session, channel, timer, poll, input;
+  const reset = () => {
+    channel?.close();
+    channel = undefined;
+    clearTimeout(timer);
+    clearInterval(poll);
+  };
+  const sender = (type, value) => channel?.postMessage({ protocol, session, instance, type, ...value });
+  const reload = () => {
+    reset();
+    input = connect();
+    session = crypto.randomUUID();
+    status('Waiting for widget');
+    const hello = () => iframe.contentWindow.postMessage({ protocol, type: 'hello', session, instance }, url.origin);
+    timer = setTimeout(() => {
+      clearInterval(poll);
+      session = undefined;
+      status('Widget did not respond');
+    }, 6500);
+    poll = setInterval(hello, 200);
+    hello();
+  };
+  function handshake(event) {
+    const data = event.data;
+    if (!session || event.source !== iframe.contentWindow || event.origin !== url.origin || !jsonWithin(data, 4096)
+        || data?.protocol !== protocol || data.type !== 'ready' || data.session !== session || data.instance !== instance
+        || channel) return;
+    reset();
+    const { port1, port2 } = new MessageChannel();
+    const liveSession = session;
+    channel = port1;
+    port1.onmessage = frameEvent => {
+      const message = frameEvent.data;
+      if (liveSession !== session || !jsonWithin(message) || message.protocol !== protocol || message.session !== liveSession
+          || message.instance !== instance || message.generation !== input.generation) return;
+      if (message.type === 'outputs.replace') change(message);
+    };
+    iframe.contentWindow.postMessage({ protocol, type: 'channel', session, instance }, url.origin, [port2]);
+    status('Connected');
+    sender('configure', input);
+  }
+  window.addEventListener('message', handshake);
+  iframe.addEventListener('load', reload);
+  iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+  iframe.referrerPolicy = 'no-referrer';
+  iframe.src = url.href;
+  return {
+    configure(snapshot) {
+      input = snapshot;
+      sender('configure', input);
+    },
+    dispose() {
+      reset();
+      session = undefined;
+      window.removeEventListener('message', handshake);
+      iframe.removeEventListener('load', reload);
+      iframe.remove();
+    },
+  };
+}

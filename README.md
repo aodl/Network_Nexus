@@ -1,0 +1,17 @@
+# Network Nexus
+
+Network Nexus is a generic workspace host for independently hosted widgets. It manages dashboards, views, declared ports, widget relationships, configuration, layout and persistence. A view can declare any number of typed inputs within its size limit, including zero. The host matches profile identifiers and major versions. The widgets supply and interpret the values.
+
+## Local proof
+
+`npm test` checks profile compatibility, directed bindings, separate input states, stale outputs, bounded origin parsing and revision conflicts. The runtime has no third-party JavaScript dependencies.
+
+`node fixtures/serve.mjs` starts a disposable host and three test widget origins bound to loopback. Open the printed URL and press Ctrl+C after trying the workspace. Edit the view's palette input as JSON, choose a layout, duplicate a view and save. The first view starts with blue and the second starts with red. A Palette producer sends a typed finite list to a Palette observer. An empty list remains a ready empty selection. The Silent widget exercises host-owned retry and removal. The example profile deliberately sits outside IC Widgets.
+
+`node fixtures/browser.mjs` starts and stops the same disposable origins automatically and runs the end-to-end check using prepared Playwright and Chromium. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` if these tools are available outside the repository. The browser rejects all requests off those four fixture origins.
+
+## Draft boundary
+
+A trusted catalogue maps each definition to a pinned origin and embed path. A frame has its own origin, validates the host, and negotiates a new session with a dedicated browser message channel. The host requires the expected frame window and exact origin and accepts only live generation and sequence values. Typed output is transient and routes only along declared bindings in the selected view. An empty value, an unbound input, pending evidence and unavailable evidence stay distinct. The store persists deliberate view inputs and widget settings as a bounded versioned document. A revision conflict leaves the edited copy available for export.
+
+The deployment architecture requires certified immutable canister assets, browser-native dependencies and IC protocol transport. Local fixture origins are development tooling. Before publishing the host, verify the certified embed headers and independently installed IC Widgets adapter frontends through the real gateway. Descriptor discovery and attention are later slices. This proof does not request or require production canisters, remote storage or an off-chain runtime process.

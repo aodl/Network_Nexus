@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { provision } from './serve.mjs';
+
+const servers = await provision();
+let browser;
+try {
+  const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ['--no-sandbox'] });
+  const page = await browser.newPage({ viewport: { width: 960, height: 800 } });
+  const rejected = [], errors = [];
+  await page.route('**/*', route => {
+    if (servers.origins.includes(new URL(route.request().url()).origin)) return route.continue();
+    rejected.push(route.request().url());
+    return route.abort();
+  });
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(8000);
+  await page.goto(servers.host);
+  const observation = page.frameLocator('iframe[title="Palette observer"]').locator('#result');
+  const see = text => observation.getByText(text, { exact: true }).waitFor();
+  try { await see('Received 1 swatches · blue'); } catch (error) {
+    console.log({ rejected, errors, body: await page.locator('body').innerText(),
+      frames: await Promise.all(page.frames().slice(1).map(async frame => [frame.url(), await frame.locator('body').innerText()])) });
+    throw error;
+  }
+  await page.getByRole('button', { name: 'Second view' }).click();
+  await see('Received 1 swatches · red');
+  const change = async values => {
+    await page.getByRole('textbox', { name: 'palette' }).fill(JSON.stringify(values));
+    await page.getByRole('button', { name: 'Apply palette' }).click();
+  };
+  await change(['slow']);
+  await change([]);
+  await see('Received 0 swatches ·');
+  await page.getByRole('button', { name: 'First view' }).click();
+  await see('Received 1 swatches · blue');
+  await page.getByRole('button', { name: 'Save dashboard' }).click();
+  await page.getByText('Dashboard saved in this browser.').waitFor();
+  await page.reload();
+  await page.getByRole('button', { name: 'Second view' }).click();
+  await see('Received 0 swatches ·');
+  await page.getByLabel('Add widget').selectOption('silent');
+  const silent = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Silent widget' }) });
+  await silent.getByText('Widget did not respond').waitFor();
+  await silent.getByText('Widget settings').click();
+  await silent.getByRole('button', { name: 'Remove widget' }).click();
+  assert.equal(await silent.count(), 0);
+  assert.deepEqual(rejected, []);
+  assert.deepEqual(errors, []);
+  console.log('Verified separate widget origins, two isolated views, replaced inputs, empty scope, browser save and recovery. External requests: 0.');
+} finally {
+  await browser?.close();
+  await servers.close();
+}

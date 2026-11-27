@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createView, validateView } from '../web/composition.js';
+import { dashboards } from '../web/storage.js';
+import { validateEmbed } from '../web/bridge.js';
+
+const profile = { id: 'urn:example:palette', major: 1 };
+const config = { version: 1, value: {} };
+const rows = (id, inputs, outputs) => ({ id, title: id, definition: id, configuration: config,
+  inputs: inputs.map(id => ({ id, profile })), outputs: outputs.map(id => ({ id, profile })) });
+const bind = (source, port, target) => ({ from: { widget: source, port }, to: { widget: target, port } });
+const view = () => ({ id: 'one', title: 'One', layout: 'two-column', inputs: [{ id: 'pick', profile }],
+  widgets: [rows('producer', ['input'], ['color']), rows('consumer', ['color'], [])],
+  bindings: [{ from: { input: 'pick' }, to: { widget: 'producer', port: 'input' } }, bind('producer', 'color', 'consumer')] });
+
+test('a finite ready-empty output differs from pending and stale results stay superseded', () => {
+  const delivered = new Map();
+  const live = createView(view(), (id, data) => delivered.set(id, data));
+  assert.deepEqual(delivered.get('consumer').values.color, { kind: 'waiting' });
+  live.setInput('pick', 'first');
+  const first = live.snapshot('producer').generation;
+  const publication = { generation: first, sequence: 1, values: { color: { kind: 'ready', profile, revision: 'a', value: [] } } };
+  assert.ok(live.publish('producer', publication));
+  assert.deepEqual(delivered.get('consumer').values.color.value, []);
+  assert.equal(live.publish('producer', publication), false);
+  live.setInput('pick', 'second');
+  assert.deepEqual(delivered.get('consumer').values.color, { kind: 'waiting' });
+  assert.equal(live.publish('producer', { ...publication, sequence: 6 }), false);
+  const generation = live.reconnect('producer').generation;
+  assert.ok(generation > first);
+  assert.ok(live.publish('producer', { generation, sequence: 1, values: { color: { kind: 'unavailable', reason: 'test', retryable: true } } }));
+  assert.equal(delivered.get('consumer').values.color.kind, 'unavailable');
+  assert.equal(Object.keys(live.document()).includes('outputs'), false);
+});
+
+test('validates ports by profile, permits zero anchors, and rejects incompatible, duplicate and cyclic connections', () => {
+  const local = view();
+  assert.doesNotThrow(() => validateView({ ...local, inputs: [], bindings: local.bindings.slice(1) }));
+  assert.throws(() => validateView({ ...local, bindings: [...local.bindings, local.bindings[1]] }), /duplicate binding/);
+  const branch = view();
+  branch.widgets[1].inputs[0] = { id: 'color', profile: { ...profile, major: 2 } };
+  assert.throws(() => validateView(branch), /Invalid or duplicate binding/);
+  const cycle = { ...local, inputs: [], widgets: [rows('producer', ['color'], ['color']), rows('consumer', ['color'], ['color'])],
+    bindings: [bind('producer', 'color', 'consumer'), bind('consumer', 'color', 'producer')] };
+  assert.throws(() => validateView(cycle), /acyclic/);
+});
+
+test('browser persistence protects a newer revision and saves view inputs without runtime output', async () => {
+  const storage = new Map();
+  const store = dashboards({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+    { request: async (_, work) => work() });
+  const initial = { version: 1, id: 'guest', title: 'Guest', revision: 0, views: [view()] };
+  const latest = await store.save(initial);
+  assert.equal(latest.revision, 1);
+  assert.equal(store.load('guest').views[0].id, 'one');
+  await assert.rejects(store.save(initial), /newer dashboard/);
+});
+
+test('frame validation rejects arbitrary, raw and unchecked redirect destinations', () => {
+  for (const [origin, path] of [
+    ['https://foreign.example', '/embed'], ['https://raw.icp.net', '/embed'],
+    ['http://127.0.0.1:8090', '//127.0.0.1:8091/embed'], ['http://127.0.0.1:8090', '/a/../embed'],
+    ['https://name:secret@a.icp.net', '/embed'],
+  ]) assert.throws(() => validateEmbed(origin, path, { local: true }), /Invalid/);
+  assert.equal(validateEmbed('https://s45ab-wiaaa-aaaar-qcifq-cai.icp.net', '/embed').pathname, '/embed');
+  assert.throws(() => validateEmbed('https://t45ab-wiaaa-aaaar-qcifq-cai.icp.net', '/embed'), /Invalid/);
+  assert.equal(validateEmbed('http://127.0.0.1:8090', '/embed', { local: true }).pathname, '/embed');
+});
