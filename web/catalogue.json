@@ -1,0 +1,12 @@
+{
+  "widgets": [],
+  "dashboard": {
+    "version": 1,
+    "id": "guest",
+    "title": "Guest dashboard",
+    "revision": 0,
+    "views": [
+      { "id": "home", "title": "Home", "layout": "stack", "inputs": [], "widgets": [], "bindings": [] }
+    ]
+  }
+}

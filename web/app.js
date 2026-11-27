@@ -95,7 +95,7 @@ function card(row) {
       const spec = catalogue.get(row.definition);
       const entry = validateEmbed(spec.origin, spec.path, { local });
       const iframe = Object.assign(element('iframe'), { title: row.title });
-      const frame = mountFrame({ iframe, entry, instance: row.id, local,
+      const frame = mountFrame({ iframe, entry, instance: row.id, local, downloads: spec.downloads === true,
         connect: () => current.reconnect(row.id),
         change: output => current.publish(row.id, output),
         status: label => { status.textContent = label; },

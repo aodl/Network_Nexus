@@ -40,7 +40,7 @@ export function validateEmbed(origin, path, { local = false } = {}) {
   return entry;
 }
 
-export function mountFrame({ iframe, entry, instance, connect, change, status, local = false }) {
+export function mountFrame({ iframe, entry, instance, connect, change, status, local = false, downloads = false }) {
   const url = validateEmbed(entry.origin, entry.pathname, { local });
   if (entry.href !== url.href || location.origin === url.origin) throw new Error('Widget requires a separate exact origin.');
   let session, channel, timer, poll, input;
@@ -86,7 +86,7 @@ export function mountFrame({ iframe, entry, instance, connect, change, status, l
   }
   window.addEventListener('message', handshake);
   iframe.addEventListener('load', reload);
-  iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+  iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin' + (downloads ? ' allow-downloads' : ''));
   iframe.referrerPolicy = 'no-referrer';
   iframe.src = url.href;
   return {
