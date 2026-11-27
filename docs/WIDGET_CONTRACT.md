@@ -1,0 +1,27 @@
+# Implemented widget contract
+
+Network Nexus implements `network-nexus/0.1`. The host routes opaque JSON using declared ports and exact profile matches. The vocabulary for membership, geography, and metrics belongs to the IC Widgets adapters.
+
+## Catalogue and view documents
+
+A bundled catalogue has `widgets` and a default `dashboard`. Each descriptor supplies `definition`, `title`, exact `origin`, `path`, default `configuration: {version, value}`, and input and output port arrays. A port is `{id, profile: {id, major}}`. A descriptor may explicitly allow downloads. The host validates the certified IC origin, scopes local HTTP origins to the rehearsal, and uses the declared origin and path for frame loading. This revision uses a bundled catalogue.
+
+A dashboard has `version: 1`, `id`, `title`, `revision` and `views`. A view has `id`, `title`, `layout` (`stack` or `two-column`), typed `inputs`, widget instances and `bindings`. A binding routes from `{input}` or `{widget, port}` to `{widget, port}`. Each target port has at most one source. Bindings must match profile ID and major version and be acyclic. Configured inputs can contain bounded intentional values. Browser storage saves configuration, inputs and bindings. It leaves evidence and session handles transient.
+
+## Transport
+
+| Message | Transport | Fields in addition to `protocol`, `type`, `session`, `instance` |
+| --- | --- | --- |
+| `hello` | Host to frame window | Fresh session on each load |
+| `ready` | Frame to host window | Matching session from the expected window and exact origin |
+| `channel` | Host to frame window | One transferred `MessagePort` |
+| `configure` | Host to widget port | `generation`, `configuration`, and complete `values` |
+| `outputs.replace` | Widget to host port | `generation`, increasing `sequence`, and complete output `values` |
+
+The host invalidates outputs when the accepted input set changes or a frame reconnects. It discards stale generations and non-increasing sequences. Messages are bounded to 128 KiB of JSON, with a 4 KiB handshake limit at the host. A widget validates its profile payload before use. Transferring a value grants no signing authority.
+
+A value state is `unbound`, `waiting`, `loading`, `unavailable` or `ready`. Ready includes `profile`, `revision` and `value`. An empty ready collection remains empty. It never requests an implicit subnet-wide query.
+
+## IC Widgets example
+
+The composed example catalogue, scope definitions and certified browser proof live with the domain-specific widgets. Both the existing-subnet and proposal-review views bind one producer to the same independent IC Node Map and Performance implementations. No domain-specific code is needed in this repository. [Example catalogue](https://github.com/aodl/IC_Widgets/blob/codex/reusable-node-map/docs/composed-view/catalogue.example.json) · [Rehearsal](https://github.com/aodl/IC_Widgets/blob/codex/reusable-node-map/docs/COMPOSED_VIEWS.md)
