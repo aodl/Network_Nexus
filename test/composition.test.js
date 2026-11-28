@@ -50,9 +50,11 @@ test('browser persistence protects a newer revision and saves view inputs withou
   const store = dashboards({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     { request: async (_, work) => work() });
   const initial = { version: 1, id: 'guest', title: 'Guest', revision: 0, views: [view()] };
+  initial.views[0].columns = 3;
   const latest = await store.save(initial);
   assert.equal(latest.revision, 1);
   assert.equal(store.load('guest').views[0].id, 'one');
+  assert.equal(store.load('guest').views[0].columns, 3);
   await assert.rejects(store.save(initial), /newer dashboard/);
 });
 

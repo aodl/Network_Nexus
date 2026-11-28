@@ -9,9 +9,9 @@ export function parseDashboard(value) {
       || new Set(value.views.map(view => view.id)).size !== value.views.length) throw new Error('Invalid dashboard.');
   const views = value.views.map(view => {
     validateView(view);
-    const { id, title, layout, inputs, widgets, bindings } = view;
+    const { id, title, layout, columns, inputs, widgets, bindings } = view;
     const port = ({ id, profile }) => ({ id, profile: { id: profile.id, major: profile.major } });
-    return { id, title, layout, inputs: inputs.map(input => ({
+    return { id, title, layout, ...(columns === 3 && { columns }), inputs: inputs.map(input => ({
       ...port(input), ...(Object.hasOwn(input, 'value') ? { value: input.value } : {}),
     })), widgets: widgets.map(widget => ({
       id: widget.id, title: widget.title, definition: widget.definition,
