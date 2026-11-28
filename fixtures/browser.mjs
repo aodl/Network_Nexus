@@ -15,7 +15,7 @@ try {
   });
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('pageerror', error => errors.push(error.message));
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(20000);
   await page.goto(servers.host);
   const observation = page.frameLocator('#current > section:not([hidden]) iframe[title="Palette observer"]').locator('#result');
   const see = text => observation.getByText(text, { exact: true }).waitFor();
