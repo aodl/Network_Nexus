@@ -17,6 +17,7 @@ function button(label, handler) {
 function select(label, options, value, handler) {
   const input = element('select', ...options.map(([key, label]) => Object.assign(element('option', label), { value: key })));
   input.value = value;
+  input.setAttribute('aria-label', label);
   input.addEventListener('change', () => handler(input.value));
   return element('label', label, input);
 }
