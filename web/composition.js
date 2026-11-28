@@ -42,7 +42,7 @@ function widgetSpec(row) {
 }
 
 export function validateView(view) {
-  if (!jsonWithin(view) || !identifier(view.id) || !text(view.title) || !['stack', 'two-column'].includes(view.layout)
+  if (!jsonWithin(view) || !identifier(view.id) || !text(view.title) || !['stack', 'two-column', 'three-column'].includes(view.layout)
       || !Array.isArray(view.widgets) || view.widgets.length > 16 || !Array.isArray(view.bindings) || view.bindings.length > 96) {
     throw new Error('Invalid view document.');
   }
@@ -100,10 +100,19 @@ function validValue(value, expected) {
  * input values and widget configuration. Accepted outputs live in this instance.
  */
 export function createView(document, deliver) {
-  const definition = copy(document);
-  const { widgets, bindings, order } = validateView(definition);
-  const inputs = new Map(definition.inputs.map(row => [row.id, row]));
-  const running = new Map(order.map(id => [id, { generation: 0, sequence: 0, outputs: {} }]));
+  let definition, widgets, bindings, order, inputs;
+  const running = new Map();
+  let generation = 0;
+
+  function reconcile(document) {
+    const next = copy(document);
+    ({ widgets, bindings, order } = validateView(next));
+    definition = next;
+    inputs = new Map(next.inputs.map(row => [row.id, row]));
+    for (const id of running.keys()) if (!widgets.has(id)) running.delete(id);
+    for (const id of order) if (!running.has(id)) running.set(id, { outputs: {}, sequence: 0 });
+    refresh();
+  }
 
   function refresh() {
     for (const id of order) {
@@ -119,11 +128,15 @@ export function createView(document, deliver) {
         return [name, Object.hasOwn(input, 'value')
           ? { kind: 'ready', profile: input.profile, value: input.value, revision: String(input.revision ?? 0) } : waiting];
       }));
-      if (same(instance.values, values)) continue;
+      const row = definition.widgets.find(row => row.id === id);
+      const semantics = [row.definition, row.inputs, row.outputs, row.configuration,
+        [...widgets.get(id).inputs.keys()].map(name => bindings.get(id + '/' + name))];
+      if (same(instance.values, values) && same(instance.semantics, semantics)) continue;
+      instance.semantics = semantics;
       instance.values = values;
       instance.outputs = {};
       instance.sequence = 0;
-      instance.generation++;
+      instance.generation = ++generation;
       deliver(id, snapshot(id));
     }
   }
@@ -146,7 +159,7 @@ export function createView(document, deliver) {
 
   function reconnect(id) {
     const instance = running.get(id);
-    instance.generation++;
+    instance.generation = ++generation;
     instance.sequence = 0;
     instance.outputs = {};
     refresh();
@@ -168,6 +181,6 @@ export function createView(document, deliver) {
     return true;
   }
 
-  refresh();
-  return { snapshot, setInput, reconnect, publish, document: () => copy(definition) };
+  reconcile(document);
+  return { snapshot, setInput, reconnect, publish, reconcile, document: () => copy(definition) };
 }

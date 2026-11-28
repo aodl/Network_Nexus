@@ -6,7 +6,7 @@ Network Nexus is a generic workspace host for independently hosted widgets. It m
 
 `npm test` checks profile compatibility, directed bindings, separate input states, stale outputs, bounded origin parsing and revision conflicts. The runtime has no third-party JavaScript dependencies.
 
-`node fixtures/serve.mjs` starts a disposable host and three test widget origins bound to loopback. Open the printed URL and press Ctrl+C after trying the workspace. Edit the view's palette input as JSON, choose a layout, duplicate a view and save. The first view starts with blue and the second starts with red. A Palette producer sends a typed finite list to a Palette observer. An empty list remains a ready empty selection. The Silent widget exercises host-owned retry and removal. The example profile deliberately sits outside IC Widgets.
+`node fixtures/serve.mjs` starts a disposable host and three test widget origins bound to loopback. Open the printed URL and press Ctrl+C after trying the workspace. Open Edit dashboard and enter the view’s palette input as JSON, choose a layout, duplicate a view and save. The first view starts with blue and the second starts with red. A Palette producer sends a typed finite list to a Palette observer. An empty list remains a ready empty selection. The Silent widget exercises host-owned retry and removal. The example profile deliberately sits outside IC Widgets.
 
 `node fixtures/browser.mjs` starts and stops the same disposable origins automatically and runs the end-to-end check using prepared Playwright and Chromium. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` if these tools are available outside the repository. The browser rejects all requests off those four fixture origins.
 
@@ -20,6 +20,9 @@ The implemented wire messages, descriptor structure and generic view contract ar
 
 ## Guest dashboard workflow
 
-Create a named dashboard to start with a blank Home view. Create additional named views as needed. Add widgets from the trusted catalogue, then open Widget settings to connect compatible ports or declare a typed view input and enter its JSON value. Choose Stacked or Two columns and use Move earlier to arrange the view. Save dashboard records the configuration and selected view in this browser. Reload restores them. Removing a widget removes its own bindings and leaves the other connections intact. Replacing it is an explicit remove and add followed by reconnecting its ports.
+Create a named dashboard to start with a blank Home view. Create additional named views as needed. Add widgets from the trusted catalogue, then open Widget settings to connect compatible ports or declare a typed view input and enter its JSON value. Choose Stacked, Two columns or Three columns and use Move earlier to arrange the view. Save dashboard records the configuration and selected view in this browser. Reload restores them. Removing a widget removes its own bindings and leaves the other connections intact. Replacing it is an explicit remove and add followed by reconnecting its ports.
 
 The catalogue can supply a ready workspace for a particular deployment. The generic repository ships a blank workspace. The IC Widgets rehearsal supplies an example through build data while keeping the blank workflow available.
+
+
+The viewing and editing controls share the same running view. Configuration edits reconcile widgets by instance ID and preserve outputs for connections whose inputs and configuration are unchanged. Two views can remain mounted in memory. Leaving a dashboard or visiting a third view disposes the evicted frames. Hidden views retain their sessions and may finish outstanding work. No evidence is stored in the dashboard document. The widget protocol remains `network-nexus/0.1`.

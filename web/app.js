@@ -39,7 +39,30 @@ function savedView() {
 }
 let selected = savedView();
 let current;
-const frames = new Map();
+const views = new Map();
+let editing = false;
+let dirty = false;
+let editRevision = 0;
+const owns = row => JSON.stringify([row.definition, row.inputs, row.outputs]);
+const viewIdentity = () => dashboard.id + '/' + selected;
+
+function markDirty() {
+  editingStatus(true);
+  editRevision++;
+}
+
+function editingStatus(changed = dirty) {
+  dirty = changed;
+  document.body.classList.toggle('editing', editing);
+  $('edit').textContent = editing ? 'Done editing' : 'Edit dashboard';
+  $('edit').setAttribute('aria-pressed', String(editing));
+  $('unsaved').textContent = dirty ? 'Unsaved changes' : '';
+}
+
+$('edit').addEventListener('click', () => {
+  editing = !editing;
+  editingStatus();
+});
 
 function view() { return dashboard.views.find(row => row.id === selected); }
 function sync() {
@@ -52,6 +75,7 @@ function mutate(edit) {
   try {
     edit(view());
     dashboard = parseDashboard(dashboard);
+    if (JSON.stringify(before) !== JSON.stringify(dashboard)) markDirty();
     draw();
   } catch (error) {
     dashboard = before;
@@ -69,13 +93,8 @@ function widgetOptions(row, input) {
 }
 const matches = (a, b) => a.profile.id === b.profile.id && a.profile.major === b.profile.major;
 
-function card(row) {
-  const heading = element('h3', row.title);
-  const status = element('p', 'Waiting for widget');
-  status.setAttribute('role', 'status');
-  const widget = element('article', heading, status);
-  const details = element('details', element('summary', 'Widget settings'));
-  widget.append(details);
+function cardSettings(row, details, reconnect) {
+  details.replaceChildren(element('summary', 'Widget settings'));
   const settings = Object.assign(element('input'), { value: JSON.stringify(row.configuration.value) });
   details.append(element('label', 'Configuration (JSON)', settings), button('Apply configuration', () => mutate(view => {
     view.widgets.find(widget => widget.id === row.id).configuration.value = JSON.parse(settings.value);
@@ -102,12 +121,24 @@ function card(row) {
     const index = view.widgets.findIndex(widget => widget.id === row.id);
     if (index > 0) [view.widgets[index - 1], view.widgets[index]] = [view.widgets[index], view.widgets[index - 1]];
   })));
+  details.append(button('Reconnect widget', reconnect));
   details.append(button('Remove widget', () => mutate(view => {
     view.widgets = view.widgets.filter(widget => widget.id !== row.id);
     view.bindings = view.bindings.filter(binding => binding.from.widget !== row.id && binding.to.widget !== row.id);
   })));
+}
+
+function card(row, instance) {
+  const heading = element('h3', row.title);
+  const status = element('p', 'Waiting for widget');
+  status.setAttribute('role', 'status');
+  const settings = element('details');
+  settings.className = 'edit-only widget-settings';
+  const widget = element('article', heading, status, settings);
   const mount = () => {
-    frames.get(row.id)?.dispose();
+    instance.frames.get(row.id)?.dispose();
+    instance.frames.delete(row.id);
+    instance.live.reconnect(row.id);
     try {
       const spec = catalogue.get(row.definition);
       const signature = ports => ports.map(({ id, profile }) => [id, profile.id, profile.major]);
@@ -115,32 +146,47 @@ function card(row) {
         throw new Error('Widget contract is unavailable.');
       }
       const entry = validateEmbed(spec.origin, spec.path, { local });
-      const iframe = Object.assign(element('iframe'), { title: row.title });
+      const iframe = Object.assign(element('iframe'), { title: heading.textContent });
       const frame = mountFrame({ iframe, entry, instance: row.id, local, downloads: spec.downloads === true,
-        connect: () => current.reconnect(row.id),
-        change: output => current.publish(row.id, output),
-        status: label => { status.textContent = label; },
+        connect: () => instance.live.reconnect(row.id),
+        change: output => instance.live.publish(row.id, output),
+        status: label => {
+          status.textContent = label;
+          status.classList.toggle('connected', label === 'Connected');
+          retry.hidden = !['Widget did not respond', 'Widget unavailable'].includes(label);
+        },
       });
-      frames.set(row.id, frame);
+      instance.frames.set(row.id, frame);
       widget.append(iframe);
     } catch {
       status.textContent = 'Widget unavailable';
+      status.classList.remove('connected');
+      retry.hidden = false;
     }
   };
-  details.append(button('Retry widget', mount));
-  return { widget, mount };
+  const retry = button('Retry widget', mount);
+  retry.hidden = true;
+  widget.append(retry);
+  return { widget, heading, settings, mount, signature: owns(row) };
+}
+
+function dispose(instance) {
+  for (const frame of instance.frames.values()) frame.dispose();
+  instance.root.remove();
 }
 
 function draw() {
-  for (const frame of frames.values()) frame.dispose();
-  frames.clear();
-  $('dashboard-title').textContent = dashboard.title;
+  editingStatus();
   $('rename-dashboard').elements.title.value = dashboard.title;
   $('rename-view').elements.title.value = view().title;
   try {
     const choices = new Map([...store.list(), dashboard].map(row => [row.id, row.title]));
     if (!choices.has(mainId)) choices.set(mainId, configuration.dashboard.title);
     $('dashboards').replaceChildren(select('Dashboard', [...choices], dashboard.id, id => {
+      if (id === dashboard.id) return;
+      if (dirty && !confirm('Switch dashboards and discard unsaved changes?')) { draw(); return; }
+      clearViews();
+      dirty = false;
       dashboard = store.load(id) ?? initial();
       selected = savedView();
       draw();
@@ -148,6 +194,7 @@ function draw() {
   } catch (error) { $('status').textContent = error.message; }
   $('views').replaceChildren(...dashboard.views.map(row => {
     const control = button(row.title, () => {
+      if (selected === row.id) return;
       sync();
       selected = row.id;
       draw();
@@ -155,15 +202,47 @@ function draw() {
     control.setAttribute('aria-pressed', String(row.id === selected));
     return control;
   }));
-  current = createView(view(), (id, snapshot) => frames.get(id)?.configure(snapshot));
-  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns']], view().layout,
+  const key = viewIdentity();
+  let instance = views.get(key);
+  if (!instance) {
+    instance = { root: element('section'), controls: element('div'), navigation: element('nav'),
+      widgets: element('div'), frames: new Map(), cards: new Map() };
+    instance.root.append(instance.controls, instance.navigation, instance.widgets);
+    instance.navigation.className = 'widget-jump';
+    instance.navigation.setAttribute('aria-label', 'Jump to widget');
+    $('current').append(instance.root);
+    instance.live = createView(view(), (id, snapshot) => instance.frames.get(id)?.configure(snapshot));
+  }
+  for (const [id, item] of instance.cards) {
+    const row = view().widgets.find(row => row.id === id);
+    if (row && owns(row) === item.signature) continue;
+    instance.frames.get(id)?.dispose();
+    instance.frames.delete(id);
+    item.widget.remove();
+    instance.cards.delete(id);
+  }
+  views.delete(key);
+  views.set(key, instance);
+  for (const retained of views.values()) retained.root.hidden = retained !== instance;
+  if (views.size > 2) {
+    const oldest = views.keys().next().value;
+    dispose(views.get(oldest));
+    views.delete(oldest);
+  }
+  current = instance.live;
+  current.reconcile(view());
+  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns']], view().layout,
     layout => mutate(view => { view.layout = layout; })));
-  controls.className = 'controls';
+  controls.className = 'controls edit-only';
   for (const field of view().inputs) {
     const input = element('input');
     input.value = Object.hasOwn(field, 'value') ? JSON.stringify(field.value) : '';
     controls.append(element('label', field.id, input), button('Apply ' + field.id, () => {
-      try { current.setInput(field.id, input.value.trim() ? JSON.parse(input.value) : undefined); }
+      try {
+        const previous = current.document().inputs;
+        current.setInput(field.id, input.value.trim() ? JSON.parse(input.value) : undefined);
+        if (JSON.stringify(previous) !== JSON.stringify(current.document().inputs)) markDirty();
+      }
       catch (error) { $('status').textContent = error.message; }
     }));
   }
@@ -175,13 +254,41 @@ function draw() {
         view.widgets.push({ ...spec, id: crypto.randomUUID() });
       });
     }));
-  const cards = view().widgets.map(card);
-  const widgets = element('div', ...cards.map(item => item.widget));
-  widgets.className = 'widgets ' + view().layout;
-  const heading = element('h2', view().title);
-  $('current').replaceChildren(heading, controls, widgets);
-  if (!cards.length) widgets.append(element('p', 'Choose a widget to start building this view.'));
-  for (const item of cards) item.mount();
+  instance.controls.replaceChildren(controls);
+  instance.widgets.className = 'widgets ' + view().layout;
+  instance.navigation.replaceChildren(...view().widgets.map(row => button(row.title, () => {
+    const target = instance.cards.get(row.id)?.widget;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
+  })));
+  instance.empty?.remove();
+  for (const [index, row] of view().widgets.entries()) {
+    let item = instance.cards.get(row.id);
+    if (!item) {
+      item = card(row, instance);
+      item.widget.tabIndex = -1;
+      instance.cards.set(row.id, item);
+      instance.widgets.append(item.widget);
+      item.mount();
+    }
+    item.heading.textContent = row.title;
+    const iframe = item.widget.querySelector('iframe');
+    if (iframe) iframe.title = row.title;
+    cardSettings(row, item.settings, item.mount);
+    item.widget.style.order = index;
+    const at = instance.widgets.children[index];
+    if (at !== item.widget && instance.widgets.moveBefore) instance.widgets.moveBefore(item.widget, at ?? null);
+  }
+  if (!view().widgets.length) {
+    instance.empty = element('p', 'This view is empty. Open Edit dashboard to add widgets.');
+    instance.widgets.append(instance.empty);
+  }
+}
+
+function clearViews() {
+  for (const instance of views.values()) dispose(instance);
+  views.clear();
+  current = undefined;
 }
 
 function titleForm(id, submit) {
@@ -195,6 +302,9 @@ function titleForm(id, submit) {
 }
 
 titleForm('new-dashboard', title => {
+  if (dirty && !confirm('Create a dashboard and discard unsaved changes?')) return;
+  clearViews();
+  markDirty();
   const home = blankView('Home');
   dashboard = parseDashboard({ version: 1, id: crypto.randomUUID(), title, revision: 0, views: [home] });
   selected = home.id;
@@ -221,9 +331,13 @@ $('duplicate').addEventListener('click', () => mutate(view => {
 $('save').addEventListener('click', async () => {
   sync();
   const savedViewId = selected;
+  const savedEditRevision = editRevision;
   try {
     const saved = await store.save(dashboard);
-    if (dashboard.id === saved.id) dashboard.revision = saved.revision;
+    if (dashboard.id === saved.id) {
+      dashboard.revision = saved.revision;
+      if (savedEditRevision === editRevision) editingStatus(false);
+    }
     localStorage.setItem(recentKey, saved.id);
     localStorage.setItem(viewKey(saved.id), savedViewId);
     $('status').textContent = 'Dashboard saved in this browser.';
@@ -242,6 +356,8 @@ $('import').addEventListener('change', async event => {
     const imported = parseDashboard(JSON.parse(await file.text()));
     imported.id = crypto.randomUUID();
     imported.revision = 0;
+    clearViews();
+    markDirty();
     dashboard = imported;
     selected = dashboard.views[0].id;
     draw();

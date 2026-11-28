@@ -17,17 +17,22 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   page.setDefaultTimeout(8000);
   await page.goto(servers.host);
-  const observation = page.frameLocator('iframe[title="Palette observer"]').locator('#result');
+  const observation = page.frameLocator('#current > section:not([hidden]) iframe[title="Palette observer"]').locator('#result');
   const see = text => observation.getByText(text, { exact: true }).waitFor();
   try { await see('Received 1 swatches · blue'); } catch (error) {
     console.log({ rejected, errors, body: await page.locator('body').innerText(),
       frames: await Promise.all(page.frames().slice(1).map(async frame => [frame.url(), await frame.locator('body').innerText()])) });
     throw error;
   }
+  const frame = page.locator('#current > section:not([hidden]) iframe[title="Palette observer"]');
+  await frame.evaluate(node => { node.dataset.reuse = 'first'; });
+  await page.getByRole('button', { name: 'First view' }).click();
+  assert.equal(await frame.getAttribute('data-reuse'), 'first');
   await page.getByRole('button', { name: 'Second view' }).click();
   await see('Received 1 swatches · red');
+  await page.getByRole('button', { name: 'Edit dashboard' }).click();
   const change = async values => {
-    await page.getByRole('textbox', { name: 'palette' }).fill(JSON.stringify(values));
+    await page.locator('#current > section:not([hidden])').getByRole('textbox', { name: 'palette' }).fill(JSON.stringify(values));
     await page.getByRole('button', { name: 'Apply palette' }).click();
   };
   await change(['slow']);
@@ -35,12 +40,14 @@ try {
   await see('Received 0 swatches ·');
   await page.getByRole('button', { name: 'First view' }).click();
   await see('Received 1 swatches · blue');
+  assert.equal(await frame.getAttribute('data-reuse'), 'first');
   await page.getByRole('button', { name: 'Save dashboard' }).click();
   await page.getByText('Dashboard saved in this browser.').waitFor();
   await page.reload();
   await page.getByRole('button', { name: 'Second view' }).click();
   await see('Received 0 swatches ·');
-  await page.getByLabel('Add widget').selectOption('silent');
+  await page.getByRole('button', { name: 'Edit dashboard' }).click();
+  await page.locator('#current > section:not([hidden])').getByLabel('Add widget').selectOption('silent');
   const silent = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Silent widget' }) });
   await silent.getByText('Widget did not respond').waitFor();
   await silent.getByText('Widget settings').click();
@@ -48,12 +55,13 @@ try {
   assert.equal(await silent.count(), 0);
   await page.getByText('Dashboard settings', { exact: true }).click();
   await page.getByRole('textbox', { name: 'New dashboard name' }).fill('Colour workspace');
+  page.once('dialog', dialog => dialog.accept());
   await page.getByRole('button', { name: 'Create dashboard', exact: true }).click();
-  await page.getByText('Choose a widget to start building this view.').waitFor();
+  await page.getByText('This view is empty. Open Edit dashboard to add widgets.').waitFor();
   await page.getByText('View settings', { exact: true }).click();
   await page.getByRole('textbox', { name: 'New view name' }).fill('Swatches');
   await page.getByRole('button', { name: 'Create view', exact: true }).click();
-  for (const id of ['source', 'observer']) await page.getByLabel('Add widget').selectOption(id);
+  for (const id of ['source', 'observer']) await page.locator('#current > section:not([hidden])').getByLabel('Add widget').selectOption(id);
   const settings = async (title, connection) => {
     const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
     await card.getByText('Widget settings', { exact: true }).click();

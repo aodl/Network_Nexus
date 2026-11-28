@@ -8,25 +8,31 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <header><h1>Network Nexus</h1><nav aria-label="Workspace actions">
-    <button id="save">Save dashboard</button>
-    <button id="export">Export dashboard</button>
-    <label>Import dashboard <input id="import" type="file" accept="application/json"></label>
-  </nav></header>
+  <header class="workspace">
+    <div class="workspace-top">
+      <h1>Network Nexus</h1>
+      <div id="dashboards"></div>
+      <div class="workspace-actions"><span id="unsaved" role="status"></span>
+        <button id="edit" type="button" aria-pressed="false">Edit dashboard</button>
+      </div>
+    </div>
+    <nav id="views" aria-label="Views"></nav>
+  </header>
   <main>
     <p id="status" role="status"></p>
-    <section aria-labelledby="dashboard-title">
-      <h2 id="dashboard-title"></h2>
-      <div class="controls">
-        <div id="dashboards"></div>
+    <section class="edit-only editor" aria-label="Dashboard composition">
+      <nav aria-label="Workspace actions">
+        <button id="save">Save dashboard</button>
+        <button id="export">Export dashboard</button>
+        <label>Import dashboard <input id="import" type="file" accept="application/json"></label>
+      </nav>
         <details><summary>Dashboard settings</summary>
         <form id="new-dashboard"><label>New dashboard name <input name="title" required maxlength="120"></label>
           <button>Create dashboard</button></form>
         <form id="rename-dashboard"><label>Dashboard name <input name="title" required maxlength="120"></label>
           <button>Rename dashboard</button></form>
         </details>
-      </div>
-      <nav id="views" aria-label="Views"></nav>
+
       <details>
         <summary>View settings</summary>
         <div class="controls">

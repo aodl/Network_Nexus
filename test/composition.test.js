@@ -66,3 +66,36 @@ test('frame validation rejects arbitrary, raw and unchecked redirect destination
   assert.throws(() => validateEmbed('https://t45ab-wiaaa-aaaar-qcifq-cai.icp.net', '/embed'), /Invalid/);
   assert.equal(validateEmbed('http://127.0.0.1:8090', '/embed', { local: true }).pathname, '/embed');
 });
+
+test('reconciliation retains accepted values during editing and invalidates only changed connections', () => {
+  const deliveries = [];
+  const live = createView(view(), (id, snapshot) => deliveries.push({ id, snapshot }));
+  live.setInput('pick', 'first');
+  const producer = live.snapshot('producer');
+  const published = { generation: producer.generation, sequence: 1,
+    values: { color: { kind: 'ready', profile, revision: 'accepted', value: [] } } };
+  assert.ok(live.publish('producer', published));
+  const consumer = live.snapshot('consumer');
+  const document = live.document();
+  document.title = 'Renamed';
+  document.layout = 'three-column';
+  document.widgets.reverse();
+  document.widgets.push(rows('unrelated', [], []));
+  deliveries.length = 0;
+  live.reconcile(document);
+  assert.deepEqual(deliveries.map(item => item.id), ['unrelated']);
+  assert.deepEqual(live.snapshot('producer'), producer);
+  assert.deepEqual(live.snapshot('consumer'), consumer);
+  document.widgets.pop();
+  document.bindings.pop();
+  deliveries.length = 0;
+  live.reconcile(document);
+  assert.deepEqual(deliveries.map(item => item.id), ['consumer']);
+  assert.deepEqual(live.snapshot('producer'), producer);
+  assert.equal(live.snapshot('consumer').values.color.kind, 'unbound');
+  document.bindings.push(bind('producer', 'color', 'consumer'));
+  document.widgets.find(row => row.id === 'producer').configuration.value = { hue: 'red' };
+  live.reconcile(document);
+  assert.equal(live.snapshot('consumer').values.color.kind, 'waiting');
+  assert.equal(live.publish('producer', { ...published, sequence: 2 }), false);
+});
