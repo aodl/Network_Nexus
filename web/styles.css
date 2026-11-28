@@ -19,3 +19,5 @@ form { display: inline-flex; align-items: end; gap: .4rem; flex-wrap: wrap; min-
 .widgets article > details { margin: .5rem 0; }
 .widgets article > details label { margin: .35rem; }
 iframe { height: 37rem; }
+details > summary { cursor: pointer; }
+details > .controls, #dashboards + details form { margin-top: .5rem; }
