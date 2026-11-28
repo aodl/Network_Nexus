@@ -79,6 +79,7 @@ test('reconciliation retains accepted values during editing and invalidates only
   assert.ok(live.publish('producer', published));
   const consumer = live.snapshot('consumer');
   const document = live.document();
+  delete document.inputs[0].revision;
   document.title = 'Renamed';
   document.columns = 3;
   document.widgets.reverse();

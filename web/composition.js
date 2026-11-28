@@ -109,7 +109,16 @@ export function createView(document, deliver) {
     const next = copy(document);
     ({ widgets, bindings, order } = validateView(next));
     definition = next;
-    inputs = new Map(next.inputs.map(row => [row.id, row]));
+    const previousInputs = inputs;
+    inputs = new Map(next.inputs.map(row => {
+      const previous = previousInputs?.get(row.id);
+      // Dashboard storage strips runtime revisions. Retain them if the
+      // declared input still carries the same value after an edit.
+      if (previous && compatible(previous.profile, row.profile) && same(previous.value, row.value)) {
+        row.revision = previous.revision ?? 0;
+      }
+      return [row.id, row];
+    }));
     for (const id of running.keys()) if (!widgets.has(id)) running.delete(id);
     for (const id of order) if (!running.has(id)) running.set(id, { outputs: {}, sequence: 0 });
     refresh();
