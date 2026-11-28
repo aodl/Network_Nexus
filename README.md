@@ -17,3 +17,9 @@ A trusted catalogue maps each definition to a pinned origin and embed path. A fr
 The deployment architecture requires certified immutable canister assets, browser-native dependencies and IC protocol transport. Local fixture origins are development tooling. The immutable host Wasm builds with `cargo build --locked --offline --release --target wasm32-unknown-unknown`. It embeds the host and a pinned catalogue and rebuilds its certification tree on install or upgrade. For the real-gateway rehearsal with independently installed IC Widgets, use `scripts/rehearse-composed-view.sh` from the IC Widgets checkout and pass this repository path. Descriptor discovery and attention are later slices. This proof does not request or require production canisters, remote storage or an off-chain runtime process.
 
 The implemented wire messages, descriptor structure and generic view contract are documented in [Widget contract](docs/WIDGET_CONTRACT.md).
+
+## Guest dashboard workflow
+
+Create a named dashboard to start with a blank Home view. Create additional named views as needed. Add widgets from the trusted catalogue, then open Widget settings to connect compatible ports or declare a typed view input and enter its JSON value. Choose Stacked or Two columns and use Move earlier to arrange the view. Save dashboard records the configuration and selected view in this browser. Reload restores them. Removing a widget removes its own bindings and leaves the other connections intact. Replacing it is an explicit remove and add followed by reconnecting its ports.
+
+The catalogue can supply a ready workspace for a particular deployment. The generic repository ships a blank workspace. The IC Widgets rehearsal supplies an example through build data while keeping the blank workflow available.
