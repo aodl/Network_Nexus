@@ -17,9 +17,26 @@
     <p id="status" role="status"></p>
     <section aria-labelledby="dashboard-title">
       <h2 id="dashboard-title"></h2>
-      <div id="dashboards"></div>
+      <div class="controls">
+        <div id="dashboards"></div>
+        <details><summary>Dashboard settings</summary>
+        <form id="new-dashboard"><label>New dashboard name <input name="title" required maxlength="120"></label>
+          <button>Create dashboard</button></form>
+        <form id="rename-dashboard"><label>Dashboard name <input name="title" required maxlength="120"></label>
+          <button>Rename dashboard</button></form>
+        </details>
+      </div>
       <nav id="views" aria-label="Views"></nav>
-      <button id="duplicate">Duplicate view</button>
+      <details>
+        <summary>View settings</summary>
+        <div class="controls">
+        <form id="new-view"><label>New view name <input name="title" required maxlength="120"></label>
+          <button>Create view</button></form>
+        <form id="rename-view"><label>View name <input name="title" required maxlength="120"></label>
+          <button>Rename view</button></form>
+        <button id="duplicate">Duplicate view</button>
+        </div>
+      </details>
     </section>
     <section id="current" aria-label="Selected view"></section>
   </main>

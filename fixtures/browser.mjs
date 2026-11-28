@@ -46,6 +46,28 @@ try {
   await silent.getByText('Widget settings').click();
   await silent.getByRole('button', { name: 'Remove widget' }).click();
   assert.equal(await silent.count(), 0);
+  await page.getByText('Dashboard settings', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'New dashboard name' }).fill('Colour workspace');
+  await page.getByRole('button', { name: 'Create dashboard', exact: true }).click();
+  await page.getByText('Choose a widget to start building this view.').waitFor();
+  await page.getByText('View settings', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'New view name' }).fill('Swatches');
+  await page.getByRole('button', { name: 'Create view', exact: true }).click();
+  for (const id of ['source', 'observer']) await page.getByLabel('Add widget').selectOption(id);
+  const settings = async (title, connection) => {
+    const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    await card.getByText('Widget settings', { exact: true }).click();
+    await card.getByLabel('Input palette', { exact: true }).selectOption({ label: connection });
+  };
+  await settings('Palette producer', 'New view input');
+  await settings('Palette observer', 'Palette producer · palette');
+  await change(['green', 'blue']);
+  await see('Received 2 swatches · green, blue');
+  await page.getByRole('button', { name: 'Save dashboard' }).click();
+  await page.getByText('Dashboard saved in this browser.', { exact: true }).waitFor();
+  await page.reload();
+  assert.equal(await page.getByRole('button', { name: 'Swatches', exact: true }).getAttribute('aria-pressed'), 'true');
+  await see('Received 2 swatches · green, blue');
   assert.deepEqual(rejected, []);
   assert.deepEqual(errors, []);
   console.log('Verified separate widget origins, two isolated views, replaced inputs, empty scope, browser save and recovery. External requests: 0.');

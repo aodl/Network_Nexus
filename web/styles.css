@@ -13,3 +13,11 @@ section { margin: 1rem 0; }
 article { min-width: 0; padding: .75rem; background: white; border: 1px solid #d2dce6; border-radius: .4rem; }
 iframe { display: block; width: 100%; min-height: 12rem; border: 0; }
 @media (max-width: 42rem) { .widgets.two-column { grid-template-columns: 1fr; } }
+form { display: inline-flex; align-items: end; gap: .4rem; flex-wrap: wrap; min-width: 0; }
+#views { margin: .75rem 0; }
+#current > .controls { margin: .75rem 0; align-items: end; }
+.widgets article > details { margin: .5rem 0; }
+.widgets article > details label { margin: .35rem; }
+iframe { height: 37rem; }
+details > summary { cursor: pointer; }
+details > .controls, #dashboards + details form { margin-top: .5rem; }
