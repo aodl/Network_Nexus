@@ -78,7 +78,7 @@ test('reconciliation retains accepted values during editing and invalidates only
   const consumer = live.snapshot('consumer');
   const document = live.document();
   document.title = 'Renamed';
-  document.layout = 'three-column';
+  document.columns = 3;
   document.widgets.reverse();
   document.widgets.push(rows('unrelated', [], []));
   deliveries.length = 0;

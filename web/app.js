@@ -231,8 +231,13 @@ function draw() {
   }
   current = instance.live;
   current.reconcile(view());
-  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns']], view().layout,
-    layout => mutate(view => { view.layout = layout; })));
+  const layoutChoice = view().layout === 'two-column' && view().columns === 3 ? 'three-column' : view().layout;
+  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns']], layoutChoice,
+    choice => mutate(view => {
+      view.layout = choice === 'stack' ? 'stack' : 'two-column';
+      if (choice === 'three-column') view.columns = 3;
+      else delete view.columns;
+    })));
   controls.className = 'controls edit-only';
   for (const field of view().inputs) {
     const input = element('input');
@@ -255,7 +260,7 @@ function draw() {
       });
     }));
   instance.controls.replaceChildren(controls);
-  instance.widgets.className = 'widgets ' + view().layout;
+  instance.widgets.className = 'widgets ' + layoutChoice;
   instance.navigation.replaceChildren(...view().widgets.map(row => button(row.title, () => {
     const target = instance.cards.get(row.id)?.widget;
     target?.focus({ preventScroll: true });

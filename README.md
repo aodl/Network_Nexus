@@ -26,3 +26,5 @@ The catalogue can supply a ready workspace for a particular deployment. The gene
 
 
 The viewing and editing controls share the same running view. Configuration edits reconcile widgets by instance ID and preserve outputs for connections whose inputs and configuration are unchanged. Two views can remain mounted in memory. Leaving a dashboard or visiting a third view disposes the evicted frames. Hidden views retain their sessions and may finish outstanding work. No evidence is stored in the dashboard document. The widget protocol remains `network-nexus/0.1`.
+
+Three columns is an optional layout preference on a valid Two columns view. Older hosts keep the same saved connections and can display that workspace in two columns during rollback.

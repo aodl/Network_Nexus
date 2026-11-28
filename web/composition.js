@@ -42,7 +42,8 @@ function widgetSpec(row) {
 }
 
 export function validateView(view) {
-  if (!jsonWithin(view) || !identifier(view.id) || !text(view.title) || !['stack', 'two-column', 'three-column'].includes(view.layout)
+  if (!jsonWithin(view) || !identifier(view.id) || !text(view.title) || !['stack', 'two-column'].includes(view.layout)
+      || (view.columns !== undefined && view.columns !== 3)
       || !Array.isArray(view.widgets) || view.widgets.length > 16 || !Array.isArray(view.bindings) || view.bindings.length > 96) {
     throw new Error('Invalid view document.');
   }
