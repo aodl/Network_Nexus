@@ -1,0 +1,9 @@
+# Reviewer experience production release
+
+[Network Nexus](https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net/) was upgraded in place on 29 November 2026, from 02:27:25 to 02:27:29 UTC. The runtime source is `7cd98067e92573e02b0c46846f638950c872dd84`. Candidate publication `799ba2a041b8a93d3efa46f7bfec4411f54bae1b` and the first hosted release record were integrated in `a0c43c5fd1ed9dbde47e1866dd1d55fcec893666` with identical runtime inputs.
+
+The exact 448,007-byte install gzip yielded installed SHA-256 `dc7849cef29461b8d2daf96026c3ac4af73090b6c2354046a715ae5e9699c1fe`. All controller, settings and Fiduciary placement checks passed. The host was upgraded after the three changed specialist frontends. The gateway verified the certified HTML, JavaScript, CSS and trusted catalogue and refused the raw host. No rollback was required.
+
+The observed installation-window decrease was 12,499,387,402 cycles. ICP ledger block 40779578 then credited 1,464,012,758,222 cycles. The deployment account used its full 1.04299269 ICP balance, including a 0.00010000 ICP fee. The final observed canister balance was 2,352,927,424,052 cycles. The reported idle burn was 2,378,081,089 cycles/day, giving an estimated 629 additional idle days above the 71,342,432,670-cycle freezing reserve and 784,628,461,538-cycle fallback prepayment. Review host funding on 28 February 2027 against actual usage.
+
+The production walkthrough verified cold automatic Activity, warm observation reuse, a live review of proposal 145052, exact 15-node map and Performance scopes, clipboard and ZIP export, frame retention during edit and save, and saved-layout compatibility. The full record includes timings, settings, screenshots, the review ZIP and an importable prepared dashboard. [Joint production evidence](https://github.com/aodl/IC_Widgets/tree/4bf28a06ceeb4e3e598fbc4d56ab03dc44ff8b95/docs/composed-view/reviewer-experience-production-20261129)
