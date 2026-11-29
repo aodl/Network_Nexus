@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createView, validateView } from '../web/composition.js';
-import { dashboards } from '../web/storage.js';
+import { dashboards, parseDashboard, portableDashboard } from '../web/storage.js';
 import { validateEmbed } from '../web/bridge.js';
 
 const profile = { id: 'urn:example:palette', major: 1 };
@@ -115,4 +115,20 @@ test('sidebar layout retains existing widget sessions and bindings', () => {
   live.reconcile(sidebar);
   assert.equal(live.snapshot('producer').generation, generation);
   assert.deepEqual(live.snapshot('consumer').values.color, value);
+});
+
+test('sidebar dashboards have a supported fallback in saved and exported documents', async () => {
+  const storage = new Map();
+  const store = dashboards({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+    { request: async (_, work) => work() });
+  const legacyView = { ...view(), id: 'legacy', columns: 3 };
+  const sidebar = { ...view(), layout: 'sidebar' };
+  const dashboard = { version: 1, id: 'guest', title: 'Guest', revision: 0, views: [sidebar, legacyView] };
+  const saved = await store.save(dashboard);
+  const bytes = JSON.parse(storage.get('network-nexus.dashboard.v1.guest'));
+  assert.equal(bytes.views[0].layout, 'stack');
+  assert.equal(bytes.views[0].layoutPreference, 'sidebar');
+  assert.deepEqual(bytes.views[1], legacyView);
+  assert.deepEqual(store.load('guest'), saved);
+  assert.deepEqual(parseDashboard(portableDashboard(saved)), saved);
 });

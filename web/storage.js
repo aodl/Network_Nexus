@@ -7,7 +7,9 @@ export function parseDashboard(value) {
       || typeof value.title !== 'string' || value.title.length > 120 || !Number.isSafeInteger(value.revision)
       || value.revision < 0 || !Array.isArray(value.views) || !value.views.length || value.views.length > 16
       || new Set(value.views.map(view => view.id)).size !== value.views.length) throw new Error('Invalid dashboard.');
-  const views = value.views.map(view => {
+  const views = value.views.map(stored => {
+    const view = stored.layout === 'stack' && stored.layoutPreference === 'sidebar'
+      ? { ...stored, layout: 'sidebar' } : stored;
     validateView(view);
     const { id, title, layout, columns, inputs, widgets, bindings } = view;
     const port = ({ id, profile }) => ({ id, profile: { id: profile.id, major: profile.major } });
@@ -23,6 +25,18 @@ export function parseDashboard(value) {
     })) };
   });
   return structuredClone({ version: value.version, id: value.id, title: value.title, revision: value.revision, views });
+}
+
+// Older hosts can still load every dashboard and display these views as a stack.
+export function portableDashboard(value) {
+  const document = parseDashboard(value);
+  for (const view of document.views) {
+    if (view.layout === 'sidebar') {
+      view.layout = 'stack';
+      view.layoutPreference = 'sidebar';
+    }
+  }
+  return document;
 }
 
 export function dashboards(storage, locks) {
@@ -41,7 +55,7 @@ export function dashboards(storage, locks) {
         throw new Error('A newer dashboard is saved. Export this copy before reloading.');
       }
       document.revision++;
-      storage.setItem(key + document.id, JSON.stringify(document));
+      storage.setItem(key + document.id, JSON.stringify(portableDashboard(document)));
       return document;
     });
   }

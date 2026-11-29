@@ -1,6 +1,6 @@
 import { mountFrame, validateEmbed } from './bridge.js';
 import { createView } from './composition.js';
-import { dashboards, parseDashboard } from './storage.js';
+import { dashboards, parseDashboard, portableDashboard } from './storage.js';
 
 const $ = id => document.getElementById(id);
 const element = (tag, ...children) => {
@@ -363,7 +363,7 @@ example.addEventListener('click', () => {
 });
 $('export').addEventListener('click', () => {
   sync();
-  const url = URL.createObjectURL(new Blob([JSON.stringify(dashboard, null, 2)], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify(portableDashboard(dashboard), null, 2)], { type: 'application/json' }));
   Object.assign(element('a'), { href: url, download: 'dashboard.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });

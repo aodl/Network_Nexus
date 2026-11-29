@@ -108,7 +108,8 @@
       {
         "id": "activity-review",
         "title": "Activity review",
-        "layout": "sidebar",
+        "layout": "stack",
+        "layoutPreference": "sidebar",
         "inputs": [],
         "widgets": [
           {

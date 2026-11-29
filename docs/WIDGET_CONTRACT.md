@@ -31,3 +31,5 @@ The composed example catalogue, scope definitions and certified browser proof li
 `sidebar` keeps the first card visible beside a full-width stack of the remaining cards. On narrow screens all cards stack in configured order and the widget navigation stays available. Layout changes reconcile the existing widgets and bindings. Stored dashboards retain their chosen layouts.
 
 The [prepared NNS dashboard](examples/nns-review.json) is data supplied to the host build by `NEXUS_HOST_CATALOGUE`. **Open prepared example** opens a separate copy, leaving previously saved dashboards available in the dashboard selector.
+
+Sidebar views are saved and exported with `layout: "stack"` and `layoutPreference: "sidebar"`. Hosts that predate the preference can open the dashboard as a stack. Saving from an older host can drop the preference while retaining the dashboard and its widgets.
