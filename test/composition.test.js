@@ -110,7 +110,7 @@ test('sidebar layout retains existing widget sessions and bindings', () => {
   const { generation } = live.snapshot('producer');
   const value = { kind: 'ready', profile, revision: 'blue', value: 'blue' };
   assert.ok(live.publish('producer', { generation, sequence: 1, values: { color: value } }));
-  const sidebar = { ...config, layout: 'sidebar' };
+  const sidebar = { ...live.document(), layout: 'sidebar' };
   validateView(sidebar);
   live.reconcile(sidebar);
   assert.equal(live.snapshot('producer').generation, generation);
