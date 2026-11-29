@@ -102,3 +102,17 @@ test('reconciliation retains accepted values during editing and invalidates only
   assert.equal(live.snapshot('consumer').values.color.kind, 'waiting');
   assert.equal(live.publish('producer', { ...published, sequence: 2 }), false);
 });
+
+test('sidebar layout retains existing widget sessions and bindings', () => {
+  const config = view();
+  const live = createView(config, () => {});
+  live.setInput('pick', 'blue');
+  const { generation } = live.snapshot('producer');
+  const value = { kind: 'ready', profile, revision: 'blue', value: 'blue' };
+  assert.ok(live.publish('producer', { generation, sequence: 1, values: { color: value } }));
+  const sidebar = { ...config, layout: 'sidebar' };
+  validateView(sidebar);
+  live.reconcile(sidebar);
+  assert.equal(live.snapshot('producer').generation, generation);
+  assert.deepEqual(live.snapshot('consumer').values.color, value);
+});

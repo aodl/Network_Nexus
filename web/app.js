@@ -232,9 +232,9 @@ function draw() {
   current = instance.live;
   current.reconcile(view());
   const layoutChoice = view().layout === 'two-column' && view().columns === 3 ? 'three-column' : view().layout;
-  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns']], layoutChoice,
+  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns'], ['sidebar', 'Sidebar and stack']], layoutChoice,
     choice => mutate(view => {
-      view.layout = choice === 'stack' ? 'stack' : 'two-column';
+      view.layout = choice === 'three-column' ? 'two-column' : choice;
       if (choice === 'three-column') view.columns = 3;
       else delete view.columns;
     })));
@@ -261,6 +261,7 @@ function draw() {
     }));
   instance.controls.replaceChildren(controls);
   instance.widgets.className = 'widgets ' + layoutChoice;
+  instance.widgets.style.setProperty('--sidebar-rows', Math.max(1, view().widgets.length - 1));
   instance.navigation.replaceChildren(...view().widgets.map(row => button(row.title, () => {
     const target = instance.cards.get(row.id)?.widget;
     target?.focus({ preventScroll: true });
@@ -347,6 +348,18 @@ $('save').addEventListener('click', async () => {
     localStorage.setItem(viewKey(saved.id), savedViewId);
     $('status').textContent = 'Dashboard saved in this browser.';
   } catch (error) { $('status').textContent = error.message; }
+});
+const example = $('prepared-example');
+example.hidden = !configuration.dashboard.views.some(view => view.widgets.length);
+example.addEventListener('click', () => {
+  if (dirty && !confirm('Open the prepared example and discard unsaved changes?')) return;
+  clearViews();
+  dashboard = initial();
+  dashboard.id = crypto.randomUUID();
+  dashboard.revision = 0;
+  selected = dashboard.views[0].id;
+  markDirty();
+  draw();
 });
 $('export').addEventListener('click', () => {
   sync();

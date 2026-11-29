@@ -62,3 +62,16 @@ details > .controls, .editor form { margin-top: .5rem; }
   .workspace-actions { margin-inline-start: 0; }
   iframe, .widgets.three-column article:nth-child(n+3) iframe { height: min(32rem, 72vh); }
 }
+
+@media (min-width: 56rem) {
+  .widgets.sidebar { grid-template-columns: clamp(16rem, 24vw, 23rem) minmax(0, 1fr); align-items: start; }
+  .widgets.sidebar > article { grid-column: 2; }
+  .widgets.sidebar > article:first-child {
+    grid-column: 1; grid-row: 1 / span var(--sidebar-rows, 1); position: sticky; top: .5rem;
+  }
+  .widgets.sidebar > article:only-child { grid-column: 1 / -1; grid-row: auto; position: static; }
+  .widgets.sidebar > article:first-child:not(:only-child) iframe { height: calc(100dvh - 4rem); }
+}
+@media (min-width: 46rem) and (max-width: 55.999rem) {
+  section:has(> .widgets.sidebar) > .widget-jump { display: flex; }
+}

@@ -6,7 +6,7 @@ Network Nexus implements `network-nexus/0.1`. The host routes opaque JSON using 
 
 A bundled catalogue has `widgets` and a default `dashboard`. Each descriptor supplies `definition`, `title`, exact `origin`, `path`, default `configuration: {version, value}`, and input and output port arrays. A port is `{id, profile: {id, major}}`. A descriptor may explicitly allow downloads. The host validates the certified IC origin, scopes local HTTP origins to the rehearsal, and uses the declared origin and path for frame loading. This revision uses a bundled catalogue. Restored widget port declarations must match the trusted descriptor before the host mounts a frame. An absent or incompatible definition leaves that widget unavailable in the workspace.
 
-A dashboard has `version: 1`, `id`, `title`, `revision` and `views`. A view has `id`, `title`, `layout` (`stack` or `two-column`), typed `inputs`, widget instances and `bindings`. A binding routes from `{input}` or `{widget, port}` to `{widget, port}`. Each target port has at most one source. Bindings must match profile ID and major version and be acyclic. Configured inputs can contain bounded intentional values. Browser storage saves configuration, inputs and bindings. Choose an explicit binding in Widget settings, with a compatible source or a new declared view input. It leaves evidence and session handles transient.
+A dashboard has `version: 1`, `id`, `title`, `revision` and `views`. A view has `id`, `title`, `layout` (`stack`, `two-column`, or `sidebar`), typed `inputs`, widget instances and `bindings`. A binding routes from `{input}` or `{widget, port}` to `{widget, port}`. Each target port has at most one source. Bindings must match profile ID and major version and be acyclic. Configured inputs can contain bounded intentional values. Browser storage saves configuration, inputs and bindings. Choose an explicit binding in Widget settings, with a compatible source or a new declared view input. It leaves evidence and session handles transient.
 
 ## Transport
 
@@ -25,3 +25,9 @@ A value state is `unbound`, `waiting`, `loading`, `unavailable` or `ready`. Read
 ## IC Widgets example
 
 The composed example catalogue, scope definitions and certified browser proof live with the domain-specific widgets. The Activity review example connects the Activity producer to a shared inspector, then connects the inspector to the independent IC Node Map and Performance widgets. A subnet or proposal selection is transient and is resolved by the inspector. The generic wire contract remains at version 0.1. No domain-specific code is needed in this repository. [Example catalogue](https://github.com/aodl/IC_Widgets/blob/codex/practical-composition/docs/composed-view/catalogue.example.json) · [Rehearsal](https://github.com/aodl/IC_Widgets/blob/codex/practical-composition/docs/COMPOSED_VIEWS.md)
+
+### Sidebar layout
+
+`sidebar` keeps the first card visible beside a full-width stack of the remaining cards. On narrow screens all cards stack in configured order and the widget navigation stays available. Layout changes reconcile the existing widgets and bindings. Stored dashboards retain their chosen layouts.
+
+The [prepared NNS dashboard](examples/nns-review.json) is data supplied to the host build by `NEXUS_HOST_CATALOGUE`. **Open prepared example** opens a separate copy, leaving previously saved dashboards available in the dashboard selector.
