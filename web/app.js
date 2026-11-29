@@ -1,6 +1,6 @@
 import { mountFrame, validateEmbed } from './bridge.js';
 import { createView } from './composition.js';
-import { dashboards, parseDashboard } from './storage.js';
+import { dashboards, parseDashboard, portableDashboard } from './storage.js';
 
 const $ = id => document.getElementById(id);
 const element = (tag, ...children) => {
@@ -232,9 +232,9 @@ function draw() {
   current = instance.live;
   current.reconcile(view());
   const layoutChoice = view().layout === 'two-column' && view().columns === 3 ? 'three-column' : view().layout;
-  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns']], layoutChoice,
+  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns'], ['sidebar', 'Sidebar and stack']], layoutChoice,
     choice => mutate(view => {
-      view.layout = choice === 'stack' ? 'stack' : 'two-column';
+      view.layout = choice === 'three-column' ? 'two-column' : choice;
       if (choice === 'three-column') view.columns = 3;
       else delete view.columns;
     })));
@@ -261,6 +261,7 @@ function draw() {
     }));
   instance.controls.replaceChildren(controls);
   instance.widgets.className = 'widgets ' + layoutChoice;
+  instance.widgets.style.setProperty('--sidebar-rows', Math.max(1, view().widgets.length - 1));
   instance.navigation.replaceChildren(...view().widgets.map(row => button(row.title, () => {
     const target = instance.cards.get(row.id)?.widget;
     target?.focus({ preventScroll: true });
@@ -348,9 +349,21 @@ $('save').addEventListener('click', async () => {
     $('status').textContent = 'Dashboard saved in this browser.';
   } catch (error) { $('status').textContent = error.message; }
 });
+const example = $('prepared-example');
+example.hidden = !configuration.dashboard.views.some(view => view.widgets.length);
+example.addEventListener('click', () => {
+  if (dirty && !confirm('Open the prepared example and discard unsaved changes?')) return;
+  clearViews();
+  dashboard = initial();
+  dashboard.id = crypto.randomUUID();
+  dashboard.revision = 0;
+  selected = dashboard.views[0].id;
+  markDirty();
+  draw();
+});
 $('export').addEventListener('click', () => {
   sync();
-  const url = URL.createObjectURL(new Blob([JSON.stringify(dashboard, null, 2)], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify(portableDashboard(dashboard), null, 2)], { type: 'application/json' }));
   Object.assign(element('a'), { href: url, download: 'dashboard.json' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
