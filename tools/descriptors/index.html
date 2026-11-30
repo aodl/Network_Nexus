@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Widget descriptor review</title>
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./preview.js"></script>
+</head><body><main>
+  <header><p>Network Nexus</p><h1>Widget descriptor review</h1></header>
+  <p>Inspect a local descriptor and download a proposal for the trusted catalogue.</p>
+  <label>Descriptor JSON <input type="file" accept=".json,application/json" id="descriptor"></label>
+  <p id="status" role="status">Choose a descriptor. Local files have no certificate verification.</p>
+  <section id="review" hidden>
+    <h2 id="title"></h2>
+    <dl id="identity"></dl>
+    <details><summary>Ports and configuration defaults</summary><pre id="details"></pre></details>
+    <button type="button" id="export">Download catalogue proposal</button>
+  </section>
+</main></body></html>

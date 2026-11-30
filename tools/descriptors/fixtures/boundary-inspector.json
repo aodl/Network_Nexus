@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "boundary-inspector",
+  "version": "1.0.0",
+  "title": "API Boundary Membership",
+  "origin": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net",
+  "entryPath": "/embed",
+  "protocol": "network-nexus/0.1",
+  "embeddingOrigins": [
+    "https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net"
+  ],
+  "inputs": [
+    {
+      "id": "boundaryMode",
+      "profile": {
+        "id": "urn:ic-widgets:boundary-mode",
+        "major": 1
+      }
+    },
+    {
+      "id": "subject",
+      "profile": {
+        "id": "urn:ic-widgets:boundary-subject",
+        "major": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "scene",
+      "profile": {
+        "id": "urn:ic-widgets:boundary-map-scene",
+        "major": 1
+      }
+    }
+  ],
+  "configuration": {
+    "version": 1,
+    "schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "defaults": {}
+  },
+  "requestedCapabilities": [
+    "downloads"
+  ]
+}

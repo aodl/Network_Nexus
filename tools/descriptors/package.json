@@ -1,0 +1,9 @@
+{
+  "name": "network-nexus-descriptor-verifier",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dfinity/response-verification": "3.2.0",
+    "@icp-sdk/core": "6.1.1"
+  }
+}
