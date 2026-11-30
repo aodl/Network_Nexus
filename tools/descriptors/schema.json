@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Network Nexus widget descriptor v1",
+  "description": "Structural schema. The review validator additionally checks exact canonical origins, paths, protocol compatibility and configuration defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "widgetId",
+    "version",
+    "title",
+    "origin",
+    "entryPath",
+    "protocol",
+    "embeddingOrigins",
+    "inputs",
+    "outputs",
+    "configuration",
+    "requestedCapabilities"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][A-Za-z0-9_.-]{0,63}$",
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype",
+          "__proto__"
+        ]
+      }
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "origin": {
+      "type": "string",
+      "pattern": "^https://[a-z2-7-]+\\.icp\\.net$"
+    },
+    "entryPath": {
+      "type": "string",
+      "maxLength": 240,
+      "pattern": "^/[a-zA-Z0-9][\\w/.-]*$"
+    },
+    "protocol": {
+      "const": "network-nexus/0.1"
+    },
+    "embeddingOrigins": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "pattern": "^https://[a-z2-7-]+\\.icp\\.net$"
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/$defs/port"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/$defs/port"
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "schema",
+        "defaults"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "schema": {
+          "$ref": "#/$defs/configRule"
+        },
+        "defaults": {
+          "type": "object"
+        }
+      }
+    },
+    "requestedCapabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 2,
+      "items": {
+        "enum": [
+          "downloads",
+          "externalLinks"
+        ]
+      }
+    },
+    "status": {
+      "enum": [
+        "active",
+        "deprecated"
+      ]
+    },
+    "compact": {
+      "type": "boolean"
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "modes"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "modes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "full",
+              "thumbnail"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "profile"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][A-Za-z0-9_.-]{0,63}$",
+          "not": {
+            "enum": [
+              "constructor",
+              "prototype",
+              "__proto__"
+            ]
+          }
+        },
+        "profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "major"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^urn:[a-zA-Z0-9:.-]{1,150}$"
+            },
+            "major": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      }
+    },
+    "configRule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "properties"
+          ],
+          "properties": {
+            "type": {
+              "const": "object"
+            },
+            "properties": {
+              "type": "object",
+              "maxProperties": 24,
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][A-Za-z0-9_.-]{0,63}$",
+                "not": {
+                  "enum": [
+                    "constructor",
+                    "prototype",
+                    "__proto__"
+                  ]
+                }
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/configRule"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "const": "array"
+            },
+            "items": {
+              "$ref": "#/$defs/configRule"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "integer"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

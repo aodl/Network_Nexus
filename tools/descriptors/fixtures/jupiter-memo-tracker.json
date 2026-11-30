@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "jupiter-memo-tracker",
+  "version": "1.0.0",
+  "title": "Jupiter Memo Tracker",
+  "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net",
+  "entryPath": "/memo-tracker",
+  "protocol": "network-nexus/0.1",
+  "embeddingOrigins": [
+    "https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net"
+  ],
+  "inputs": [
+    {
+      "id": "canister",
+      "profile": {
+        "id": "urn:ic:canister-selection",
+        "major": 1
+      }
+    }
+  ],
+  "outputs": [],
+  "configuration": {
+    "version": 1,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "initial": {
+          "type": "string"
+        }
+      }
+    },
+    "defaults": {}
+  },
+  "requestedCapabilities": [
+    "externalLinks"
+  ],
+  "presentation": {
+    "version": 1,
+    "modes": [
+      "full",
+      "thumbnail"
+    ]
+  }
+}
