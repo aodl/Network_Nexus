@@ -1,3 +1,4 @@
+import { supportsThumbnails } from './presentation.js';
 import { mountFrame, validateEmbed } from './bridge.js';
 import { createView } from './composition.js';
 import { dashboards, parseDashboard, portableDashboard } from './storage.js';
@@ -95,6 +96,12 @@ const matches = (a, b) => a.profile.id === b.profile.id && a.profile.major === b
 
 function cardSettings(row, details, reconnect) {
   details.replaceChildren(element('summary', 'Widget settings'));
+  const title = Object.assign(element('input'), { value: row.title, maxLength: 120 });
+  details.append(element('label', 'Widget title', title), button('Apply title', () => mutate(view => {
+    const name = title.value.trim();
+    if (!name) throw new Error('Enter a widget title.');
+    view.widgets.find(widget => widget.id === row.id).title = name;
+  })));
   const settings = Object.assign(element('input'), { value: JSON.stringify(row.configuration.value) });
   details.append(element('label', 'Configuration (JSON)', settings), button('Apply configuration', () => mutate(view => {
     view.widgets.find(widget => widget.id === row.id).configuration.value = JSON.parse(settings.value);
@@ -135,6 +142,33 @@ function card(row, instance) {
   const settings = element('details');
   settings.className = 'edit-only widget-settings';
   const widget = element('article', heading, status, settings);
+  const thumbnail = supportsThumbnails(catalogue.get(row.definition)?.presentation);
+  const panel = element('div');
+  panel.className = 'widget-panel';
+  const toggle = button('Expand widget', () => {
+    instance.expanded = instance.expanded === row.id ? undefined : row.id;
+    for (const item of instance.cards.values()) item.updatePresentation();
+    widget.scrollIntoView({ block: 'nearest' });
+    toggle.focus({ preventScroll: true });
+  });
+  toggle.className = 'presentation-toggle';
+  toggle.hidden = true;
+  panel.append(toggle);
+  const updatePresentation = () => {
+    const inGallery = thumbnail && instance.widgets.classList.contains('gallery');
+    const expanded = instance.expanded === row.id;
+    const mode = inGallery && !expanded ? 'thumbnail' : 'full';
+    widget.classList.toggle('is-thumbnail', mode === 'thumbnail');
+    widget.classList.toggle('gallery-expanded', inGallery && expanded);
+    toggle.hidden = !inGallery;
+    toggle.textContent = expanded ? 'Return to gallery' : 'Expand widget';
+    toggle.setAttribute('aria-label', expanded ? 'Return to gallery from ' + heading.textContent : 'Expand ' + heading.textContent);
+    toggle.setAttribute('aria-expanded', String(expanded));
+    const iframe = panel.querySelector('iframe');
+    if (iframe) iframe.tabIndex = mode === 'thumbnail' ? -1 : 0;
+    instance.frames.get(row.id)?.setPresentation(mode);
+    return mode;
+  };
   const mount = () => {
     instance.frames.get(row.id)?.dispose();
     instance.frames.delete(row.id);
@@ -147,7 +181,9 @@ function card(row, instance) {
       }
       const entry = validateEmbed(spec.origin, spec.path, { local });
       const iframe = Object.assign(element('iframe'), { title: heading.textContent });
+      if (spec.compact === true) iframe.classList.add('compact-frame');
       const frame = mountFrame({ iframe, entry, instance: row.id, local, downloads: spec.downloads === true,
+        externalLinks: spec.externalLinks === true, presentation: thumbnail ? updatePresentation() : undefined,
         connect: () => instance.live.reconnect(row.id),
         change: output => instance.live.publish(row.id, output),
         status: label => {
@@ -157,7 +193,8 @@ function card(row, instance) {
         },
       });
       instance.frames.set(row.id, frame);
-      widget.append(iframe);
+      panel.append(iframe);
+      updatePresentation();
     } catch {
       status.textContent = 'Widget unavailable';
       status.classList.remove('connected');
@@ -166,8 +203,8 @@ function card(row, instance) {
   };
   const retry = button('Retry widget', mount);
   retry.hidden = true;
-  widget.append(retry);
-  return { widget, heading, settings, mount, signature: owns(row) };
+  widget.append(retry, panel);
+  return { widget, heading, settings, mount, signature: owns(row), updatePresentation };
 }
 
 function dispose(instance) {
@@ -232,7 +269,7 @@ function draw() {
   current = instance.live;
   current.reconcile(view());
   const layoutChoice = view().layout === 'two-column' && view().columns === 3 ? 'three-column' : view().layout;
-  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns'], ['sidebar', 'Sidebar and stack']], layoutChoice,
+  const controls = element('div', select('Layout', [['stack', 'Stacked'], ['two-column', 'Two columns'], ['three-column', 'Three columns'], ['sidebar', 'Sidebar and stack'], ['gallery', 'Gallery']], layoutChoice,
     choice => mutate(view => {
       view.layout = choice === 'three-column' ? 'two-column' : choice;
       if (choice === 'three-column') view.columns = 3;
@@ -261,6 +298,7 @@ function draw() {
     }));
   instance.controls.replaceChildren(controls);
   instance.widgets.className = 'widgets ' + layoutChoice;
+  if (layoutChoice !== 'gallery' || !view().widgets.some(row => row.id === instance.expanded)) instance.expanded = undefined;
   instance.widgets.style.setProperty('--sidebar-rows', Math.max(1, view().widgets.length - 1));
   instance.navigation.replaceChildren(...view().widgets.map(row => button(row.title, () => {
     const target = instance.cards.get(row.id)?.widget;
@@ -278,6 +316,7 @@ function draw() {
       item.mount();
     }
     item.heading.textContent = row.title;
+    item.updatePresentation();
     const iframe = item.widget.querySelector('iframe');
     if (iframe) iframe.title = row.title;
     cardSettings(row, item.settings, item.mount);

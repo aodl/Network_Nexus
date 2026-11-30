@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { createView, validateView } from '../web/composition.js';
 import { dashboards, parseDashboard, portableDashboard } from '../web/storage.js';
 import { validateEmbed } from '../web/bridge.js';
@@ -131,4 +132,22 @@ test('sidebar dashboards have a supported fallback in saved and exported documen
   assert.deepEqual(bytes.views[1], legacyView);
   assert.deepEqual(store.load('guest'), saved);
   assert.deepEqual(parseDashboard(portableDashboard(saved)), saved);
+});
+
+test('prepared gallery has independently configured tracker instances and an unchanged review baseline', async () => {
+  const candidate = JSON.parse(await readFile(new URL('../docs/examples/nns-review.json', import.meta.url)));
+  const fleet = candidate.dashboard.views.find(view => view.id === 'canister-fleet');
+  const tracker = candidate.widgets.find(row => row.definition === 'jupiter-memo-tracker');
+  assert.equal(fleet.layout, 'gallery');
+  assert.deepEqual(fleet.bindings, []);
+  assert.equal(fleet.widgets.length, 7);
+  assert.equal(new Set(fleet.widgets.map(widget => widget.title)).size, 7);
+  assert.equal(new Set(fleet.widgets.map(widget => widget.configuration.value.initial)).size, 7);
+  for (const widget of fleet.widgets) {
+    assert.equal(widget.definition, tracker.definition);
+    assert.deepEqual(widget.inputs, tracker.inputs);
+  }
+  assert.equal(candidate.dashboard.views.find(view => view.id === 'canister-tracker-demo').widgets[0]
+    .configuration.value.initial, 'ss2fx-dyaaa-aaaar-qacoq-cai');
+  assert.equal(portableDashboard(candidate.dashboard).views.find(view => view.id === fleet.id).layout, 'stack');
 });

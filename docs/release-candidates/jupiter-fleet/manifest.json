@@ -1,0 +1,15 @@
+{
+  "runtimeRevision": "eee34fbcc928f329264f712e5b8c189c6ac35729",
+  "precedingMain": "aeb8f110c5d9688f8c762b324e459dbcd89bb573",
+  "package": {
+    "path": "packages/nx_host.wasm.gz",
+    "bytes": 447827,
+    "sha256": "c10edd8c41d1c47a8f1320be663169824a80119a9692ea58801ec674c0189df4"
+  },
+  "wasm": {
+    "bytes": 1381868,
+    "sha256": "8a227845c162252bcd7a3bf87abba3aa54e4b841af6fd25d2550e5e3fb0c4b85"
+  },
+  "target": "wasm32-unknown-unknown",
+  "productionInstallAuthorized": false
+}

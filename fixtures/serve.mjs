@@ -46,7 +46,7 @@ async function serve(req, res, { widget, host, role, catalogue, frames = [] }) {
     ...['bridge.js', 'composition.js', 'widget-entry.js'].map(name => ['/' + name, ['../web/' + name, 'text/javascript']]),
   ] : [
     ['/', ['../web/index.html', 'text/html']], ['/styles.css', ['../web/styles.css', 'text/css']],
-    ...['app.js', 'bridge.js', 'composition.js', 'storage.js'].map(name => ['/' + name, ['../web/' + name, 'text/javascript']]),
+    ...['app.js', 'bridge.js', 'composition.js', 'storage.js', 'presentation.js'].map(name => ['/' + name, ['../web/' + name, 'text/javascript']]),
     ...[['index.html', 'text/html'], ['preview.css', 'text/css'], ['preview.js', 'text/javascript'], ['descriptor.js', 'text/javascript']]
       .map(([name, mime]) => ['/tools/descriptors/' + name, ['../tools/descriptors/' + name, mime]]),
     ...['bridge.js', 'composition.js', 'presentation.js'].map(name => ['/web/' + name, ['../web/' + name, 'text/javascript']]),

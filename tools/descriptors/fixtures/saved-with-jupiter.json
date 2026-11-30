@@ -428,7 +428,8 @@
           "outputs": []
         }
       ],
-      "bindings": []
+      "bindings": [],
+      "layoutPreference": "gallery"
     },
     {
       "id": "canister-tracker-demo",
@@ -458,7 +459,8 @@
           "outputs": []
         }
       ],
-      "bindings": []
+      "bindings": [],
+      "layoutPreference": "gallery"
     }
   ]
 }

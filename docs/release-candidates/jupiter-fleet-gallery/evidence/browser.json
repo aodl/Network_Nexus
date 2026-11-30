@@ -1,0 +1,153 @@
+{
+  "measured": {
+    "fleet": {
+      "ms": 18723,
+      "requests": [
+        "get_canister_overview",
+        "get_canister_overview",
+        "get_canister_overview",
+        "get_cycles_history",
+        "get_canister_overview",
+        "get_canister_overview",
+        "get_cycles_history",
+        "get_canister_overview",
+        "get_canister_overview"
+      ],
+      "statuses": {
+        "Network Nexus host": "Not tracked by Jupiter Historian.",
+        "Subnet Activity": "Not tracked by Jupiter Historian.",
+        "Membership Inspector": "Not tracked by Jupiter Historian.",
+        "IC Node Map": "Not tracked by Jupiter Historian.",
+        "Node Performance": "Not tracked by Jupiter Historian.",
+        "Shared reviewer": "Latest sample: 29 Nov 2026, 22:21 UTC",
+        "IC Widgets standalone": "Latest sample: 29 Nov 2026, 22:21 UTC"
+      }
+    },
+    "oneThumbnail": {
+      "ms": 4784,
+      "requests": [
+        "get_canister_overview",
+        "get_cycles_history"
+      ]
+    },
+    "expansion": {
+      "ms": 1290,
+      "requests": [
+        "get_commitment_history",
+        "get_public_status",
+        "list_canisters",
+        "fetch_canister_logs",
+        "get_commitment_route_summaries",
+        "get_account_identifier_transactions"
+      ]
+    },
+    "collapse": {
+      "ms": 87,
+      "requests": []
+    },
+    "reopen": {
+      "ms": 88,
+      "requests": []
+    },
+    "Latest Year": {
+      "ms": 1859,
+      "requests": [
+        "get_canister_overview",
+        "get_commitment_history",
+        "get_cycles_history",
+        "get_public_status",
+        "list_canisters",
+        "fetch_canister_logs",
+        "get_commitment_route_summaries",
+        "get_account_identifier_transactions"
+      ]
+    },
+    "All": {
+      "ms": 1052,
+      "requests": [
+        "get_canister_overview",
+        "get_commitment_history",
+        "get_cycles_history",
+        "get_public_status",
+        "list_canisters",
+        "fetch_canister_logs",
+        "get_commitment_route_summaries",
+        "get_account_identifier_transactions"
+      ]
+    },
+    "Latest Month": {
+      "ms": 116,
+      "requests": []
+    }
+  },
+  "methods": [
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_cycles_history",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_cycles_history",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_cycles_history",
+    "get_commitment_history",
+    "get_public_status",
+    "list_canisters",
+    "fetch_canister_logs",
+    "get_commitment_route_summaries",
+    "get_account_identifier_transactions",
+    "get_canister_overview",
+    "get_commitment_history",
+    "get_cycles_history",
+    "get_public_status",
+    "list_canisters",
+    "fetch_canister_logs",
+    "get_commitment_route_summaries",
+    "get_account_identifier_transactions",
+    "get_canister_overview",
+    "get_commitment_history",
+    "get_cycles_history",
+    "get_public_status",
+    "list_canisters",
+    "fetch_canister_logs",
+    "get_commitment_route_summaries",
+    "get_account_identifier_transactions",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_commitment_history",
+    "get_cycles_history",
+    "get_public_status",
+    "list_canisters",
+    "fetch_canister_logs",
+    "get_commitment_route_summaries",
+    "get_account_identifier_transactions",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_canister_overview",
+    "get_commitment_history",
+    "get_cycles_history",
+    "get_public_status",
+    "list_canisters",
+    "fetch_canister_logs",
+    "get_commitment_route_summaries",
+    "get_account_identifier_transactions",
+    "get_canister_overview",
+    "get_cycles_history",
+    "get_canister_overview",
+    "get_commitment_history",
+    "get_cycles_history",
+    "get_public_status",
+    "list_canisters",
+    "fetch_canister_logs",
+    "get_commitment_route_summaries",
+    "get_account_identifier_transactions",
+    "get_canister_overview"
+  ],
+  "errors": [],
+  "denied": [],
+  "unauthorizedFrameBlocked": true
+}
