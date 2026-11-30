@@ -75,3 +75,17 @@ details > .controls, .editor form { margin-top: .5rem; }
 @media (min-width: 46rem) and (max-width: 55.999rem) {
   section:has(> .widgets.sidebar) > .widget-jump { display: flex; }
 }
+
+@media (min-width: 56rem) {
+  section:has(> .widgets.sidebar) > .widget-jump:not(:empty) {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-inline-start: calc(clamp(16rem, 24vw, 23rem) + .8rem);
+    padding-block: .4rem .55rem;
+    background: #edf2f4;
+  }
+  .widgets.sidebar > article { scroll-margin-block-start: 4rem; }
+  .widgets.sidebar > article:nth-child(n+3) iframe { height: min(34rem, 73vh); }
+}
