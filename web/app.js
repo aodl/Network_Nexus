@@ -219,7 +219,7 @@ function draw() {
   try {
     const choices = new Map([...store.list(), dashboard].map(row => [row.id, row.title]));
     if (!choices.has(mainId)) choices.set(mainId, configuration.dashboard.title);
-    $('dashboards').replaceChildren(select('Dashboard', [...choices], dashboard.id, id => {
+    const chooser = select('Dashboard', [...choices], dashboard.id, id => {
       if (id === dashboard.id) return;
       if (dirty && !confirm('Switch dashboards and discard unsaved changes?')) { draw(); return; }
       clearViews();
@@ -227,7 +227,9 @@ function draw() {
       dashboard = store.load(id) ?? initial();
       selected = savedView();
       draw();
-    }));
+    });
+    chooser.querySelector('select').title = dashboard.title;
+    $('dashboards').replaceChildren(chooser);
   } catch (error) { $('status').textContent = error.message; }
   $('views').replaceChildren(...dashboard.views.map(row => {
     const control = button(row.title, () => {
