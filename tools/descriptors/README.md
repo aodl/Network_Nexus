@@ -29,3 +29,13 @@ node fixtures/browser.mjs
 ```
 
 The Chromium runs verified the desktop and 390-pixel preview, the actual proposal download, hostile text rendering as text, and zero outside requests. The existing host browser rehearsal covered MessagePort routing, generation replacement, empty scope and saved dashboard restoration. [Desktop preview](evidence/descriptor-desktop.png) · [390-pixel preview](evidence/descriptor-mobile.png)
+
+## Publisher preparation
+
+```sh
+node tools/descriptors/prepare-publication.mjs PUBLISHER_ORIGIN NEW_OUTPUT_DIRECTORY DESCRIPTOR_JSON...
+```
+
+This prepares exact descriptor bytes and a version 1 publisher index at `/.well-known/network-nexus-widgets.json`. The qualified identity is the canonical publisher canister principal followed by a slash and the stable widget ID. An index binds each stable ID to an exact same-origin descriptor path and its SHA-256. Release versions and descriptors may change while that qualified identity stays stable.
+
+A publisher can review the staged files and serve them as certified JSON on those exact paths. Use the existing verifier on each descriptor URL with the staged digest and desired host origin. The staging tool does not certify a file or publish it to a canister. An operator can inspect a published index using `node tools/descriptors/verify-publisher.mjs PUBLISHER_ORIGIN`. This verifies the index certificate and exact path, then lists its entries without fetching them. Trusted catalogue identifier migration and publisher deployment remain separate. The running host has no discovery or installation path for these files.

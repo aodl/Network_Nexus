@@ -16,7 +16,7 @@ function keys(value, required, optional = []) {
   return object(value) && required.every(key => own(value, key))
     && Object.keys(value).every(key => required.includes(key) || optional.includes(key));
 }
-function identifier(value) {
+export function identifier(value) {
   return typeof value === 'string' && id.test(value) && !['__proto__', 'constructor', 'prototype'].includes(value);
 }
 export function certifiedLocation(origin, path) {
