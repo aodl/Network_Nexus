@@ -132,3 +132,17 @@ test('sidebar dashboards have a supported fallback in saved and exported documen
   assert.deepEqual(store.load('guest'), saved);
   assert.deepEqual(parseDashboard(portableDashboard(saved)), saved);
 });
+
+test('prepared fleet view binds a typed external tracker alongside the retained review views', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const candidate = JSON.parse(await readFile(new URL('../docs/examples/nns-review.json', import.meta.url), 'utf8'));
+  const fleet = candidate.dashboard.views.find(view => view.id === 'canister-fleet');
+  const tracker = candidate.widgets.find(row => row.definition === 'jupiter-memo-tracker');
+  const watchlist = candidate.widgets.find(row => row.definition === 'jupiter-watchlist');
+  assert.deepEqual(fleet.bindings, [{ from: { widget: 'watchlist', port: 'canister' }, to: { widget: 'tracker', port: 'canister' } }]);
+  assert.deepEqual(tracker.inputs, watchlist.outputs);
+  assert.ok(candidate.dashboard.views.length > 1);
+  assert.equal(watchlist.configuration.value.watchlist.length, 8);
+  assert.equal(candidate.widgets.filter(row => row.externalLinks === true).length, 1);
+  assert.equal(validateEmbed(tracker.origin, tracker.path).href, tracker.origin + tracker.path);
+});

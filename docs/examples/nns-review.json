@@ -182,6 +182,83 @@
       ],
       "outputs": [],
       "downloads": false
+    },
+    {
+      "definition": "jupiter-watchlist",
+      "title": "Canister watchlist",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net",
+      "path": "/canister-watchlist",
+      "configuration": {
+        "version": 1,
+        "value": {
+          "initial": "ss2fx-dyaaa-aaaar-qacoq-cai",
+          "watchlist": [
+            {
+              "label": "Tracked example",
+              "canister": "ss2fx-dyaaa-aaaar-qacoq-cai"
+            },
+            {
+              "label": "Network Nexus host",
+              "canister": "5i3qr-tyaaa-aaaar-qcjaq-cai"
+            },
+            {
+              "label": "Subnet Activity",
+              "canister": "mdoiw-yaaaa-aaaas-am2ca-cai"
+            },
+            {
+              "label": "Membership Inspector",
+              "canister": "mepoc-vyaaa-aaaas-am2cq-cai"
+            },
+            {
+              "label": "IC Node Map",
+              "canister": "mnmf6-dqaaa-aaaas-am2da-cai"
+            },
+            {
+              "label": "Node Performance",
+              "canister": "mkndk-oiaaa-aaaas-am2dq-cai"
+            },
+            {
+              "label": "Shared reviewer",
+              "canister": "s34gv-3qaaa-aaaar-qcifa-cai"
+            },
+            {
+              "label": "IC Widgets standalone",
+              "canister": "s45ab-wiaaa-aaaar-qcifq-cai"
+            }
+          ]
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "canister",
+          "profile": {
+            "id": "urn:ic:canister-selection",
+            "major": 1
+          }
+        }
+      ]
+    },
+    {
+      "definition": "jupiter-memo-tracker",
+      "title": "Jupiter Memo Tracker",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net",
+      "path": "/memo-tracker",
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "inputs": [
+        {
+          "id": "canister",
+          "profile": {
+            "id": "urn:ic:canister-selection",
+            "major": 1
+          }
+        }
+      ],
+      "outputs": [],
+      "externalLinks": true
     }
   ],
   "dashboard": {
@@ -458,6 +535,100 @@
               "major": 1
             },
             "value": "api-boundary"
+          }
+        ]
+      },
+      {
+        "id": "canister-fleet",
+        "title": "Canister fleet",
+        "layout": "stack",
+        "inputs": [],
+        "widgets": [
+          {
+            "id": "watchlist",
+            "definition": "jupiter-watchlist",
+            "title": "Canister watchlist",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "ss2fx-dyaaa-aaaar-qacoq-cai",
+                "watchlist": [
+                  {
+                    "label": "Tracked example",
+                    "canister": "ss2fx-dyaaa-aaaar-qacoq-cai"
+                  },
+                  {
+                    "label": "Network Nexus host",
+                    "canister": "5i3qr-tyaaa-aaaar-qcjaq-cai"
+                  },
+                  {
+                    "label": "Subnet Activity",
+                    "canister": "mdoiw-yaaaa-aaaas-am2ca-cai"
+                  },
+                  {
+                    "label": "Membership Inspector",
+                    "canister": "mepoc-vyaaa-aaaas-am2cq-cai"
+                  },
+                  {
+                    "label": "IC Node Map",
+                    "canister": "mnmf6-dqaaa-aaaas-am2da-cai"
+                  },
+                  {
+                    "label": "Node Performance",
+                    "canister": "mkndk-oiaaa-aaaas-am2dq-cai"
+                  },
+                  {
+                    "label": "Shared reviewer",
+                    "canister": "s34gv-3qaaa-aaaar-qcifa-cai"
+                  },
+                  {
+                    "label": "IC Widgets standalone",
+                    "canister": "s45ab-wiaaa-aaaar-qcifq-cai"
+                  }
+                ]
+              }
+            },
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "tracker",
+            "definition": "jupiter-memo-tracker",
+            "title": "Jupiter Memo Tracker",
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          }
+        ],
+        "bindings": [
+          {
+            "from": {
+              "widget": "watchlist",
+              "port": "canister"
+            },
+            "to": {
+              "widget": "tracker",
+              "port": "canister"
+            }
           }
         ]
       }
