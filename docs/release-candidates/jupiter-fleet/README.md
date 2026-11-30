@@ -1,5 +1,7 @@
 # Canister fleet integration candidate
 
+Superseded by the [tracker gallery candidate](../jupiter-fleet-gallery/README.md). This record preserves the earlier design and exact package for review history.
+
 The prepared dashboard catalogue adds a Canister fleet view alongside the existing Activity review and API Boundary views. The selector and Memo Tracker are separately framed documents served by the same independent Jupiter frontend canister. The host routes `urn:ic:canister-selection` major 1 as opaque typed data. The watchlist, initial canister and binding are normal dashboard configuration. History and current selector output remain inside the running view.
 
 The trusted catalogue declares a compact watchlist frame and enables deliberate external link navigation for the tracker frame. Both settings are generic capabilities and default off. The available production host and frame origins and the `network-nexus/0.1` wire protocol stay the same. The host contains no Historian or ICP Index client. [Catalogue](../../examples/nns-review.json) · [Widget contract](../../WIDGET_CONTRACT.md)

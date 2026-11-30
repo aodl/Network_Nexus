@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "runtime_revision": "21012fcdebff857d639d583d6fec6dca9fb583b0",
+  "deployment_catalogue": "docs/examples/nns-review.json",
+  "package": {
+    "path": "packages/nx_host.wasm.gz",
+    "gzip_bytes": 448538,
+    "gzip_sha256": "5254b13dadbd12793b073482cc0ae48af4aabcde7ad2148f61cff0a13fca8bd2",
+    "wasm_bytes": 1386476,
+    "wasm_sha256": "12a38bc3214ec112dab633a2dbca5e451acdf94b4703785dc82b678843835b39"
+  },
+  "production_host": "5i3qr-tyaaa-aaaar-qcjaq-cai",
+  "production_installation": "paused",
+  "preceding_production_gzip_sha256": "e39d1fd11851d3e79fd9bf64916594f83d89cb4588f465adf160993e2aa0dae4",
+  "supersedes_gzip_sha256": "c10edd8c41d1c47a8f1320be663169824a80119a9692ea58801ec674c0189df4"
+}
