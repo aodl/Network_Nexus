@@ -1,0 +1,23 @@
+{
+  "widths": [
+    {
+      "viewport": 320,
+      "document": 320,
+      "selectorRight": 308
+    },
+    {
+      "viewport": 390,
+      "document": 390,
+      "selectorRight": 378
+    },
+    {
+      "viewport": 1360,
+      "document": 1360,
+      "selectorRight": 1039
+    }
+  ],
+  "fullTitle": "Previously saved review dashboard with a long title for proposal navigation and team evidence",
+  "savedDashboardPreserved": true,
+  "galleryCards": 7,
+  "reviewerChartAndSameFrame": true
+}

@@ -1,0 +1,1 @@
+Before 2,298,386,111,055, after 2,285,875,212,182; observed decrease 12,510,898,873 cycles including idle burn; 601.26 additional idle days after freezing and one fallback.
