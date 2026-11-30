@@ -1,0 +1,161 @@
+{
+  "test": {
+    "/": {
+      "sha256": "590ce918231ab332f531b302e0c9ff5ccafe90e93e828c2692087274c09013d5",
+      "bytes": 126458,
+      "entry": null,
+      "withoutAssetVersion": "4f9af7c90af1c4a352144144acc7675562190327d217a1f1f9463a7afd51b962"
+    },
+    "/generated/chunks/chunk-BA74K5BV.js": {
+      "sha256": "c32615d9c1dfacc74b38b9a7dc586c9fdb377fbb010cd76033950ccb5eff1e6b",
+      "bytes": 1081,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-HROXXERD.js": {
+      "sha256": "792cef502a893ffb1afd299a23573eb2f6872f42826970ddcf5a3c449e35bff3",
+      "bytes": 208429,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-PLOU2XXK.js": {
+      "sha256": "906b0f4ea54e0ba74041fcb0ec41e992c394e016ed5919d99c881f8e6a84d50f",
+      "bytes": 46719,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-YEI47CZU.js": {
+      "sha256": "89cc413d4f93ca7d619e4066c5fc04bf5f9e7f39757e9d91471e0091d693a905",
+      "bytes": 51772,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/tracker.0f173e489a0a.js": {
+      "sha256": "0f173e489a0a98c5877b240400841949f9cf978df2bf1a55126e4419625d3822",
+      "bytes": 4754,
+      "entry": "/memo-tracker"
+    },
+    "/generated/tracker.41f409cb157c.css": {
+      "sha256": "41f409cb157cbbf4ebfbb02b0f93efc1fded0539278b3ba7dd6c99d3bf8aeaa4",
+      "bytes": 1503,
+      "entry": "/memo-tracker"
+    },
+    "/jupiter_faucet_token_logo.svg": {
+      "sha256": "37b691d68bbc7011a8623f71667b3d87412aa94956f97e59c8af41b372b48082",
+      "bytes": 398120,
+      "entry": "/memo-tracker"
+    },
+    "/memo-tracker": {
+      "sha256": "9aa7659811278c9b649036859d9a31e81b0585ef312f1edd626188e09065538f",
+      "bytes": 1877,
+      "entry": null
+    },
+    "/metrics.css": {
+      "sha256": "b6f585b91deaea3335667e4dd6b818fe9b6cc3304260e9c430e390092e76bef4",
+      "bytes": 41512,
+      "entry": "/memo-tracker"
+    }
+  },
+  "production": {
+    "/": {
+      "sha256": "712c713e73f3e20141d51d7b1de46e000fc8965951e0649de7c82ab1a7f0c61b",
+      "bytes": 126206,
+      "entry": null,
+      "withoutAssetVersion": "4f9af7c90af1c4a352144144acc7675562190327d217a1f1f9463a7afd51b962"
+    },
+    "/generated/chunks/chunk-BA74K5BV.js": {
+      "sha256": "c32615d9c1dfacc74b38b9a7dc586c9fdb377fbb010cd76033950ccb5eff1e6b",
+      "bytes": 1081,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-HROXXERD.js": {
+      "sha256": "792cef502a893ffb1afd299a23573eb2f6872f42826970ddcf5a3c449e35bff3",
+      "bytes": 208429,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-PLOU2XXK.js": {
+      "sha256": "906b0f4ea54e0ba74041fcb0ec41e992c394e016ed5919d99c881f8e6a84d50f",
+      "bytes": 46719,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-YEI47CZU.js": {
+      "sha256": "89cc413d4f93ca7d619e4066c5fc04bf5f9e7f39757e9d91471e0091d693a905",
+      "bytes": 51772,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/tracker.0f173e489a0a.js": {
+      "sha256": "0f173e489a0a98c5877b240400841949f9cf978df2bf1a55126e4419625d3822",
+      "bytes": 4754,
+      "entry": "/memo-tracker"
+    },
+    "/generated/tracker.41f409cb157c.css": {
+      "sha256": "41f409cb157cbbf4ebfbb02b0f93efc1fded0539278b3ba7dd6c99d3bf8aeaa4",
+      "bytes": 1503,
+      "entry": "/memo-tracker"
+    },
+    "/jupiter_faucet_token_logo.svg": {
+      "sha256": "37b691d68bbc7011a8623f71667b3d87412aa94956f97e59c8af41b372b48082",
+      "bytes": 398120,
+      "entry": "/memo-tracker"
+    },
+    "/memo-tracker": {
+      "sha256": "9aa7659811278c9b649036859d9a31e81b0585ef312f1edd626188e09065538f",
+      "bytes": 1877,
+      "entry": null
+    },
+    "/metrics.css": {
+      "sha256": "b6f585b91deaea3335667e4dd6b818fe9b6cc3304260e9c430e390092e76bef4",
+      "bytes": 41512,
+      "entry": "/memo-tracker"
+    }
+  },
+  "custom": {
+    "/": {
+      "sha256": "712c713e73f3e20141d51d7b1de46e000fc8965951e0649de7c82ab1a7f0c61b",
+      "bytes": 126206,
+      "entry": null,
+      "withoutAssetVersion": "4f9af7c90af1c4a352144144acc7675562190327d217a1f1f9463a7afd51b962"
+    },
+    "/generated/chunks/chunk-BA74K5BV.js": {
+      "sha256": "c32615d9c1dfacc74b38b9a7dc586c9fdb377fbb010cd76033950ccb5eff1e6b",
+      "bytes": 1081,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-HROXXERD.js": {
+      "sha256": "792cef502a893ffb1afd299a23573eb2f6872f42826970ddcf5a3c449e35bff3",
+      "bytes": 208429,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-PLOU2XXK.js": {
+      "sha256": "906b0f4ea54e0ba74041fcb0ec41e992c394e016ed5919d99c881f8e6a84d50f",
+      "bytes": 46719,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/chunks/chunk-YEI47CZU.js": {
+      "sha256": "89cc413d4f93ca7d619e4066c5fc04bf5f9e7f39757e9d91471e0091d693a905",
+      "bytes": 51772,
+      "entry": "/generated/tracker.0f173e489a0a.js"
+    },
+    "/generated/tracker.0f173e489a0a.js": {
+      "sha256": "0f173e489a0a98c5877b240400841949f9cf978df2bf1a55126e4419625d3822",
+      "bytes": 4754,
+      "entry": "/memo-tracker"
+    },
+    "/generated/tracker.41f409cb157c.css": {
+      "sha256": "41f409cb157cbbf4ebfbb02b0f93efc1fded0539278b3ba7dd6c99d3bf8aeaa4",
+      "bytes": 1503,
+      "entry": "/memo-tracker"
+    },
+    "/jupiter_faucet_token_logo.svg": {
+      "sha256": "37b691d68bbc7011a8623f71667b3d87412aa94956f97e59c8af41b372b48082",
+      "bytes": 398120,
+      "entry": "/memo-tracker"
+    },
+    "/memo-tracker": {
+      "sha256": "9aa7659811278c9b649036859d9a31e81b0585ef312f1edd626188e09065538f",
+      "bytes": 1877,
+      "entry": null
+    },
+    "/metrics.css": {
+      "sha256": "b6f585b91deaea3335667e4dd6b818fe9b6cc3304260e9c430e390092e76bef4",
+      "bytes": 41512,
+      "entry": "/memo-tracker"
+    }
+  }
+}
