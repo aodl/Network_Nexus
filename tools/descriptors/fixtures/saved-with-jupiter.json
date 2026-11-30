@@ -281,51 +281,16 @@
       "inputs": [],
       "widgets": [
         {
-          "id": "watchlist",
-          "title": "Canister watchlist",
-          "definition": "jupiter-watchlist",
+          "id": "tracker-2",
+          "title": "Network Nexus host",
+          "definition": "jupiter-memo-tracker",
           "configuration": {
             "version": 1,
             "value": {
-              "initial": "ss2fx-dyaaa-aaaar-qacoq-cai",
-              "watchlist": [
-                {
-                  "label": "Tracked example",
-                  "canister": "ss2fx-dyaaa-aaaar-qacoq-cai"
-                },
-                {
-                  "label": "Network Nexus host",
-                  "canister": "5i3qr-tyaaa-aaaar-qcjaq-cai"
-                },
-                {
-                  "label": "Subnet Activity",
-                  "canister": "mdoiw-yaaaa-aaaas-am2ca-cai"
-                },
-                {
-                  "label": "Membership Inspector",
-                  "canister": "mepoc-vyaaa-aaaas-am2cq-cai"
-                },
-                {
-                  "label": "IC Node Map",
-                  "canister": "mnmf6-dqaaa-aaaas-am2da-cai"
-                },
-                {
-                  "label": "Node Performance",
-                  "canister": "mkndk-oiaaa-aaaas-am2dq-cai"
-                },
-                {
-                  "label": "Shared reviewer",
-                  "canister": "s34gv-3qaaa-aaaar-qcifa-cai"
-                },
-                {
-                  "label": "IC Widgets standalone",
-                  "canister": "s45ab-wiaaa-aaaar-qcifq-cai"
-                }
-              ]
+              "initial": "5i3qr-tyaaa-aaaar-qcjaq-cai"
             }
           },
-          "inputs": [],
-          "outputs": [
+          "inputs": [
             {
               "id": "canister",
               "profile": {
@@ -333,15 +298,123 @@
                 "major": 1
               }
             }
-          ]
+          ],
+          "outputs": []
         },
         {
-          "id": "tracker",
-          "title": "Jupiter Memo Tracker",
+          "id": "tracker-3",
+          "title": "Subnet Activity",
           "definition": "jupiter-memo-tracker",
           "configuration": {
             "version": 1,
-            "value": {}
+            "value": {
+              "initial": "mdoiw-yaaaa-aaaas-am2ca-cai"
+            }
+          },
+          "inputs": [
+            {
+              "id": "canister",
+              "profile": {
+                "id": "urn:ic:canister-selection",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "tracker-4",
+          "title": "Membership Inspector",
+          "definition": "jupiter-memo-tracker",
+          "configuration": {
+            "version": 1,
+            "value": {
+              "initial": "mepoc-vyaaa-aaaas-am2cq-cai"
+            }
+          },
+          "inputs": [
+            {
+              "id": "canister",
+              "profile": {
+                "id": "urn:ic:canister-selection",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "tracker-5",
+          "title": "IC Node Map",
+          "definition": "jupiter-memo-tracker",
+          "configuration": {
+            "version": 1,
+            "value": {
+              "initial": "mnmf6-dqaaa-aaaas-am2da-cai"
+            }
+          },
+          "inputs": [
+            {
+              "id": "canister",
+              "profile": {
+                "id": "urn:ic:canister-selection",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "tracker-6",
+          "title": "Node Performance",
+          "definition": "jupiter-memo-tracker",
+          "configuration": {
+            "version": 1,
+            "value": {
+              "initial": "mkndk-oiaaa-aaaas-am2dq-cai"
+            }
+          },
+          "inputs": [
+            {
+              "id": "canister",
+              "profile": {
+                "id": "urn:ic:canister-selection",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "tracker-7",
+          "title": "Shared reviewer",
+          "definition": "jupiter-memo-tracker",
+          "configuration": {
+            "version": 1,
+            "value": {
+              "initial": "s34gv-3qaaa-aaaar-qcifa-cai"
+            }
+          },
+          "inputs": [
+            {
+              "id": "canister",
+              "profile": {
+                "id": "urn:ic:canister-selection",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "tracker-8",
+          "title": "IC Widgets standalone",
+          "definition": "jupiter-memo-tracker",
+          "configuration": {
+            "version": 1,
+            "value": {
+              "initial": "s45ab-wiaaa-aaaar-qcifq-cai"
+            }
           },
           "inputs": [
             {
@@ -355,18 +428,37 @@
           "outputs": []
         }
       ],
-      "bindings": [
+      "bindings": []
+    },
+    {
+      "id": "canister-tracker-demo",
+      "title": "Tracker example",
+      "layout": "stack",
+      "inputs": [],
+      "widgets": [
         {
-          "from": {
-            "widget": "watchlist",
-            "port": "canister"
+          "id": "tracked-example",
+          "title": "Tracked example",
+          "definition": "jupiter-memo-tracker",
+          "configuration": {
+            "version": 1,
+            "value": {
+              "initial": "ss2fx-dyaaa-aaaar-qacoq-cai"
+            }
           },
-          "to": {
-            "widget": "tracker",
-            "port": "canister"
-          }
+          "inputs": [
+            {
+              "id": "canister",
+              "profile": {
+                "id": "urn:ic:canister-selection",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
         }
-      ]
+      ],
+      "bindings": []
     }
   ]
 }

@@ -49,7 +49,7 @@ async function serve(req, res, { widget, host, role, catalogue, frames = [] }) {
     ...['app.js', 'bridge.js', 'composition.js', 'storage.js'].map(name => ['/' + name, ['../web/' + name, 'text/javascript']]),
     ...[['index.html', 'text/html'], ['preview.css', 'text/css'], ['preview.js', 'text/javascript'], ['descriptor.js', 'text/javascript']]
       .map(([name, mime]) => ['/tools/descriptors/' + name, ['../tools/descriptors/' + name, mime]]),
-    ...['bridge.js', 'composition.js'].map(name => ['/web/' + name, ['../web/' + name, 'text/javascript']]),
+    ...['bridge.js', 'composition.js', 'presentation.js'].map(name => ['/web/' + name, ['../web/' + name, 'text/javascript']]),
   ]);
   const csp = "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; "
     + (widget ? 'frame-ancestors ' + host + "; frame-src 'none'" : "frame-ancestors 'none'; frame-src " + frames.join(' '));

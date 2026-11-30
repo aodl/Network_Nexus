@@ -1,3 +1,4 @@
+import { supportsThumbnails } from '../../web/presentation.js';
 import { protocol, validateEmbed } from '../../web/bridge.js';
 
 export const maxDescriptorBytes = 32768;
@@ -73,11 +74,13 @@ export function parseDescriptor(bytes, { source, host } = {}) {
   let value;
   try { value = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)); }
   catch { throw new Error('Descriptor must be valid UTF-8 JSON.'); }
-  requireThat(keys(value, ['schemaVersion', 'widgetId', 'version', 'title', 'origin', 'entryPath', 'protocol', 'embeddingOrigins', 'inputs', 'outputs', 'configuration', 'requestedCapabilities'], ['status', 'compact'])
+  requireThat(keys(value, ['schemaVersion', 'widgetId', 'version', 'title', 'origin', 'entryPath', 'protocol', 'embeddingOrigins', 'inputs', 'outputs', 'configuration', 'requestedCapabilities'], ['status', 'compact', 'presentation'])
     && value.schemaVersion === 1 && identifier(value.widgetId) && value.protocol === protocol
     && text(value.title, 120) && text(value.version, 32) && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value.version)
     && (value.status === undefined || ['active', 'deprecated'].includes(value.status))
     && (value.compact === undefined || typeof value.compact === 'boolean'), 'Unsupported or invalid version 1 descriptor.');
+  requireThat(value.presentation === undefined || (keys(value.presentation, ['version', 'modes'])
+    && supportsThumbnails(value.presentation)), 'Invalid version 1 presentation capability.');
   const entry = validateEmbed(value.origin, value.entryPath);
   requireThat(entry.href === certifiedLocation(value.origin, value.entryPath).href, 'Invalid exact widget entry path.');
   requireThat(Array.isArray(value.embeddingOrigins) && value.embeddingOrigins.length > 0 && value.embeddingOrigins.length <= 8
@@ -121,6 +124,7 @@ export function reviewProposal(descriptor, sha256, verification = { status: 'loc
       configuration: { version: descriptor.configuration.version, value: structuredClone(descriptor.configuration.defaults) },
       inputs: structuredClone(descriptor.inputs), outputs: structuredClone(descriptor.outputs),
       ...(descriptor.compact && { compact: true }),
+      ...(descriptor.presentation && { presentation: structuredClone(descriptor.presentation) }),
     },
   };
 }
