@@ -8,8 +8,8 @@ export function parseDashboard(value) {
       || value.revision < 0 || !Array.isArray(value.views) || !value.views.length || value.views.length > 16
       || new Set(value.views.map(view => view.id)).size !== value.views.length) throw new Error('Invalid dashboard.');
   const views = value.views.map(stored => {
-    const view = stored.layout === 'stack' && stored.layoutPreference === 'sidebar'
-      ? { ...stored, layout: 'sidebar' } : stored;
+    const view = stored.layout === 'stack' && ['sidebar', 'gallery'].includes(stored.layoutPreference)
+      ? { ...stored, layout: stored.layoutPreference } : stored;
     validateView(view);
     const { id, title, layout, columns, inputs, widgets, bindings } = view;
     const port = ({ id, profile }) => ({ id, profile: { id: profile.id, major: profile.major } });
@@ -31,9 +31,9 @@ export function parseDashboard(value) {
 export function portableDashboard(value) {
   const document = parseDashboard(value);
   for (const view of document.views) {
-    if (view.layout === 'sidebar') {
+    if (['sidebar', 'gallery'].includes(view.layout)) {
+      view.layoutPreference = view.layout;
       view.layout = 'stack';
-      view.layoutPreference = 'sidebar';
     }
   }
   return document;

@@ -36,4 +36,12 @@ Sidebar views are saved and exported with `layout: "stack"` and `layoutPreferenc
 
 ## Canister selection
 
-The [prepared Canister fleet view](examples/nns-review.json) connects two certified Jupiter frontend documents from a separate application. The sender publishes `urn:ic:canister-selection` major 1 with a single `{ "canister": "<canonical principal>" }` value. A complete output replacement without the port clears the connection. The tracker validates the principal, discards earlier results and keeps history inside its frame. The typed value carries no balance, evidence or action authority. The configured watchlist and initial canister are saved as ordinary widget configuration.
+The [prepared Canister fleet view](examples/nns-review.json) uses seven independent instances of the certified Jupiter Memo Tracker. Each instance has its own title and canister configuration. An optional connection with profile `urn:ic:canister-selection` major 1 sends `{ "canister": "<canonical principal>" }` and takes precedence over the configured default. Clearing a bound input clears the tracker. No historian observations enter dashboard storage or the connection.
+
+### Optional presentation
+
+A trusted catalogue entry may declare `presentation: { "version": 1, "modes": ["full", "thumbnail"] }`. The descriptor preview exports this as a suggestion. The host uses the capability only when its trusted catalogue approves the entry. Widgets without it receive their normal full layout.
+
+The host includes `presentation: { version: 1, mode }` in the initial and subsequent `configure` snapshots for supporting widgets. On a presentation-only change it sends a separate `presentation` message on the existing MessagePort with the active session, instance and generation, version 1, mode and a strictly increasing sequence within that generation. This change does not replace the iframe, change the generation, invalidate typed inputs or grant sandbox permissions. A supporting widget defaults to full without a supported presentation value.
+
+Gallery layout keeps expansion transient. Only the stored layout preference, configured title and configuration are portable. Older hosts display a saved gallery as a stack.

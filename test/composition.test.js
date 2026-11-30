@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { createView, validateView } from '../web/composition.js';
 import { dashboards, parseDashboard, portableDashboard } from '../web/storage.js';
 import { validateEmbed } from '../web/bridge.js';
@@ -133,16 +134,20 @@ test('sidebar dashboards have a supported fallback in saved and exported documen
   assert.deepEqual(parseDashboard(portableDashboard(saved)), saved);
 });
 
-test('prepared fleet view binds a typed external tracker alongside the retained review views', async () => {
-  const { readFile } = await import('node:fs/promises');
-  const candidate = JSON.parse(await readFile(new URL('../docs/examples/nns-review.json', import.meta.url), 'utf8'));
+test('prepared gallery has independently configured tracker instances and an unchanged review baseline', async () => {
+  const candidate = JSON.parse(await readFile(new URL('../docs/examples/nns-review.json', import.meta.url)));
   const fleet = candidate.dashboard.views.find(view => view.id === 'canister-fleet');
   const tracker = candidate.widgets.find(row => row.definition === 'jupiter-memo-tracker');
-  const watchlist = candidate.widgets.find(row => row.definition === 'jupiter-watchlist');
-  assert.deepEqual(fleet.bindings, [{ from: { widget: 'watchlist', port: 'canister' }, to: { widget: 'tracker', port: 'canister' } }]);
-  assert.deepEqual(tracker.inputs, watchlist.outputs);
-  assert.ok(candidate.dashboard.views.length > 1);
-  assert.equal(watchlist.configuration.value.watchlist.length, 8);
-  assert.equal(candidate.widgets.filter(row => row.externalLinks === true).length, 1);
-  assert.equal(validateEmbed(tracker.origin, tracker.path).href, tracker.origin + tracker.path);
+  assert.equal(fleet.layout, 'gallery');
+  assert.deepEqual(fleet.bindings, []);
+  assert.equal(fleet.widgets.length, 7);
+  assert.equal(new Set(fleet.widgets.map(widget => widget.title)).size, 7);
+  assert.equal(new Set(fleet.widgets.map(widget => widget.configuration.value.initial)).size, 7);
+  for (const widget of fleet.widgets) {
+    assert.equal(widget.definition, tracker.definition);
+    assert.deepEqual(widget.inputs, tracker.inputs);
+  }
+  assert.equal(candidate.dashboard.views.find(view => view.id === 'canister-tracker-demo').widgets[0]
+    .configuration.value.initial, 'ss2fx-dyaaa-aaaar-qacoq-cai');
+  assert.equal(portableDashboard(candidate.dashboard).views.find(view => view.id === fleet.id).layout, 'stack');
 });

@@ -25,6 +25,7 @@ $('descriptor').addEventListener('change', async event => {
       Entry: descriptor.origin + descriptor.entryPath,
       Protocol: descriptor.protocol,
       'Publisher status': descriptor.status || 'active',
+      Presentation: descriptor.presentation?.modes.join(', ') || 'full',
       'Embedding origins': descriptor.embeddingOrigins.join(', '),
       'Requested capabilities': descriptor.requestedCapabilities.join(', ') || 'None',
       'Approved capabilities': 'None',

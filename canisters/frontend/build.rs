@@ -19,6 +19,7 @@ fn main() {
         "styles.css",
         "app.js",
         "bridge.js",
+        "presentation.js",
         "composition.js",
         "storage.js",
         "catalogue.json",

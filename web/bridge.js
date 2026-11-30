@@ -40,10 +40,14 @@ export function validateEmbed(origin, path, { local = false } = {}) {
   return entry;
 }
 
-export function mountFrame({ iframe, entry, instance, connect, change, status, local = false, downloads = false, externalLinks = false }) {
+export function mountFrame({ iframe, entry, instance, connect, change, status, local = false, downloads = false, externalLinks = false, presentation }) {
   const url = validateEmbed(entry.origin, entry.pathname, { local });
   if (entry.href !== url.href || location.origin === url.origin) throw new Error('Widget requires a separate exact origin.');
-  let session, channel, timer, poll, input;
+  let session, channel, timer, poll, input, presentationSequence = 0;
+  const configure = () => {
+    presentationSequence = 0;
+    sender('configure', { ...input, ...(presentation && { presentation: { version: 1, mode: presentation } }) });
+  };
   const reset = () => {
     channel?.close();
     channel = undefined;
@@ -82,7 +86,7 @@ export function mountFrame({ iframe, entry, instance, connect, change, status, l
     };
     iframe.contentWindow.postMessage({ protocol, type: 'channel', session, instance }, url.origin, [port2]);
     status('Connected');
-    sender('configure', input);
+    configure();
   }
   window.addEventListener('message', handshake);
   iframe.addEventListener('load', reload);
@@ -93,7 +97,12 @@ export function mountFrame({ iframe, entry, instance, connect, change, status, l
   return {
     configure(snapshot) {
       input = snapshot;
-      sender('configure', input);
+      configure();
+    },
+    setPresentation(mode) {
+      if (!presentation || !['full', 'thumbnail'].includes(mode) || presentation === mode) return;
+      presentation = mode;
+      if (input) sender('presentation', { generation: input.generation, version: 1, mode, sequence: ++presentationSequence });
     },
     dispose() {
       reset();

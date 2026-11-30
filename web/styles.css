@@ -91,3 +91,35 @@ details > .controls, .editor form { margin-top: .5rem; }
 }
 
 .widgets article iframe.compact-frame { height: 10rem; min-height: 10rem; }
+
+.widgets.gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+}
+.gallery-expanded { grid-column: 1 / -1; }
+.widget-panel { min-width: 0; }
+.gallery .widget-panel { position: relative; }
+.gallery .is-thumbnail iframe {
+  height: 13rem;
+  min-height: 13rem;
+  pointer-events: none;
+}
+.is-thumbnail .presentation-toggle {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 2px solid transparent;
+  color: #d8e4ef;
+  text-align: right;
+  padding: .25rem .5rem;
+  align-content: end;
+}
+.is-thumbnail .presentation-toggle:hover, .is-thumbnail .presentation-toggle:focus-visible {
+  border-color: currentColor;
+  color: inherit;
+  outline-offset: 2px;
+}
+.gallery-expanded .presentation-toggle { margin-bottom: .6rem; }

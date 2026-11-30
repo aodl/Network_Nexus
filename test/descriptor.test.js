@@ -31,15 +31,17 @@ test('actual accepted widget fixtures keep their ports and defaults while reques
 });
 
 test('malformed, ambiguous, cross-origin and oversized proposals are rejected', () => {
-  const base = fixture('jupiter-watchlist');
+  const base = fixture('jupiter-memo-tracker');
   for (const change of [
-    { schemaVersion: 2 }, { protocol: 'network-nexus/1.0' }, { widgetId: '__proto__' },
+    { schemaVersion: 2 }, { presentation: { version: 2, modes: ['full', 'thumbnail'] } },
+    { presentation: { version: 1, modes: ['thumbnail', 'thumbnail'] } },
+    { presentation: { version: 1, modes: ['full', 'thumbnail'], sandbox: 'allow-top-navigation' } }, { protocol: 'network-nexus/1.0' }, { widgetId: '__proto__' },
     { origin: 'https://www.jupiter-faucet.com' }, { origin: base.origin.replace('.icp.net', '.raw.icp.net') },
     { entryPath: '/embed?mode=tracker' }, { entryPath: '/routes/../memo-tracker' }, { entryPath: '/embed//nested' },
     { embeddingOrigins: [base.origin] }, { embeddingOrigins: [host, host] },
     { requestedCapabilities: ['allow-top-navigation'] }, { downloads: true },
-    { outputs: [base.outputs[0], base.outputs[0]] },
-    { configuration: { ...base.configuration, defaults: { watchlist: [{ label:'Canister', canister:123 }] } } },
+    { inputs: [base.inputs[0], base.inputs[0]] },
+    { configuration: { ...base.configuration, defaults: { initial: 123 } } },
     { configuration: { ...base.configuration, schema: { type:'object', properties:{ remote: { $ref:'https://bad.invalid/schema' } } } } },
     { configuration: { ...base.configuration, defaults: { extra: true } } },
   ]) assert.throws(() => parseDescriptor(encode({ ...base, ...change }), { host }), undefined, JSON.stringify(change));
@@ -61,21 +63,27 @@ test('versions, port profile matching and generic values remain compatible with 
       const descriptor = parseDescriptor(read(row.definition));
       assert.deepEqual(row.inputs, descriptor.inputs);
       assert.deepEqual(row.outputs, descriptor.outputs);
-      assert.deepEqual(row.configuration, { version: descriptor.configuration.version, value: descriptor.configuration.defaults });
+      if (row.definition === 'jupiter-memo-tracker') assert.match(row.configuration.value.initial, /^[a-z2-7-]+$/);
+      else assert.deepEqual(row.configuration, { version: descriptor.configuration.version, value: descriptor.configuration.defaults });
     }
   }
   const fleet = parseDashboard(fixture('saved-with-jupiter')).views.find(row => row.id === 'canister-fleet');
   const live = createView(fleet, () => {});
-  assert.equal(live.snapshot('tracker').values.canister.kind, 'waiting');
-  fleet.widgets.find(row => row.id === 'tracker').inputs[0].profile.major++;
+  assert.equal(fleet.layout, 'gallery');
+  assert.equal(new Set(fleet.widgets.map(row => row.configuration.value.initial)).size, 7);
+  const tracker = fleet.widgets[0];
+  assert.equal(live.snapshot(tracker.id).values.canister.kind, 'unbound');
+  const profile = tracker.inputs[0].profile;
+  fleet.inputs.push({ id: 'selection', profile: { ...profile, major: profile.major + 1 } });
+  fleet.bindings.push({ from: { input: 'selection' }, to: { widget: tracker.id, port: 'canister' } });
   assert.throws(() => createView(fleet, () => {}), /Invalid or duplicate binding/);
 });
 
 test('edited saved configuration cannot introduce sandbox grants or a mounting origin', () => {
   const raw = fixture('saved-with-jupiter');
   const tracker = raw.views.at(-1).widgets.at(-1);
-  Object.assign(tracker, { downloads: true, externalLinks: true, origin: 'https://bad.invalid', path: '/read' });
+  Object.assign(tracker, { downloads: true, presentation: { version: 1, modes: ['full', 'thumbnail'] }, externalLinks: true, origin: 'https://bad.invalid', path: '/read' });
   const restored = parseDashboard(raw).views.at(-1).widgets.at(-1);
-  for (const key of ['downloads', 'externalLinks', 'origin', 'path']) assert.equal(key in restored, false);
+  for (const key of ['downloads', 'externalLinks', 'origin', 'path', 'presentation']) assert.equal(key in restored, false);
   assert.throws(() => parseDashboard(reviewProposal(fixture('jupiter-memo-tracker'), '1'.repeat(64))), /Invalid dashboard/);
 });
