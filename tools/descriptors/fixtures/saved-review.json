@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "id": "nns-review",
+  "title": "NNS proposal review",
+  "revision": 0,
+  "views": [
+    {
+      "id": "activity-review",
+      "title": "Activity review",
+      "layout": "stack",
+      "inputs": [],
+      "widgets": [
+        {
+          "id": "activity",
+          "title": "Subnet Activity",
+          "definition": "activity",
+          "configuration": {
+            "version": 1,
+            "value": {}
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "subject",
+              "profile": {
+                "id": "urn:ic-widgets:inspection-subject",
+                "major": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "inspector",
+          "title": "Membership inspector",
+          "definition": "inspector",
+          "configuration": {
+            "version": 1,
+            "value": {}
+          },
+          "inputs": [
+            {
+              "id": "subject",
+              "profile": {
+                "id": "urn:ic-widgets:inspection-subject",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "id": "scene",
+              "profile": {
+                "id": "urn:ic-widgets:map-scene",
+                "major": 1
+              }
+            },
+            {
+              "id": "filter",
+              "profile": {
+                "id": "urn:ic-widgets:node-filter",
+                "major": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "title": "IC Node Map",
+          "definition": "map",
+          "configuration": {
+            "version": 1,
+            "value": {}
+          },
+          "inputs": [
+            {
+              "id": "scene",
+              "profile": {
+                "id": "urn:ic-widgets:map-scene",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "performance",
+          "title": "Performance",
+          "definition": "performance",
+          "configuration": {
+            "version": 1,
+            "value": {}
+          },
+          "inputs": [
+            {
+              "id": "filter",
+              "profile": {
+                "id": "urn:ic-widgets:node-filter",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        }
+      ],
+      "bindings": [
+        {
+          "from": {
+            "widget": "activity",
+            "port": "subject"
+          },
+          "to": {
+            "widget": "inspector",
+            "port": "subject"
+          }
+        },
+        {
+          "from": {
+            "widget": "inspector",
+            "port": "scene"
+          },
+          "to": {
+            "widget": "map",
+            "port": "scene"
+          }
+        },
+        {
+          "from": {
+            "widget": "inspector",
+            "port": "filter"
+          },
+          "to": {
+            "widget": "performance",
+            "port": "filter"
+          }
+        }
+      ],
+      "layoutPreference": "sidebar"
+    },
+    {
+      "id": "boundary-review",
+      "title": "API Boundary review",
+      "layout": "stack",
+      "inputs": [
+        {
+          "id": "boundary-mode",
+          "profile": {
+            "id": "urn:ic-widgets:boundary-mode",
+            "major": 1
+          },
+          "value": "api-boundary"
+        }
+      ],
+      "widgets": [
+        {
+          "id": "boundary-activity",
+          "title": "API Boundary Activity",
+          "definition": "boundary-activity",
+          "configuration": {
+            "version": 1,
+            "value": {}
+          },
+          "inputs": [
+            {
+              "id": "boundaryMode",
+              "profile": {
+                "id": "urn:ic-widgets:boundary-mode",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "id": "subject",
+              "profile": {
+                "id": "urn:ic-widgets:boundary-subject",
+                "major": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "boundary-inspector",
+          "title": "API Boundary Membership",
+          "definition": "boundary-inspector",
+          "configuration": {
+            "version": 1,
+            "value": {}
+          },
+          "inputs": [
+            {
+              "id": "boundaryMode",
+              "profile": {
+                "id": "urn:ic-widgets:boundary-mode",
+                "major": 1
+              }
+            },
+            {
+              "id": "subject",
+              "profile": {
+                "id": "urn:ic-widgets:boundary-subject",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "id": "scene",
+              "profile": {
+                "id": "urn:ic-widgets:boundary-map-scene",
+                "major": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "boundary-map",
+          "title": "IC Node Map",
+          "definition": "boundary-map",
+          "configuration": {
+            "version": 1,
+            "value": {}
+          },
+          "inputs": [
+            {
+              "id": "scene",
+              "profile": {
+                "id": "urn:ic-widgets:boundary-map-scene",
+                "major": 1
+              }
+            }
+          ],
+          "outputs": []
+        }
+      ],
+      "bindings": [
+        {
+          "from": {
+            "input": "boundary-mode"
+          },
+          "to": {
+            "widget": "boundary-activity",
+            "port": "boundaryMode"
+          }
+        },
+        {
+          "from": {
+            "input": "boundary-mode"
+          },
+          "to": {
+            "widget": "boundary-inspector",
+            "port": "boundaryMode"
+          }
+        },
+        {
+          "from": {
+            "widget": "boundary-activity",
+            "port": "subject"
+          },
+          "to": {
+            "widget": "boundary-inspector",
+            "port": "subject"
+          }
+        },
+        {
+          "from": {
+            "widget": "boundary-inspector",
+            "port": "scene"
+          },
+          "to": {
+            "widget": "boundary-map",
+            "port": "scene"
+          }
+        }
+      ],
+      "layoutPreference": "sidebar"
+    }
+  ]
+}

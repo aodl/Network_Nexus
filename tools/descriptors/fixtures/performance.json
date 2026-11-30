@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "performance",
+  "version": "1.0.0",
+  "title": "Performance",
+  "origin": "https://mkndk-oiaaa-aaaas-am2dq-cai.icp.net",
+  "entryPath": "/embed",
+  "protocol": "network-nexus/0.1",
+  "embeddingOrigins": [
+    "https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net"
+  ],
+  "inputs": [
+    {
+      "id": "filter",
+      "profile": {
+        "id": "urn:ic-widgets:node-filter",
+        "major": 1
+      }
+    }
+  ],
+  "outputs": [],
+  "configuration": {
+    "version": 1,
+    "schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "defaults": {}
+  },
+  "requestedCapabilities": []
+}

@@ -15,5 +15,7 @@ jobs:
         with:
           persist-credentials: false
       - run: npm test
+      - run: npm ci --prefix tools/descriptors --ignore-scripts
+      - run: node --test tools/descriptors/certificates.test-cert.mjs
       - run: cargo test --locked --workspace
       - run: cargo build --locked --release --target wasm32-unknown-unknown

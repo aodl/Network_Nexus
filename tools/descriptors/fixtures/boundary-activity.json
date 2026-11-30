@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "boundary-activity",
+  "version": "1.0.0",
+  "title": "API Boundary Activity",
+  "origin": "https://mdoiw-yaaaa-aaaas-am2ca-cai.icp.net",
+  "entryPath": "/embed",
+  "protocol": "network-nexus/0.1",
+  "embeddingOrigins": [
+    "https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net"
+  ],
+  "inputs": [
+    {
+      "id": "boundaryMode",
+      "profile": {
+        "id": "urn:ic-widgets:boundary-mode",
+        "major": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "subject",
+      "profile": {
+        "id": "urn:ic-widgets:boundary-subject",
+        "major": 1
+      }
+    }
+  ],
+  "configuration": {
+    "version": 1,
+    "schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "defaults": {}
+  },
+  "requestedCapabilities": []
+}

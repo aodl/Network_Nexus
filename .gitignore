@@ -1,3 +1,4 @@
 /target/
 /.local/
 /web/node_modules/
+/tools/descriptors/node_modules/
