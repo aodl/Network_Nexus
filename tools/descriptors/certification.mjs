@@ -59,9 +59,8 @@ export function checkCertificate(url, response, { verify, decode, canister, root
   if (!/^application\/json(?:\s*;|$)/i.test(mime ?? '')) throw new Error('Descriptor must have a certified application/json content type.');
 }
 
-export async function certifiedProposal(source, host, expectedSha256) {
+export async function readCertifiedJson(source) {
   const url = exactSource(source);
-  certifiedLocation(host, '/descriptor-origin');
   const [{ verifyRequestResponsePair }, { Cbor, HttpAgent }, { Principal }] = await Promise.all([
     import('@dfinity/response-verification'), import('@icp-sdk/core/agent'), import('@icp-sdk/core/principal'),
   ]);
@@ -70,8 +69,15 @@ export async function certifiedProposal(source, host, expectedSha256) {
   const response = await readResponse(url);
   const now = Date.now();
   checkCertificate(url, response, { verify: verifyRequestResponsePair, decode: Cbor.decode, rootKey, canister, now });
-  const sha256 = createHash('sha256').update(response.body).digest('hex');
+  return { body: response.body, verifiedAt: new Date(now).toISOString() };
+}
+
+export async function certifiedProposal(source, host, expectedSha256) {
+  const url = exactSource(source);
+  certifiedLocation(host, '/descriptor-origin');
+  const { body, verifiedAt } = await readCertifiedJson(source);
+  const sha256 = createHash('sha256').update(body).digest('hex');
   if (expectedSha256 !== undefined && expectedSha256 !== sha256) throw new Error('Certified descriptor digest differs from the expected digest.');
-  const descriptor = parseDescriptor(response.body, { source, host });
-  return reviewProposal(descriptor, sha256, { status: 'certified', source, verifiedAt: new Date(now).toISOString() });
+  const descriptor = parseDescriptor(body, { source, host });
+  return reviewProposal(descriptor, sha256, { status: 'certified', source, verifiedAt });
 }

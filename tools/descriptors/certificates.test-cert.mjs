@@ -7,6 +7,7 @@ import { Cbor, HttpAgent } from '@icp-sdk/core/agent';
 import { Principal } from '@icp-sdk/core/principal';
 import { checkCertificate, exactSource } from './certification.mjs';
 import { parseDescriptor, reviewProposal } from './descriptor.js';
+import { inspectPublisher, approveCatalogueEntry } from './catalogue-approval.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('./fixtures/' + name + '.json', import.meta.url)));
 function fixture(record, rootKey) {
@@ -48,4 +49,26 @@ test('known IC root verifies a recorded response and detects certificate corrupt
       return `certificate=:${bytes.toString('base64')}:`;
     }) : value]);
   assert.throws(() => checkCertificate(source, { ...response, headers }, trust));
+});
+
+test('disposable IC Widgets index and descriptor certify an explicit alias-preserving approval', async () => {
+  const evidence = JSON.parse(readFileSync(new URL('./evidence/disposable-publisher.json', import.meta.url)));
+  const rootKey = Buffer.from(evidence.localRootKey, 'base64');
+  const entry = evidence.index[0];
+  const origin = new URL(evidence.proposal.descriptor.verification.source).origin;
+  const read = async source => {
+    const record = evidence.proof[new URL(source).pathname];
+    assert.equal(record.source, source);
+    const exact = fixture(record, rootKey);
+    checkCertificate(exact.source, exact.response, exact.trust);
+    return { body: exact.response.body, verifiedAt: new Date(record.capturedAtMs).toISOString() };
+  };
+  const proposal = await inspectPublisher(origin, entry.widgetId, host, read);
+  assert.equal(proposal.descriptor.qualifiedId, entry.qualifiedId);
+  const { publisherWidgetId, ...legacy } = proposal.suggestedEntry;
+  const approved = approveCatalogueEntry({ widgets: [{ ...legacy, definition: 'activity' }] },
+    proposal, 'activity', entry.sha256, []);
+  assert.equal(approved.catalogueEntry.publisherWidgetId, publisherWidgetId);
+  assert.equal(approved.catalogueEntry.definition, 'activity');
+  assert.deepEqual(approved.approvedCapabilities, []);
 });

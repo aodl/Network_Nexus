@@ -16,7 +16,7 @@ function keys(value, required, optional = []) {
   return object(value) && required.every(key => own(value, key))
     && Object.keys(value).every(key => required.includes(key) || optional.includes(key));
 }
-function identifier(value) {
+export function identifier(value) {
   return typeof value === 'string' && id.test(value) && !['__proto__', 'constructor', 'prototype'].includes(value);
 }
 export function certifiedLocation(origin, path) {
@@ -28,6 +28,11 @@ export function certifiedLocation(origin, path) {
   const location = new URL(path, originOnly);
   requireThat(location.origin === origin && location.pathname === path, 'Invalid exact IC origin or path.');
   return location;
+}
+export function qualifiedWidgetId(origin, widgetId) {
+  requireThat(identifier(widgetId), 'Invalid widget identity.');
+  const publisher = certifiedLocation(origin, '/descriptor-origin').hostname.slice(0, -'.icp.net'.length);
+  return publisher + '/' + widgetId;
 }
 function ports(rows) {
   requireThat(Array.isArray(rows) && rows.length <= 24, 'Invalid or oversized port list.');
@@ -116,11 +121,11 @@ export function reviewProposal(descriptor, sha256, verification = { status: 'loc
   const publisher = new URL(descriptor.origin).hostname.slice(0, -'.icp.net'.length);
   return {
     kind: 'network-nexus/catalogue-proposal', version: 1, requiresReview: true,
-    descriptor: { publisher, widgetId: descriptor.widgetId, version: descriptor.version, sha256, verification },
+    descriptor: { publisher, widgetId: descriptor.widgetId, qualifiedId: qualifiedWidgetId(descriptor.origin, descriptor.widgetId), version: descriptor.version, sha256, verification },
     embeddingOrigins: [...descriptor.embeddingOrigins], status: descriptor.status || 'active',
     requestedCapabilities: [...descriptor.requestedCapabilities], approvedCapabilities: [],
     suggestedEntry: {
-      definition: descriptor.widgetId, title: descriptor.title, origin: descriptor.origin, path: descriptor.entryPath,
+      definition: descriptor.widgetId, publisherWidgetId: qualifiedWidgetId(descriptor.origin, descriptor.widgetId), title: descriptor.title, origin: descriptor.origin, path: descriptor.entryPath,
       configuration: { version: descriptor.configuration.version, value: structuredClone(descriptor.configuration.defaults) },
       inputs: structuredClone(descriptor.inputs), outputs: structuredClone(descriptor.outputs),
       ...(descriptor.compact && { compact: true }),
