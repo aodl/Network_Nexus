@@ -1,0 +1,56 @@
+{
+  "precedingSavedDashboard": "Restored all four independent frames from pre-gallery saved document",
+  "fleet": {
+    "Network Nexus host": {
+      "canister": "5i3qr-tyaaa-aaaar-qcjaq-cai",
+      "status": "Not tracked by Jupiter Historian.",
+      "charts": 0
+    },
+    "Subnet Activity": {
+      "canister": "mdoiw-yaaaa-aaaas-am2ca-cai",
+      "status": "Not tracked by Jupiter Historian.",
+      "charts": 0
+    },
+    "Membership Inspector": {
+      "canister": "mepoc-vyaaa-aaaas-am2cq-cai",
+      "status": "Not tracked by Jupiter Historian.",
+      "charts": 0
+    },
+    "IC Node Map": {
+      "canister": "mnmf6-dqaaa-aaaas-am2da-cai",
+      "status": "Not tracked by Jupiter Historian.",
+      "charts": 0
+    },
+    "Node Performance": {
+      "canister": "mkndk-oiaaa-aaaas-am2dq-cai",
+      "status": "Not tracked by Jupiter Historian.",
+      "charts": 0
+    },
+    "Shared reviewer": {
+      "canister": "s34gv-3qaaa-aaaar-qcifa-cai",
+      "status": "Latest sample: 29 Nov 2026, 22:21 UTC",
+      "charts": 1
+    },
+    "IC Widgets standalone": {
+      "canister": "s45ab-wiaaa-aaaar-qcifq-cai",
+      "status": "Latest sample: 29 Nov 2026, 22:21 UTC",
+      "charts": 1
+    }
+  },
+  "mobileViewport": {
+    "innerWidth": 390,
+    "documentWidth": 399,
+    "overflowing": [
+      {
+        "tag": "SELECT",
+        "id": "",
+        "right": 399
+      }
+    ]
+  },
+  "expansion": "Same reviewer iframe, canister and dated balance observation after keyboard expand and collapse",
+  "trackedExample": "Latest sample: 29 Nov 2026, 22:21 UTC",
+  "subnetCapture": "Four connected frames and opened capture-first review library without starting a capture",
+  "boundary": "Three connected frames and registered pool inspection control after Activity acquisition",
+  "savedDashboardUnmodified": true
+}

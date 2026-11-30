@@ -182,6 +182,34 @@
       ],
       "outputs": [],
       "downloads": false
+    },
+    {
+      "definition": "jupiter-memo-tracker",
+      "title": "Jupiter Memo Tracker",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net",
+      "path": "/memo-tracker",
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "inputs": [
+        {
+          "id": "canister",
+          "profile": {
+            "id": "urn:ic:canister-selection",
+            "major": 1
+          }
+        }
+      ],
+      "outputs": [],
+      "externalLinks": true,
+      "presentation": {
+        "version": 1,
+        "modes": [
+          "full",
+          "thumbnail"
+        ]
+      }
     }
   ],
   "dashboard": {
@@ -460,6 +488,192 @@
             "value": "api-boundary"
           }
         ]
+      },
+      {
+        "id": "canister-fleet",
+        "title": "Canister fleet",
+        "layout": "gallery",
+        "inputs": [],
+        "widgets": [
+          {
+            "id": "tracker-2",
+            "definition": "jupiter-memo-tracker",
+            "title": "Network Nexus host",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "5i3qr-tyaaa-aaaar-qcjaq-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          },
+          {
+            "id": "tracker-3",
+            "definition": "jupiter-memo-tracker",
+            "title": "Subnet Activity",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "mdoiw-yaaaa-aaaas-am2ca-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          },
+          {
+            "id": "tracker-4",
+            "definition": "jupiter-memo-tracker",
+            "title": "Membership Inspector",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "mepoc-vyaaa-aaaas-am2cq-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          },
+          {
+            "id": "tracker-5",
+            "definition": "jupiter-memo-tracker",
+            "title": "IC Node Map",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "mnmf6-dqaaa-aaaas-am2da-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          },
+          {
+            "id": "tracker-6",
+            "definition": "jupiter-memo-tracker",
+            "title": "Node Performance",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "mkndk-oiaaa-aaaas-am2dq-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          },
+          {
+            "id": "tracker-7",
+            "definition": "jupiter-memo-tracker",
+            "title": "Shared reviewer",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "s34gv-3qaaa-aaaar-qcifa-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          },
+          {
+            "id": "tracker-8",
+            "definition": "jupiter-memo-tracker",
+            "title": "IC Widgets standalone",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "s45ab-wiaaa-aaaar-qcifq-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          }
+        ],
+        "bindings": []
+      },
+      {
+        "id": "canister-tracker-demo",
+        "title": "Tracker example",
+        "layout": "gallery",
+        "inputs": [],
+        "widgets": [
+          {
+            "id": "tracked-example",
+            "definition": "jupiter-memo-tracker",
+            "title": "Tracked example",
+            "configuration": {
+              "version": 1,
+              "value": {
+                "initial": "ss2fx-dyaaa-aaaar-qacoq-cai"
+              }
+            },
+            "inputs": [
+              {
+                "id": "canister",
+                "profile": {
+                  "id": "urn:ic:canister-selection",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": []
+          }
+        ],
+        "bindings": []
       }
     ]
   }

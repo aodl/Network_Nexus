@@ -4,7 +4,7 @@ Network Nexus implements `network-nexus/0.1`. The host routes opaque JSON using 
 
 ## Catalogue and view documents
 
-A bundled catalogue has `widgets` and a default `dashboard`. Each descriptor supplies `definition`, `title`, exact `origin`, `path`, default `configuration: {version, value}`, and input and output port arrays. A port is `{id, profile: {id, major}}`. A descriptor may explicitly allow downloads. The host validates the certified IC origin, scopes local HTTP origins to the rehearsal, and uses the declared origin and path for frame loading. This revision uses a bundled catalogue. Restored widget port declarations must match the trusted descriptor before the host mounts a frame. An absent or incompatible definition leaves that widget unavailable in the workspace.
+A bundled catalogue has `widgets` and a default `dashboard`. Each descriptor supplies `definition`, `title`, exact `origin`, `path`, default `configuration: {version, value}`, and input and output port arrays. A port is `{id, profile: {id, major}}`. A trusted descriptor may explicitly allow downloads or external links. `compact: true` gives a small standalone control a short frame in any layout. `externalLinks: true` gives that frame popup permissions so a deliberate link can open outside its sandbox. The descriptor owns this capability. Saved and imported instance configuration cannot enable it. The host validates the certified IC origin, scopes local HTTP origins to the rehearsal, and uses the declared origin and path for frame loading. This revision uses a bundled catalogue. Restored widget port declarations must match the trusted descriptor before the host mounts a frame. An absent or incompatible definition leaves that widget unavailable in the workspace.
 
 A dashboard has `version: 1`, `id`, `title`, `revision` and `views`. A view has `id`, `title`, `layout` (`stack`, `two-column`, or `sidebar`), typed `inputs`, widget instances and `bindings`. A binding routes from `{input}` or `{widget, port}` to `{widget, port}`. Each target port has at most one source. Bindings must match profile ID and major version and be acyclic. Configured inputs can contain bounded intentional values. Browser storage saves configuration, inputs and bindings. Choose an explicit binding in Widget settings, with a compatible source or a new declared view input. It leaves evidence and session handles transient.
 
@@ -33,3 +33,15 @@ The composed example catalogue, scope definitions and certified browser proof li
 The [prepared NNS dashboard](examples/nns-review.json) is data supplied to the host build by `NEXUS_HOST_CATALOGUE`. **Open prepared example** opens a separate copy, leaving previously saved dashboards available in the dashboard selector.
 
 Sidebar views are saved and exported with `layout: "stack"` and `layoutPreference: "sidebar"`. Hosts that predate the preference can open the dashboard as a stack. Saving from an older host can drop the preference while retaining the dashboard and its widgets.
+
+## Canister selection
+
+The [prepared Canister fleet view](examples/nns-review.json) uses seven independent instances of the certified Jupiter Memo Tracker. Each instance has its own title and canister configuration. An optional connection with profile `urn:ic:canister-selection` major 1 sends `{ "canister": "<canonical principal>" }` and takes precedence over the configured default. Clearing a bound input clears the tracker. No historian observations enter dashboard storage or the connection.
+
+### Optional presentation
+
+A trusted catalogue entry may declare `presentation: { "version": 1, "modes": ["full", "thumbnail"] }`. The descriptor preview exports this as a suggestion. The host uses the capability only when its trusted catalogue approves the entry. Widgets without it receive their normal full layout.
+
+The host includes `presentation: { version: 1, mode }` in the initial and subsequent `configure` snapshots for supporting widgets. On a presentation-only change it sends a separate `presentation` message on the existing MessagePort with the active session, instance and generation, version 1, mode and a strictly increasing sequence within that generation. This change does not replace the iframe, change the generation, invalidate typed inputs or grant sandbox permissions. A supporting widget defaults to full without a supported presentation value.
+
+Gallery layout keeps expansion transient. Only the stored layout preference, configured title and configuration are portable. Older hosts display a saved gallery as a stack.

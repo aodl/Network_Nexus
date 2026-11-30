@@ -1,0 +1,6 @@
+Certified policy frame-ancestors 'none';
+/ 200 2094 5ce7d6461691ec8c3cdaae4b184e289a6df33ade15cac21c4a2427244553b359 certificate v2
+/app.js 200 18457 c2083ce7ed4ba49c5c1a997912d0ed81171bdfe8ffc3f4097762a665096cc442 certificate v2
+/presentation.js 200 208 a726340fa53453e1bc8b35e310d2722ca362b9d81b677ef88304a2ac16ad8a29 certificate v2
+/styles.css 200 5619 6d11feafe6fb1d60573abe776b54782f365e4c5c92e332a6ce17a5e5bb8eeeef certificate v2
+/catalogue.json 200 16795 e8a478981750fd175fb0dff0a2ec49198ef10d43dae74fea145d3d9faadf3598 certificate v2

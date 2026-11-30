@@ -69,7 +69,7 @@ test('versions, port profile matching and generic values remain compatible with 
   }
   const fleet = parseDashboard(fixture('saved-with-jupiter')).views.find(row => row.id === 'canister-fleet');
   const live = createView(fleet, () => {});
-  assert.equal(fleet.layout, 'stack');
+  assert.equal(fleet.layout, 'gallery');
   assert.equal(new Set(fleet.widgets.map(row => row.configuration.value.initial)).size, 7);
   const tracker = fleet.widgets[0];
   assert.equal(live.snapshot(tracker.id).values.canister.kind, 'unbound');

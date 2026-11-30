@@ -1,0 +1,7 @@
+Certified policy frame-ancestors 'self' https://jupiter-faucet.com https://www.jupiter-faucet.com;
+/ 200 126206 712c713e73f3e20141d51d7b1de46e000fc8965951e0649de7c82ab1a7f0c61b certificate v2
+Certified policy frame-ancestors https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net;
+/memo-tracker 200 1877 9aa7659811278c9b649036859d9a31e81b0585ef312f1edd626188e09065538f certificate v2
+/canister-watchlist 404 712 ca1857ff8a7462c5cda89773762b4068bce49d956eda9837b324d43b976e8799 certificate v2
+/generated/tracker.41f409cb157c.css 200 1503 41f409cb157cbbf4ebfbb02b0f93efc1fded0539278b3ba7dd6c99d3bf8aeaa4 certificate v2
+/generated/tracker.0f173e489a0a.js 200 4754 0f173e489a0a98c5877b240400841949f9cf978df2bf1a55126e4419625d3822 certificate v2
