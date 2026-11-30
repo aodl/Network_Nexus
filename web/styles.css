@@ -28,6 +28,8 @@ button:hover { background: #e3f0ef; }
 button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: white; }
 :focus-visible { outline: 2px solid #147b74; outline-offset: 2px; }
 label { display: inline-grid; gap: .3rem; }
+#dashboards { min-inline-size: 0; max-inline-size: 100%; }
+#dashboards select { min-inline-size: 0; text-overflow: ellipsis; }
 #dashboards label { display: flex; align-items: center; color: var(--muted); font-size: .92rem; }
 #unsaved, article > p { color: var(--muted); font-size: .83rem; }
 #status:empty, nav:empty, .connected, body:not(.editing) .edit-only { display: none; }
