@@ -1,0 +1,15 @@
+Running dfx start for version 0.31.0
+Using project-specific network 'local' defined in /home/codexdev/src/Network_Nexus_Host/.local/gallery/mobile-evidence/disposable.nD6K4bFe/dfx.json
+Replica API running in the background on 127.0.0.1:4972
+host canister created with canister id: uqqxf-5h777-77774-qaaaa-cai
+Building canister 'host'.
+Finished building canisters.
+Installed code for canister host, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0x5254b13dadbd12793b073482cc0ae48af4aabcde7ad2148f61cff0a13fca8bd2
+install previous: certified CSS
+Upgraded code for canister host, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0xd543214a7a682a9c791e8d1590f4638a5329ec39b48d5bac8b88a0deb919ddc9
+upgrade candidate: certified CSS
+Upgraded code for canister host, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0x5254b13dadbd12793b073482cc0ae48af4aabcde7ad2148f61cff0a13fca8bd2
+upgrade previous: certified CSS
