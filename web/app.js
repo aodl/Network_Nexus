@@ -147,6 +147,7 @@ function card(row, instance) {
       }
       const entry = validateEmbed(spec.origin, spec.path, { local });
       const iframe = Object.assign(element('iframe'), { title: heading.textContent });
+      if (spec.compact === true) iframe.classList.add('compact-frame');
       const frame = mountFrame({ iframe, entry, instance: row.id, local, downloads: spec.downloads === true,
         externalLinks: spec.externalLinks === true,
         connect: () => instance.live.reconnect(row.id),

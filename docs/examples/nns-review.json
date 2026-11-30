@@ -188,6 +188,7 @@
       "title": "Canister watchlist",
       "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net",
       "path": "/canister-watchlist",
+      "compact": true,
       "configuration": {
         "version": 1,
         "value": {

@@ -89,3 +89,5 @@ details > .controls, .editor form { margin-top: .5rem; }
   .widgets.sidebar > article { scroll-margin-block-start: 4rem; }
   .widgets.sidebar > article:nth-child(n+3) iframe { height: min(34rem, 73vh); }
 }
+
+.widgets article iframe.compact-frame { height: 10rem; min-height: 10rem; }
