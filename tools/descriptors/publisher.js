@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { certifiedLocation, identifier, maxDescriptorBytes, parseDescriptor } from './descriptor.js';
+import { certifiedLocation, identifier, maxDescriptorBytes, parseDescriptor, qualifiedWidgetId } from './descriptor.js';
 
 export const indexPath = '/.well-known/network-nexus-widgets.json';
 const descriptorPath = id => '/.well-known/network-nexus-widgets/' + id + '.json';
@@ -9,10 +9,7 @@ function publisherPrincipal(origin) {
   return certifiedLocation(origin, indexPath).hostname.slice(0, -'.icp.net'.length);
 }
 
-export function qualifiedWidgetId(origin, widgetId) {
-  if (!identifier(widgetId)) throw new Error('Invalid widget identity.');
-  return publisherPrincipal(origin) + '/' + widgetId;
-}
+export { qualifiedWidgetId };
 
 export function parsePublisherIndex(bytes, origin) {
   if (!(bytes instanceof Uint8Array) || bytes.length > maxDescriptorBytes) throw new Error('Publisher index exceeds the 32 KiB limit.');

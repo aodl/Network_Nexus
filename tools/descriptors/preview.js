@@ -21,7 +21,7 @@ $('descriptor').addEventListener('change', async event => {
     $('title').textContent = descriptor.title;
     const rows = {
       Publisher: proposal.descriptor.publisher,
-      Widget: `${descriptor.widgetId} ${descriptor.version}`,
+      Widget: `${proposal.descriptor.qualifiedId} ${descriptor.version}`,
       Entry: descriptor.origin + descriptor.entryPath,
       Protocol: descriptor.protocol,
       'Publisher status': descriptor.status || 'active',
