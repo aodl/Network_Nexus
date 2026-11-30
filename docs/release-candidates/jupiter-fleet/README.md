@@ -15,3 +15,9 @@ gzip -n -9 -c target/wasm32-unknown-unknown/release/network_nexus_frontend.wasm 
 Use **Open prepared example** to open the updated workspace without altering an existing saved dashboard. A later coordinated release must make the exact Jupiter routes available before the host catalogue points users to them. Production installation is outside this development candidate.
 
 The candidate retains the two existing prepared review views. Eight host tests and the generic browser rehearsal passed. The integrated browser rehearsal used the exact installed Jupiter and host packages. It restored the saved example and typed binding, exercised rapid selection changes and verified the 390-pixel layout. The Jupiter candidate holds the shared browser screenshots, signed source observations and certificate checks. [Generic host browser rehearsal](host-browser.log) · [Jupiter candidate evidence](https://github.com/aodl/JUPITER_FAUCET_SUITE/tree/62914885c2cdf66bde9306486352c426d326e244/docs/release-candidates/nexus-memo-tracker)
+
+## Production preflight on 30 November 2026
+
+The installed host module was `e39d1fd11851d3e79fd9bf64916594f83d89cb4588f465adf160993e2aa0dae4` on the Fiduciary subnet. Its liquid balance was 2,311,413,872,865 cycles with no reserved balance. Observed idle burn was 2,378,177,507 cycles per day. Applying the 30-day freezing reserve and two full 784,628,461,538-cycle installation prepayments leaves about 282 additional idle days. The exact installed package was rehearsed followed by the candidate and the exact rollback. The certified catalogue changed from two views to three, then back to two. [Rollback rehearsal](rollback-rehearsal.log)
+
+The coordinated mainnet installation remains pending the Jupiter-first gate. The [descriptor and discovery design](../../design/widget-descriptor-discovery.md) is a separate development proposal.

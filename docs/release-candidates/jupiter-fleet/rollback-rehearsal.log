@@ -1,0 +1,15 @@
+Running dfx start for version 0.31.0
+Using project-specific network 'local' defined in /home/codexdev/src/Network_Nexus_Host/.local/jupiter-release-gate/rollback.CJ3aKpvs/dfx.json
+Replica API running in the background on 127.0.0.1:4978
+host canister created with canister id: uqqxf-5h777-77774-qaaaa-cai
+Installed code for canister host, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0xe39d1fd11851d3e79fd9bf64916594f83d89cb4588f465adf160993e2aa0dae4
+install preceding: certified catalogue has 2 views
+Upgraded code for canister host, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0xc10edd8c41d1c47a8f1320be663169824a80119a9692ea58801ec674c0189df4
+upgrade candidate: certified catalogue has 3 views
+Upgraded code for canister host, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0xe39d1fd11851d3e79fd9bf64916594f83d89cb4588f465adf160993e2aa0dae4
+upgrade preceding: certified catalogue has 2 views
+Using project-specific network 'local' defined in /home/codexdev/src/Network_Nexus_Host/.local/jupiter-release-gate/rollback.CJ3aKpvs/dfx.json
+All local network processes stopped
