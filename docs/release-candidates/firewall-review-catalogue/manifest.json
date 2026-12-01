@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "runtime_revision": "0a879f51bac60b08c530e09b5ce4cd2ed8b3ef0a",
+  "catalogue_revision": "b2adfcdc8c734fb1979082e2cf0d427c813dde14",
+  "deployment_catalogue": "docs/examples/nns-review.json",
+  "catalogue_sha256": "ed96418e1898ee28a69cfe34bfee65c22c1f3b6efd9d53bc59ce6ba4bd47d49e",
+  "package": {
+    "path": "packages/nx_host.wasm.gz",
+    "gzip_bytes": 450934,
+    "gzip_sha256": "d4f0e5a28b26ac4508463e065fd3974629a540e77c80748bff6b61c7983f5668",
+    "wasm_bytes": 1388268,
+    "wasm_sha256": "2d84e2617cf368afb862421afa8d61e68a944699434435377dc5ed2ebb865f1e"
+  },
+  "preceding_production_gzip_sha256": "d543214a7a682a9c791e8d1590f4638a5329ec39b48d5bac8b88a0deb919ddc9",
+  "preceding_package": "../dashboard-selector-sizing/packages/nx_host.wasm.gz",
+  "production_installation": "development gate, requires certified upstream Firewall route and separate authorization"
+}

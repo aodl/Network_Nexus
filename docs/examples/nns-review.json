@@ -210,6 +210,27 @@
           "thumbnail"
         ]
       }
+    },
+    {
+      "definition": "firewall-review",
+      "title": "Firewall Review",
+      "origin": "https://s45ab-wiaaa-aaaar-qcifq-cai.icp.net",
+      "path": "/firewall",
+      "inputs": [
+        {
+          "id": "proposals",
+          "profile": {
+            "id": "urn:ic-widgets:proposal-ids",
+            "major": 1
+          }
+        }
+      ],
+      "outputs": [],
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "downloads": true
     }
   ],
   "dashboard": {
@@ -674,6 +695,55 @@
           }
         ],
         "bindings": []
+      },
+      {
+        "id": "firewall-review",
+        "title": "Firewall Review",
+        "layout": "stack",
+        "inputs": [
+          {
+            "id": "proposals",
+            "profile": {
+              "id": "urn:ic-widgets:proposal-ids",
+              "major": 1
+            },
+            "value": [
+              "145100"
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "definition": "firewall-review",
+            "title": "Firewall Review",
+            "inputs": [
+              {
+                "id": "proposals",
+                "profile": {
+                  "id": "urn:ic-widgets:proposal-ids",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": [],
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "id": "firewall-review"
+          }
+        ],
+        "bindings": [
+          {
+            "from": {
+              "input": "proposals"
+            },
+            "to": {
+              "widget": "firewall-review",
+              "port": "proposals"
+            }
+          }
+        ]
       }
     ]
   }
