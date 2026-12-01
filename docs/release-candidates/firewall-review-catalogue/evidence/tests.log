@@ -1,0 +1,30 @@
+
+> test
+> node --test
+
+✔ approval pins the certified digest, preserves existing alias, and grants explicit permissions only (8.37854ms)
+✔ inspection rejects index digest drift, missing identity, and unsupported embedding host (1.83283ms)
+✔ a finite ready-empty output differs from pending and stale results stay superseded (8.640444ms)
+✔ validates ports by profile, permits zero anchors, and rejects incompatible, duplicate and cyclic connections (2.018934ms)
+✔ browser persistence protects a newer revision and saves view inputs without runtime output (6.858714ms)
+✔ frame validation rejects arbitrary, raw and unchecked redirect destinations (1.345823ms)
+✔ reconciliation retains accepted values during editing and invalidates only changed connections (2.40924ms)
+✔ sidebar layout retains existing widget sessions and bindings (1.121418ms)
+✔ sidebar dashboards have a supported fallback in saved and exported documents (3.895065ms)
+✔ prepared gallery has independently configured tracker instances and an unchanged review baseline (26.039833ms)
+✔ actual accepted widget fixtures keep their ports and defaults while requests stay unapproved (22.050766ms)
+✔ malformed, ambiguous, cross-origin and oversized proposals are rejected (4.994183ms)
+✔ versions, port profile matching and generic values remain compatible with saved dashboards (24.115901ms)
+✔ edited saved configuration cannot introduce sandbox grants or a mounting origin (2.000333ms)
+✔ the trusted Firewall view uses one proposal binding and download-only optional capability (17.798796ms)
+✔ publisher preparation preserves exact descriptor bytes and binds path, digest and qualified identity (14.509641ms)
+✔ publisher preparation rejects mixed publishers and duplicate identities (4.443774ms)
+✔ publisher index rejects cross-origin paths, changed paths, duplicate IDs and permission fields (6.62981ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1192.287029

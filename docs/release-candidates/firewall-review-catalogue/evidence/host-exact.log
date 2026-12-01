@@ -1,0 +1,36 @@
+Disposable exact catalogue project: /home/codexdev/nx-cat.GmuETyus
+Running dfx start for version 0.31.0
+Using project-specific network 'local' defined in /home/codexdev/nx-cat.GmuETyus/dfx.json
+Replica API running in the background on 127.0.0.1:4970
+frontend canister created with canister id: uqqxf-5h777-77774-qaaaa-cai
+Installed code for canister frontend, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0xd543214a7a682a9c791e8d1590f4638a5329ec39b48d5bac8b88a0deb919ddc9
+Upgraded code for canister frontend, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0xd4f0e5a28b26ac4508463e065fd3974629a540e77c80748bff6b61c7983f5668
+{
+  "certified": 2,
+  "sha256": "ed96418e1898ee28a69cfe34bfee65c22c1f3b6efd9d53bc59ce6ba4bd47d49e",
+  "views": [
+    "activity-review",
+    "boundary-review",
+    "canister-fleet",
+    "canister-tracker-demo",
+    "firewall-review"
+  ],
+  "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https://*.icp.net; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+}
+Upgraded code for canister frontend, with canister ID uqqxf-5h777-77774-qaaaa-cai
+Module hash: 0xd543214a7a682a9c791e8d1590f4638a5329ec39b48d5bac8b88a0deb919ddc9
+{
+  "certified": 2,
+  "sha256": "e8a478981750fd175fb0dff0a2ec49198ef10d43dae74fea145d3d9faadf3598",
+  "views": [
+    "activity-review",
+    "boundary-review",
+    "canister-fleet",
+    "canister-tracker-demo"
+  ],
+  "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https://*.icp.net; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+}
+Using project-specific network 'local' defined in /home/codexdev/nx-cat.GmuETyus/dfx.json
+All local network processes stopped
