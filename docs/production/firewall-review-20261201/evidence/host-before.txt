@@ -1,0 +1,19 @@
+Canister status call result for 5i3qr-tyaaa-aaaar-qcjaq-cai.
+Status: Running
+Controllers: amzih-bssz4-twanl-zf6nr-bqsnn-d7rlt-eerbc-oe7vv-uggn5-3naqo-3ae zkkkd-i34qc-367ln-e2u7o-ezznu-dkfqh-gtfvz-cviph-6qa4v-evtfs-wqe
+Memory allocation: 0 Bytes
+Compute allocation: 0 %
+Freezing threshold: 2_592_000 Seconds
+Idle cycles burned per day: 2_378_186_795 Cycles
+Memory Size: 1_773_393 Bytes
+Balance: 2_284_707_605_936 Cycles
+Reserved: 0 Cycles
+Reserved cycles limit: 5_000_000_000_000 Cycles
+Wasm memory limit: 3_221_225_472 Bytes
+Wasm memory threshold: 0 Bytes
+Module hash: 0xd543214a7a682a9c791e8d1590f4638a5329ec39b48d5bac8b88a0deb919ddc9
+Number of queries: 1_428
+Instructions spent in queries: 1_820_271_940
+Total query request payload size: 835_822 Bytes
+Total query response payload size: 9_078_408 Bytes
+Log visibility: controllers

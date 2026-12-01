@@ -1,0 +1,20 @@
+{
+  "subnet": "pzp6e-ekpqk-3c5x7-2h6so-njoeq-mt45d-h3h6c-q3mxf-vpeq5-fk5o7-yae",
+  "signingNodes": 34,
+  "rows": [
+    {
+      "path": "/",
+      "sha256": "5ce7d6461691ec8c3cdaae4b184e289a6df33ade15cac21c4a2427244553b359",
+      "bytes": 2094,
+      "version": 2,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https://*.icp.net; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    },
+    {
+      "path": "/catalogue.json",
+      "sha256": "ed96418e1898ee28a69cfe34bfee65c22c1f3b6efd9d53bc59ce6ba4bd47d49e",
+      "bytes": 18430,
+      "version": 2,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https://*.icp.net; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  ]
+}

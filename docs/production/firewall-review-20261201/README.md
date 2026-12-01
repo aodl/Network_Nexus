@@ -1,0 +1,13 @@
+# Firewall Review catalogue production record
+
+Open [Network Nexus](https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net/), choose **Open prepared example**, then **Firewall Review**. The prepared view supplies proposal #145100 through the existing typed proposal-ID input. **Open recorded #145100** replays the saved comparison, and **Discover firewall proposals** starts bounded discovery. The [standalone Firewall Review](https://s45ab-wiaaa-aaaar-qcifq-cai.icp.net/firewall) supports the same workflow.
+
+The host `5i3qr-tyaaa-aaaar-qcjaq-cai` settled on gzip SHA-256 `d4f0e5a28b26ac4508463e065fd3974629a540e77c80748bff6b61c7983f5668` at 11:18:27.546 UTC on 1 December 2026. The predecessor and exact fallback digest is `d543214a7a682a9c791e8d1590f4638a5329ec39b48d5bac8b88a0deb919ddc9`. The certified Fiduciary placement, controller set and management settings were unchanged. [Exact candidate manifest](../../release-candidates/firewall-review-catalogue/manifest.json), [status before](evidence/host-before.txt), [status after](evidence/host-after.txt)
+
+The observed installation-window balance decrease was 12,524,061,210 cycles. The settled liquid balance was 2,272,183,544,726 cycles. After 784,628,461,538 cycles for fallback and 71,350,609,200 for the estimated freezing reserve, 595.46 estimated idle days remained. Both full prepayments and the 14-day minimum were provisioned before dispatch. [Operational record](evidence/host-result.json)
+
+The host root and catalogue passed certification v2. The exact Standalone Firewall origin loaded in the prepared view with `allow-scripts allow-same-origin allow-downloads`. Standalone root remained protected from framing. The recorded comparison reproduced the expected ordered result hash `D72C727E524AF4FAAD574C377A46C1E1C82F9930ABFDCF02358134D5DB1B253F`. The embedded evidence ZIP download succeeded and all file hashes matched the manifest. [Certification](evidence/host-certification.json), [Browser evidence](evidence/host-firewall.json), [Desktop](evidence/host-firewall.png), [390-pixel viewport](evidence/host-firewall-390.png)
+
+The accepted catalogue was integrated in [PR #9](https://github.com/aodl/Network_Nexus/pull/9). The [merge revision](https://github.com/aodl/Network_Nexus/commit/db054582f2a187a881f6c1cff77d328f106da71d) retained the reviewed runtime and catalogue trees. [Integrated CI](https://github.com/aodl/Network_Nexus/actions/runs/46635281152)
+
+The certified catalogue preserved all four preceding prepared views and added Firewall. Chromium imported the preceding dashboard, saved it locally, opened the updated prepared example, and then restored the saved dashboard with its original four views. The Standalone catalogue listed all 46 cases. [Compatibility](evidence/compat.json)

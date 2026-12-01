@@ -1,0 +1,16 @@
+{
+  "preservedViews": [
+    "Activity review",
+    "API Boundary review",
+    "Canister fleet",
+    "Tracker example"
+  ],
+  "preparedViews": [
+    "Activity review",
+    "API Boundary review",
+    "Canister fleet",
+    "Tracker example",
+    "Firewall Review"
+  ],
+  "cases": 46
+}
