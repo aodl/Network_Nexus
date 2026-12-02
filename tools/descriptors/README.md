@@ -1,6 +1,6 @@
 # Network Nexus descriptor review tools
 
-This development candidate reads version 1 publisher descriptors as inert data. The static preview opens an explicitly selected JSON file and exports a catalogue proposal. The command-line verifier separately retrieves a single selected descriptor over HTTPS and validates its IC response certificate. These tools are outside the production host package and can be reviewed independently of the current Jupiter candidate.
+This development candidate reads version 1 publisher descriptors as inert data. The static preview opens an explicitly selected JSON file and exports a catalogue proposal. The command-line verifier separately retrieves a single selected descriptor over HTTPS and validates its IC response certificate. These operator tools run separately from the production host package.
 
 ## Preview and proposal
 
