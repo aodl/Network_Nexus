@@ -42,6 +42,43 @@ let selected = savedView();
 let current;
 const views = new Map();
 let editing = false;
+let focused;
+const surrounding = [document.querySelector('.workspace'), document.querySelector('.editor')];
+
+function focusWidget(instance, widget, control, heading) {
+  if (focused) { returnToView(); return; }
+  focused = { instance, widget, control, x: scrollX, y: scrollY };
+  instance.root.classList.add('focus-view');
+  instance.root.setAttribute('role', 'dialog');
+  instance.root.setAttribute('aria-modal', 'true');
+  instance.root.setAttribute('aria-label', heading.textContent);
+  widget.classList.add('focused-widget');
+  document.body.classList.add('widget-focused');
+  surrounding.forEach(node => { node.inert = true; });
+  control.textContent = 'Return to dashboard';
+  control.setAttribute('aria-label', 'Return to dashboard');
+  control.focus({ preventScroll: true });
+}
+
+function returnToView() {
+  const { instance, widget, control, x, y } = focused;
+  focused = undefined;
+  instance.root.classList.remove('focus-view');
+  for (const attribute of ['role', 'aria-modal', 'aria-label']) instance.root.removeAttribute(attribute);
+  widget.classList.remove('focused-widget');
+  document.body.classList.remove('widget-focused');
+  surrounding.forEach(node => { node.inert = false; });
+  control.textContent = 'Focus';
+  control.setAttribute('aria-label', 'Focus ' + widget.querySelector('h3').textContent);
+  control.focus({ preventScroll: true });
+  scrollTo(x, y);
+}
+
+document.addEventListener('keydown', event => {
+  if (!focused || event.key !== 'Escape' || event.defaultPrevented) return;
+  event.preventDefault();
+  returnToView();
+});
 let dirty = false;
 let editRevision = 0;
 const owns = row => JSON.stringify([row.definition, widgetContractSignature(row)]);
@@ -84,17 +121,86 @@ function mutate(edit) {
     $('status').textContent = error.message;
   }
 }
-function widgetOptions(row, input) {
-  const choices = [
-    ...view().inputs.filter(candidate => matches(input, candidate)).map(candidate => [candidate.id, { input: candidate.id }]),
-    ...view().widgets.filter(candidate => candidate.id !== row.id).flatMap(candidate => candidate.outputs
-      .filter(output => matches(input, output)).map(output => [candidate.title + ' · ' + output.id, { widget: candidate.id, port: output.id }])),
-  ];
-  return choices;
-}
 const matches = (a, b) => a.profile.id === b.profile.id && a.profile.major === b.profile.major;
+const approvedWidget = row => {
+  const spec = catalogue.get(row.definition);
+  return spec && widgetContractSignature(spec) === widgetContractSignature(row) ? spec : undefined;
+};
 
-function cardSettings(row, details, reconnect) {
+function bindingEditor(row, port, instance) {
+  const definition = view();
+  const destination = approvedWidget(row);
+  const label = destination?.inputs.find(input => input.id === port.id)?.label ?? port.id;
+  const sameSource = (a, b) => !!a && b && a.input === b.input && a.widget === b.widget && a.port === b.port;
+  const chosen = definition.bindings.find(binding => binding.to.widget === row.id && binding.to.port === port.id)?.from;
+  const viewInputs = definition.inputs.filter(candidate => matches(port, candidate))
+    .map(candidate => ({ label: candidate.label ?? candidate.id, from: { input: candidate.id } }));
+  const otherWidgets = definition.widgets.filter(candidate => candidate.id !== row.id);
+  const outputs = otherWidgets.flatMap(candidate => {
+    const source = approvedWidget(candidate);
+    return candidate.outputs.filter(output => matches(port, output)).map(output => ({
+      label: candidate.title + ' · ' + (source?.outputs.find(item => item.id === output.id)?.label ?? output.id),
+      from: { widget: candidate.id, port: output.id }, unavailable: !source,
+    }));
+  });
+  const choices = [...viewInputs, ...outputs];
+  const selected = choices.findIndex(choice => sameSource(choice.from, chosen));
+  const option = (label, value) => Object.assign(element('option', label), { value });
+  const menu = element('select', option('Unbound', ''));
+  for (const [group, sources] of [['View inputs', viewInputs], ['Widget outputs', outputs]]) {
+    if (!sources.length) continue;
+    const groupNode = Object.assign(element('optgroup'), { label: group });
+    for (const source of sources) {
+      const item = option(source.label + (source.unavailable ? ' (unavailable)' : ''), String(choices.indexOf(source)));
+      item.disabled = !!source.unavailable;
+      groupNode.append(item);
+    }
+    menu.append(groupNode);
+  }
+  menu.append(option('New view input', 'create'));
+  const value = selected < 0 ? '' : String(selected);
+  menu.value = value;
+  const description = element('small');
+  description.id = 'binding-' + row.id + '/' + port.id;
+  menu.setAttribute('aria-describedby', description.id);
+  menu.setAttribute('aria-label', 'Input ' + label);
+  menu.addEventListener('change', () => {
+    const choice = menu.value;
+    menu.value = value;
+    mutate(view => {
+      view.bindings = view.bindings.filter(binding => binding.to.widget !== row.id || binding.to.port !== port.id);
+      if (!choice) return;
+      let from = choices[Number(choice)]?.from;
+      if (choice === 'create') {
+        let id = port.id;
+        for (let suffix = 2; view.inputs.some(field => field.id === id); suffix++) {
+          id = port.id.slice(0, 75) + '-' + suffix;
+        }
+        view.inputs.push({ id, profile: port.profile });
+        from = { input: id };
+      }
+      view.bindings.push({ from, to: { widget: row.id, port: port.id } });
+    });
+  });
+  const update = values => {
+    if (!destination) description.textContent = 'The destination widget’s approved contract is unavailable.';
+    else if (selected < 0) {
+      description.textContent = choices.some(source => !source.unavailable) ? 'No source connected.'
+        : choices.length ? 'Compatible sources are unavailable.'
+        : otherWidgets.some(widget => widget.outputs.length) || definition.inputs.length
+          ? 'No source matches this input.' : 'No source connected.';
+    } else {
+      const state = values[port.id]?.kind;
+      const source = instance.cards.get(choices[selected].from.widget);
+      description.textContent = choices[selected].unavailable || source?.unavailable() || state === 'unavailable' ? 'Source unavailable.'
+        : state === 'ready' ? 'Connected.' : 'Waiting for a value.';
+    }
+  };
+  update(instance.live.snapshot(row.id).values);
+  return { field: element('label', 'Input ' + label, menu, description), update };
+}
+
+function cardSettings(row, details, reconnect, instance) {
   details.replaceChildren(element('summary', 'Widget settings'));
   const title = Object.assign(element('input'), { value: row.title, maxLength: 120 });
   details.append(element('label', 'Widget title', title), button('Apply title', () => mutate(view => {
@@ -106,23 +212,10 @@ function cardSettings(row, details, reconnect) {
   details.append(element('label', 'Configuration (JSON)', settings), button('Apply configuration', () => mutate(view => {
     view.widgets.find(widget => widget.id === row.id).configuration.value = JSON.parse(settings.value);
   })));
-  for (const input of row.inputs) {
-    const choices = widgetOptions(row, input);
-    const chosen = view().bindings.find(binding => binding.to.widget === row.id && binding.to.port === input.id);
-    const index = choices.findIndex(([, from]) => JSON.stringify(from) === JSON.stringify(chosen?.from));
-    details.append(select('Input ' + input.id, [['', 'Unbound'], ...choices.map(([label], i) => [String(i), label]), ['create', 'New view input']],
-      index === -1 ? '' : String(index), choice => mutate(view => {
-        view.bindings = view.bindings.filter(binding => binding.to.widget !== row.id || binding.to.port !== input.id);
-        if (choice === '') return;
-        let from;
-        if (choice === 'create') {
-          let id = input.id;
-          if (view.inputs.some(field => field.id === id)) id = id.slice(0, 70) + '-' + crypto.randomUUID().slice(0, 8);
-          view.inputs.push({ id, profile: input.profile });
-          from = { input: id };
-        } else from = choices[Number(choice)][1];
-        view.bindings.push({ from, to: { widget: row.id, port: input.id } });
-      })));
+  const bindings = row.inputs.map(port => bindingEditor(row, port, instance));
+  if (bindings.length) {
+    const group = element('fieldset', element('legend', 'Connections'), ...bindings.map(binding => binding.field));
+    details.append(group);
   }
   details.append(button('Move earlier', () => mutate(view => {
     const index = view.widgets.findIndex(widget => widget.id === row.id);
@@ -133,6 +226,7 @@ function cardSettings(row, details, reconnect) {
     view.widgets = view.widgets.filter(widget => widget.id !== row.id);
     view.bindings = view.bindings.filter(binding => binding.from.widget !== row.id && binding.to.widget !== row.id);
   })));
+  return values => bindings.forEach(binding => binding.update(values));
 }
 
 function card(row, instance) {
@@ -141,7 +235,12 @@ function card(row, instance) {
   status.setAttribute('role', 'status');
   const settings = element('details');
   settings.className = 'edit-only widget-settings';
-  const widget = element('article', heading, status, settings);
+  const widget = element('article', status, settings);
+  const focus = button('Focus', () => focusWidget(instance, widget, focus, heading));
+  focus.className = 'focus-widget';
+  const header = element('div', heading, focus);
+  header.className = 'widget-heading';
+  widget.prepend(header);
   const thumbnail = supportsThumbnails(catalogue.get(row.definition)?.presentation);
   const panel = element('div');
   panel.className = 'widget-panel';
@@ -164,18 +263,30 @@ function card(row, instance) {
     toggle.textContent = expanded ? 'Return to gallery' : 'Expand widget';
     toggle.setAttribute('aria-label', expanded ? 'Return to gallery from ' + heading.textContent : 'Expand ' + heading.textContent);
     toggle.setAttribute('aria-expanded', String(expanded));
+    focus.hidden = mode === 'thumbnail';
+    focus.setAttribute('aria-label', 'Focus ' + heading.textContent);
     const iframe = panel.querySelector('iframe');
     if (iframe) iframe.tabIndex = mode === 'thumbnail' ? -1 : 0;
     instance.frames.get(row.id)?.setPresentation(mode);
     return mode;
+  };
+  const unavailable = () => ['Widget did not respond', 'Widget unavailable'].includes(status.textContent);
+  const showStatus = label => {
+    const previous = unavailable();
+    status.textContent = label;
+    status.classList.toggle('connected', label === 'Connected');
+    retry.hidden = !unavailable();
+    if (previous !== unavailable()) {
+      for (const [id, item] of instance.cards) item.updateConnections?.(instance.live.snapshot(id).values);
+    }
   };
   const mount = () => {
     instance.frames.get(row.id)?.dispose();
     instance.frames.delete(row.id);
     instance.live.reconnect(row.id);
     try {
-      const spec = catalogue.get(row.definition);
-      if (!spec || widgetContractSignature(spec) !== widgetContractSignature(row)) {
+      const spec = approvedWidget(row);
+      if (!spec) {
         throw new Error('Widget contract is unavailable.');
       }
       const entry = validateEmbed(spec.origin, spec.path, { local });
@@ -185,25 +296,19 @@ function card(row, instance) {
         externalLinks: spec.externalLinks === true, presentation: thumbnail ? updatePresentation() : undefined,
         connect: () => instance.live.reconnect(row.id),
         change: output => instance.live.publish(row.id, output),
-        status: label => {
-          status.textContent = label;
-          status.classList.toggle('connected', label === 'Connected');
-          retry.hidden = !['Widget did not respond', 'Widget unavailable'].includes(label);
-        },
+        status: showStatus,
       });
       instance.frames.set(row.id, frame);
       panel.append(iframe);
       updatePresentation();
     } catch {
-      status.textContent = 'Widget unavailable';
-      status.classList.remove('connected');
-      retry.hidden = false;
+      showStatus('Widget unavailable');
     }
   };
   const retry = button('Retry widget', mount);
   retry.hidden = true;
   widget.append(retry, panel);
-  return { widget, heading, settings, mount, signature: owns(row), updatePresentation };
+  return { widget, heading, settings, mount, signature: owns(row), updatePresentation, unavailable };
 }
 
 function dispose(instance) {
@@ -212,6 +317,7 @@ function dispose(instance) {
 }
 
 function draw() {
+  if (focused) returnToView();
   editingStatus();
   $('rename-dashboard').elements.title.value = dashboard.title;
   $('rename-view').elements.title.value = view().title;
@@ -249,7 +355,10 @@ function draw() {
     instance.navigation.className = 'widget-jump';
     instance.navigation.setAttribute('aria-label', 'Jump to widget');
     $('current').append(instance.root);
-    instance.live = createView(view(), (id, snapshot) => instance.frames.get(id)?.configure(snapshot));
+    instance.live = createView(view(), (id, snapshot) => {
+      instance.frames.get(id)?.configure(snapshot);
+      instance.cards.get(id)?.updateConnections?.(snapshot.values);
+    });
   }
   for (const [id, item] of instance.cards) {
     const row = view().widgets.find(row => row.id === id);
@@ -320,7 +429,7 @@ function draw() {
     item.updatePresentation();
     const iframe = item.widget.querySelector('iframe');
     if (iframe) iframe.title = row.title;
-    cardSettings(row, item.settings, item.mount);
+    item.updateConnections = cardSettings(row, item.settings, item.mount, instance);
     item.widget.style.order = index;
     const at = instance.widgets.children[index];
     if (at !== item.widget && instance.widgets.moveBefore) instance.widgets.moveBefore(item.widget, at ?? null);

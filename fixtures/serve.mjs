@@ -25,7 +25,8 @@ export async function provision() {
   host = await listen((req, res) => serve(req, res, { catalogue: main, frames: [source, observer, silent] }));
   const widgets = [definition('source', 'Palette producer', source), definition('observer', 'Palette observer', observer),
     definition('silent', 'Silent widget', silent)];
-  const saved = widgets.slice(0, 2).map(({ origin, path, ...widget }) => ({ ...widget, id: widget.definition }));
+  widgets[1].presentation = { version: 1, modes: ['full', 'thumbnail'] };
+  const saved = widgets.slice(0, 2).map(({ origin, path, presentation, ...widget }) => ({ ...widget, id: widget.definition }));
   const view = (id, title, values) => ({
     id, title, layout: 'two-column', inputs: [{ ...palette, value: values }], widgets: saved,
     bindings: [
