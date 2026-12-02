@@ -1,0 +1,16 @@
+{
+  "source_revision": "39a9e6a3d58a825aed02dea0f1f24444f9e7e4e5",
+  "scope": [
+    "network-nexus-host"
+  ],
+  "package": {
+    "path": "packages/nx_host.wasm.gz",
+    "gzip_sha256": "601a0a9ffab8eaf4f7ea49ed1ae26015288e916236bc7d2ee8fdc3a0b7697676",
+    "gzip_bytes": 451038,
+    "wasm_sha256": "583d1b2c01da1811beae2206e2260017f2bd4c814cf61a3e2c57815632172155",
+    "wasm_bytes": 1388652,
+    "predecessor_sha256": "d4f0e5a28b26ac4508463e065fd3974629a540e77c80748bff6b61c7983f5668"
+  },
+  "deployment_catalogue": "docs/examples/nns-review.json",
+  "deployment_catalogue_sha256": "ed96418e1898ee28a69cfe34bfee65c22c1f3b6efd9d53bc59ce6ba4bd47d49e"
+}
