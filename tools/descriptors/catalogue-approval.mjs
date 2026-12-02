@@ -1,3 +1,4 @@
+import { widgetContractSignature } from '../../web/composition.js';
 import { createHash } from 'node:crypto';
 import { certifiedLocation, identifier, parseDescriptor, qualifiedWidgetId, reviewProposal } from './descriptor.js';
 import { readCertifiedJson } from './certification.mjs';
@@ -28,10 +29,7 @@ export function compareCatalogue(catalogue, proposal, alias) {
     throw new Error('The definition alias or publisher identity is already bound elsewhere.');
   }
   const previous = matches[0];
-  const ports = entry => ['inputs', 'outputs'].map(direction =>
-    entry[direction].map(({id, profile}) => [id, profile.id, profile.major]).sort());
-  const compatible = !previous || JSON.stringify(ports(previous)) === JSON.stringify(ports(candidate))
-    && previous.configuration.version === candidate.configuration.version;
+  const compatible = !previous || widgetContractSignature(previous) === widgetContractSignature(candidate);
   const keys = ['publisherWidgetId', 'title', 'origin', 'path', 'inputs', 'outputs', 'configuration', 'presentation', 'compact'];
   return {
     alias, compatible, previous: previous ?? null,

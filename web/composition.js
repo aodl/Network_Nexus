@@ -34,6 +34,14 @@ function ports(rows) {
   return entries;
 }
 
+export function widgetContractSignature(widget) {
+  const version = widget.configuration?.version;
+  if (!Number.isSafeInteger(version) || version < 1) throw new Error('Invalid widget configuration version.');
+  const signature = rows => [...ports(rows)].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+    .map(([id, profile]) => [id, profile.id, profile.major]);
+  return JSON.stringify([version, signature(widget.inputs), signature(widget.outputs)]);
+}
+
 function widgetSpec(row) {
   if (!text(row.title) || !identifier(row.id) || !identifier(row.definition)
       || !Number.isSafeInteger(row.configuration?.version) || row.configuration.version < 1

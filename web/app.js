@@ -1,6 +1,6 @@
 import { supportsThumbnails } from './presentation.js';
 import { mountFrame, validateEmbed } from './bridge.js';
-import { createView } from './composition.js';
+import { createView, widgetContractSignature } from './composition.js';
 import { dashboards, parseDashboard, portableDashboard } from './storage.js';
 
 const $ = id => document.getElementById(id);
@@ -44,7 +44,7 @@ const views = new Map();
 let editing = false;
 let dirty = false;
 let editRevision = 0;
-const owns = row => JSON.stringify([row.definition, row.inputs, row.outputs]);
+const owns = row => JSON.stringify([row.definition, widgetContractSignature(row)]);
 const viewIdentity = () => dashboard.id + '/' + selected;
 
 function markDirty() {
@@ -175,8 +175,7 @@ function card(row, instance) {
     instance.live.reconnect(row.id);
     try {
       const spec = catalogue.get(row.definition);
-      const signature = ports => ports.map(({ id, profile }) => [id, profile.id, profile.major]);
-      if (!spec || !['inputs', 'outputs'].every(key => JSON.stringify(signature(spec[key])) === JSON.stringify(signature(row[key])))) {
+      if (!spec || widgetContractSignature(spec) !== widgetContractSignature(row)) {
         throw new Error('Widget contract is unavailable.');
       }
       const entry = validateEmbed(spec.origin, spec.path, { local });
