@@ -40,7 +40,7 @@ label { display: inline-grid; gap: .3rem; }
 .widgets.three-column { grid-template-columns: minmax(14rem, .65fr) minmax(0, 1.6fr) minmax(0, 1.2fr); }
 .widgets.three-column article:nth-child(4) { grid-column: 2 / -1; }
 article { min-width: 0; padding: .55rem; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; }
-article > h3 { padding: .15rem .4rem .45rem; }
+
 iframe { display: block; width: 100%; height: min(42rem, 79vh); min-height: 13rem; border: 0; border-radius: .35rem; }
 .widgets.three-column article:nth-child(n+3) iframe { height: min(35rem, 73vh); }
 form { display: inline-flex; align-items: end; gap: .4rem; flex-wrap: wrap; min-width: 0; }
@@ -128,3 +128,34 @@ details > .controls, .editor form { margin-top: .5rem; }
   outline-offset: 2px;
 }
 .gallery-expanded .presentation-toggle { margin-bottom: .6rem; }
+
+.widget-heading { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .15rem .4rem .45rem; }
+.widget-heading h3 { overflow-wrap: anywhere; }
+.focus-widget { flex-shrink: 0; font-size: .83rem; }
+.widget-settings fieldset { min-width: 0; border: 1px solid var(--line); }
+.widget-settings fieldset label { max-width: 100%; }
+.widget-settings small { color: var(--muted); }
+
+body.widget-focused { overflow: hidden; }
+#current > .focus-view {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: .45rem;
+  background: #edf2f4;
+}
+.focus-view > :not(.widgets), .focus-view .widgets > :not(.focused-widget),
+.focused-widget > .widget-settings, .focused-widget .presentation-toggle { display: none; }
+.focus-view .widgets { display: block; height: 100%; }
+#current .focus-view .widgets > .focused-widget {
+  position: static;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.focused-widget .widget-panel { flex: 1; min-height: 0; }
+.focus-view .focused-widget .widget-panel iframe {
+  height: 100%;
+  min-height: 0;
+}

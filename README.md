@@ -20,10 +20,12 @@ The implemented wire messages, descriptor structure and generic view contract ar
 
 ## Guest dashboard workflow
 
-Create a named dashboard to start with a blank Home view. Create additional named views as needed. Add widgets from the trusted catalogue, then open Widget settings to connect compatible ports or declare a typed view input and enter its JSON value. Choose Stacked, Two columns or Three columns and use Move earlier to arrange the view. Save dashboard records the configuration and selected view in this browser. Reload restores them. Removing a widget removes its own bindings and leaves the other connections intact. Replacing it is an explicit remove and add followed by reconnecting its ports.
+Create a named dashboard to start with a blank Home view. Create additional named views as needed. Add widgets from the trusted catalogue, then open Widget settings and find Connections. Choose a compatible source under View inputs or Widget outputs. A new view input can be set from the view controls. The connection status tells you if it is unbound, waiting, connected or unavailable. Choose Stacked, Two columns or Three columns and use Move earlier to arrange the view. Save dashboard records the configuration and selected view in this browser. Reload restores them. Removing a widget removes its own bindings and leaves the other connections intact. Replacing it is an explicit remove and add followed by reconnecting its ports.
 
 The catalogue can supply a ready workspace for a particular deployment. The generic repository ships a blank workspace. The IC Widgets rehearsal supplies an example through build data while keeping the blank workflow available.
 
+
+Choose Focus on a widget when you need more room. Return to dashboard restores the arrangement and your previous scroll position. Escape also returns when keyboard focus is in the host. Gallery thumbnails still open with Expand, and their expanded view offers the same Focus action.
 
 The viewing and editing controls share the same running view. Configuration edits reconcile widgets by instance ID and preserve outputs for connections whose inputs and configuration are unchanged. Two views can remain mounted in memory. Leaving a dashboard or visiting a third view disposes the evicted frames. Hidden views retain their sessions and may finish outstanding work. No evidence is stored in the dashboard document. The widget protocol remains `network-nexus/0.1`.
 
