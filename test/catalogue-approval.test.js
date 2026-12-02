@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { approveCatalogueEntry, compareCatalogue, inspectPublisher } from '../tools/descriptors/catalogue-approval.mjs';
+import { widgetContractSignature } from '../web/composition.js';
 import { preparePublisherFiles } from '../tools/descriptors/publisher.js';
 
 const bytes = readFileSync(new URL('../tools/descriptors/fixtures/jupiter-memo-tracker.json', import.meta.url));
@@ -40,4 +41,30 @@ test('inspection rejects index digest drift, missing identity, and unsupported e
   }), /index digest/);
   await assert.rejects(inspectPublisher(origin, 'unknown', host, read), /absent/);
   await assert.rejects(inspectPublisher(origin, widgetId, 'https://s34gv-3qaaa-aaaar-qcifa-cai.icp.net', read), /exact host/);
+});
+
+test('approval and runtime recognise the same reordered contract and reject real changes', async () => {
+  const original = await inspectPublisher(origin, widgetId, host, read);
+  const alias = 'existing-tracker';
+  const port = id => ({ id, profile: { id: 'urn:example:typed-value', major: 1 } });
+  const stored = { ...original.suggestedEntry, definition: alias,
+    inputs: [port('a'), port('b')], outputs: [port('c'), port('d')] };
+  const candidate = { ...stored, inputs: [...stored.inputs].reverse(), outputs: [...stored.outputs].reverse(),
+    configuration: { ...stored.configuration, value: { otherDefault: true } } };
+  const catalogue = { widgets: [stored] };
+  const compare = suggestedEntry => compareCatalogue(catalogue, { ...original, suggestedEntry }, alias).compatible;
+  assert.equal(compare(candidate), true);
+  assert.equal(widgetContractSignature(candidate), widgetContractSignature(stored));
+  const changed = [
+    { ...candidate, inputs: candidate.outputs, outputs: candidate.inputs },
+    { ...candidate, inputs: [port('another-id'), port('a')] },
+    { ...candidate, outputs: [{ id: 'd', profile: { id: 'urn:example:different', major: 1 } }, port('c')] },
+    { ...candidate, outputs: [{ id: 'd', profile: { id: 'urn:example:typed-value', major: 2 } }, port('c')] },
+    { ...candidate, configuration: { ...candidate.configuration, version: 2 } },
+  ];
+  for (const mismatch of changed) {
+    assert.equal(compare(mismatch), false);
+    assert.notEqual(widgetContractSignature(mismatch), widgetContractSignature(stored));
+  }
+  assert.throws(() => widgetContractSignature({ ...stored, inputs: [port('a'), port('a')] }), /Invalid port declaration/);
 });
