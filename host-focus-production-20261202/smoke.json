@@ -1,0 +1,286 @@
+{
+  "origin": "https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net",
+  "started": "2026-12-02T18:30:54.940Z",
+  "focus": [
+    {
+      "width": 1280,
+      "before": [
+        889,
+        667
+      ],
+      "focused": [
+        1246,
+        767
+      ],
+      "iframeLoads": 0,
+      "sameDocumentAndBridgeSession": true,
+      "restoredScrollAndFocus": true
+    },
+    {
+      "width": 390,
+      "before": [
+        346,
+        512
+      ],
+      "focused": [
+        356,
+        756
+      ],
+      "iframeLoads": 0,
+      "sameDocumentAndBridgeSession": true,
+      "restoredScrollAndFocus": true
+    }
+  ],
+  "savedDashboard": {
+    "reorderedPortsRestored": true,
+    "connectionsGrouped": true,
+    "independentFiniteEmptyScopes": true
+  },
+  "retainedReview": {
+    "registry": "66565",
+    "comparison": {
+      "order": [
+        "145096",
+        "145097"
+      ],
+      "step": 2
+    },
+    "mapSha256": "51e1f85fd88947bd2c4463fdc4c755c01c799cb4c813c8987085c0a96c80b03d",
+    "sameDraft": true
+  },
+  "gallery": {
+    "distinctCanisters": [
+      "5i3qr-tyaaa-aaaar-qcjaq-cai",
+      "mdoiw-yaaaa-aaaas-am2ca-cai",
+      "mepoc-vyaaa-aaaas-am2cq-cai",
+      "mnmf6-dqaaa-aaaas-am2da-cai",
+      "mkndk-oiaaa-aaaas-am2dq-cai",
+      "s34gv-3qaaa-aaaar-qcifa-cai",
+      "s45ab-wiaaa-aaaar-qcifq-cai"
+    ],
+    "thumbnailInstances": 7,
+    "trackerExpandReturnSameSession": true,
+    "sourceReadsSuppressed": true
+  },
+  "preparedViews": [
+    "Activity review",
+    "API Boundary review",
+    "Canister fleet",
+    "Tracker example",
+    "Firewall Review"
+  ],
+  "jupiterReads": 0,
+  "deniedRequests": [
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v4/canister/s34gv-3qaaa-aaaar-qcifa-cai/call",
+      "origin": "https://icp-api.io"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/read_state",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/canister/j5gs6-uiaaa-aaaar-qb5cq-cai/query",
+      "origin": "https://jufzc-caaaa-aaaar-qb5da-cai.icp.net"
+    }
+  ],
+  "passed": true
+}

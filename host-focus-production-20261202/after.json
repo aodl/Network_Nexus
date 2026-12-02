@@ -1,0 +1,33 @@
+{
+  "stage": "after",
+  "sampledAt": "2026-12-02T18:29:07Z",
+  "target": "5i3qr-tyaaa-aaaar-qcjaq-cai",
+  "installed": "f2796bb753016539cc6216297abda0da5086641bd043d0bc4f1183afd4e502f0",
+  "placement": {
+    "subnet": "pzp6e-ekpqk-3c5x7-2h6so-njoeq-mt45d-h3h6c-q3mxf-vpeq5-fk5o7-yae",
+    "signingNodes": 34
+  },
+  "settings": {
+    "Status": "Running",
+    "Controllers": "amzih-bssz4-twanl-zf6nr-bqsnn-d7rlt-eerbc-oe7vv-uggn5-3naqo-3ae zkkkd-i34qc-367ln-e2u7o-ezznu-dkfqh-gtfvz-cviph-6qa4v-evtfs-wqe",
+    "Memory allocation": "0 Bytes",
+    "Compute allocation": "0 %",
+    "Freezing threshold": "2_592_000 Seconds",
+    "Reserved cycles limit": "5_000_000_000_000 Cycles",
+    "Wasm memory limit": "3_221_225_472 Bytes",
+    "Wasm memory threshold": "0 Bytes",
+    "Log visibility": "controllers"
+  },
+  "balance": 2256566269932,
+  "reserved": 0,
+  "liquid": 2256566269932,
+  "idlePerDay": 2378330787,
+  "freezing": 71349923610,
+  "installPrepayment": 0,
+  "rollbackPrepayment": 784628461538,
+  "additionalIdleReserve": 33296631018,
+  "required": 889275016166,
+  "margin": 1367291253766,
+  "idleDaysAfterPrepaymentsAndFreezing": 588.8953262681706,
+  "passes": true
+}
