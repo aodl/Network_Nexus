@@ -1,0 +1,27 @@
+{
+  "source_revision": "515fce7017ad71e8fce65b1ea8ea1d228ac787f4",
+  "canonical_port_base": "39a9e6a3d58a825aed02dea0f1f24444f9e7e4e5",
+  "scope": [
+    "network-nexus-host"
+  ],
+  "target_if_separately_authorised": "5i3qr-tyaaa-aaaar-qcjaq-cai",
+  "candidate": {
+    "path": "nx_host.wasm.gz",
+    "gzip_sha256": "f2796bb753016539cc6216297abda0da5086641bd043d0bc4f1183afd4e502f0",
+    "gzip_bytes": 450400,
+    "wasm_sha256": "c0439544463366a87542bc27f4d1d85895bf527d0e58fcd0d99a50b12af003c1",
+    "wasm_bytes": 1394668
+  },
+  "preceding_rollback": {
+    "path": "nx_host-rollback.wasm.gz",
+    "gzip_sha256": "d4f0e5a28b26ac4508463e065fd3974629a540e77c80748bff6b61c7983f5668",
+    "gzip_bytes": 450934,
+    "wasm_sha256": "2d84e2617cf368afb862421afa8d61e68a944699434435377dc5ed2ebb865f1e",
+    "wasm_bytes": 1388268
+  },
+  "deployment_catalogue": "docs/examples/nns-review.json",
+  "deployment_catalogue_sha256": "ed96418e1898ee28a69cfe34bfee65c22c1f3b6efd9d53bc59ce6ba4bd47d49e",
+  "build_command": "NEXUS_HOST_CATALOGUE=$PWD/docs/examples/nns-review.json cargo build --locked --offline --release --target wasm32-unknown-unknown",
+  "compression_command": "gzip -n -9 -c target/wasm32-unknown-unknown/release/network_nexus_frontend.wasm",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+}

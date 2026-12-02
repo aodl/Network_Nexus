@@ -1,0 +1,64 @@
+[
+  {
+    "width": 1280,
+    "availableInputOptions": [
+      "Unbound",
+      "palette",
+      "Palette producer · palette",
+      "New view input"
+    ],
+    "generatedSecondInput": "palette-2",
+    "rearrangementAndEditingIframeLoads": 0,
+    "independentScopes": [
+      "blue",
+      "orange then ready-empty"
+    ],
+    "ordinary": [
+      588,
+      667
+    ],
+    "focused": [
+      1246,
+      767
+    ],
+    "focusRequests": 0,
+    "sessionAndGenerationPreserved": true,
+    "scrollAndFocusRestored": true,
+    "inputAndConfigurationInvalidation": true,
+    "deliberateEvictionVerified": true,
+    "documentWidth": 1280,
+    "pageHeight": 2012,
+    "atomicMoveSupported": true
+  },
+  {
+    "width": 390,
+    "availableInputOptions": [
+      "Unbound",
+      "palette",
+      "Palette producer · palette",
+      "New view input"
+    ],
+    "generatedSecondInput": "palette-2",
+    "rearrangementAndEditingIframeLoads": 0,
+    "independentScopes": [
+      "blue",
+      "orange then ready-empty"
+    ],
+    "ordinary": [
+      346,
+      512
+    ],
+    "focused": [
+      356,
+      767
+    ],
+    "focusRequests": 0,
+    "sessionAndGenerationPreserved": true,
+    "scrollAndFocusRestored": true,
+    "inputAndConfigurationInvalidation": true,
+    "deliberateEvictionVerified": true,
+    "documentWidth": 390,
+    "pageHeight": 3034,
+    "atomicMoveSupported": true
+  }
+]

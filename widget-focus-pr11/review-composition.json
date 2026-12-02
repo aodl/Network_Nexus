@@ -1,0 +1,140 @@
+[
+  {
+    "viewportWidth": 1280,
+    "previous": [
+      889,
+      667
+    ],
+    "focused": [
+      1246,
+      767
+    ],
+    "blockedDuringFocus": 0,
+    "focusWindow": [],
+    "sourceAttemptsBlocked": [
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      }
+    ],
+    "inspectorEmbeds": 1,
+    "scrollBefore": 110,
+    "returnedFocus": true,
+    "package": {
+      "registry": "66565",
+      "selectedComparison": {
+        "order": [
+          "145096",
+          "145097"
+        ],
+        "step": 2
+      },
+      "mapSha256": "51e1f85fd88947bd2c4463fdc4c755c01c799cb4c813c8987085c0a96c80b03d"
+    }
+  },
+  {
+    "viewportWidth": 390,
+    "previous": [
+      346,
+      512
+    ],
+    "focused": [
+      356,
+      756
+    ],
+    "blockedDuringFocus": 0,
+    "focusWindow": [],
+    "sourceAttemptsBlocked": [
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "observed_proposal_purpose",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/query",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      },
+      {
+        "method": "transport",
+        "path": "/api/v3/canister/s34gv-3qaaa-aaaar-qcifa-cai/read_state",
+        "frame": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net/embed"
+      }
+    ],
+    "inspectorEmbeds": 1,
+    "scrollBefore": 939,
+    "returnedFocus": true,
+    "package": {
+      "registry": "66565",
+      "selectedComparison": {
+        "order": [
+          "145096",
+          "145097"
+        ],
+        "step": 2
+      },
+      "mapSha256": "51e1f85fd88947bd2c4463fdc4c755c01c799cb4c813c8987085c0a96c80b03d"
+    }
+  }
+]

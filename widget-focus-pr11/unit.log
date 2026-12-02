@@ -1,0 +1,31 @@
+
+> test
+> node --test
+
+✔ approval pins the certified digest, preserves existing alias, and grants explicit permissions only (22.685785ms)
+✔ inspection rejects index digest drift, missing identity, and unsupported embedding host (5.875006ms)
+✔ approval and runtime recognise the same reordered contract and reject real changes (8.902165ms)
+✔ a finite ready-empty output differs from pending and stale results stay superseded (9.5847ms)
+✔ validates ports by profile, permits zero anchors, and rejects incompatible, duplicate and cyclic connections (2.197515ms)
+✔ browser persistence protects a newer revision and saves view inputs without runtime output (13.885325ms)
+✔ frame validation rejects arbitrary, raw and unchecked redirect destinations (2.48833ms)
+✔ reconciliation retains accepted values during editing and invalidates only changed connections (2.009205ms)
+✔ sidebar layout retains existing widget sessions and bindings (3.001257ms)
+✔ sidebar dashboards have a supported fallback in saved and exported documents (5.180571ms)
+✔ prepared gallery has independently configured tracker instances and an unchanged review baseline (34.890723ms)
+✔ actual accepted widget fixtures keep their ports and defaults while requests stay unapproved (15.246696ms)
+✔ malformed, ambiguous, cross-origin and oversized proposals are rejected (4.529737ms)
+✔ versions, port profile matching and generic values remain compatible with saved dashboards (26.852703ms)
+✔ edited saved configuration cannot introduce sandbox grants or a mounting origin (2.132612ms)
+✔ the trusted Firewall view uses one proposal binding and download-only optional capability (24.208065ms)
+✔ publisher preparation preserves exact descriptor bytes and binds path, digest and qualified identity (27.193521ms)
+✔ publisher preparation rejects mixed publishers and duplicate identities (25.295721ms)
+✔ publisher index rejects cross-origin paths, changed paths, duplicate IDs and permission fields (9.407291ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2183.711467

@@ -1,0 +1,8 @@
+   Compiling network-nexus-frontend v0.1.0 (/home/codexdev/src/Network_Nexus_Host/.local/port-compatibility)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.55s
+     Running unittests canisters/frontend/src/lib.rs (target/debug/deps/network_nexus_frontend-525cbbbb3482dd2d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

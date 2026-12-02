@@ -1,0 +1,62 @@
+[
+  {
+    "width": 889,
+    "height": 667,
+    "hostScrollHeight": 1513,
+    "hostWidth": 1280,
+    "jumpVisible": true,
+    "focusControls": 0,
+    "scrollAtEditor": 110,
+    "scrollAtMap": 669,
+    "sourceAttemptsBlocked": [
+      "observed_proposal_purpose",
+      null,
+      "observed_proposal_purpose",
+      null,
+      "observed_proposal_purpose",
+      null,
+      "observed_proposal_purpose",
+      null
+    ],
+    "inspectorEmbeds": 1,
+    "package": {
+      "registry": "66565",
+      "selectedComparison": {
+        "order": [
+          "145096",
+          "145097"
+        ],
+        "step": 2
+      },
+      "mapSha256": "51e1f85fd88947bd2c4463fdc4c755c01c799cb4c813c8987085c0a96c80b03d"
+    }
+  },
+  {
+    "width": 346,
+    "height": 512,
+    "hostScrollHeight": 2168,
+    "hostWidth": 390,
+    "jumpVisible": true,
+    "focusControls": 0,
+    "scrollAtEditor": 928,
+    "scrollAtMap": 1324,
+    "sourceAttemptsBlocked": [
+      "observed_proposal_purpose",
+      null,
+      null,
+      "observed_proposal_purpose"
+    ],
+    "inspectorEmbeds": 1,
+    "package": {
+      "registry": "66565",
+      "selectedComparison": {
+        "order": [
+          "145096",
+          "145097"
+        ],
+        "step": 2
+      },
+      "mapSha256": "51e1f85fd88947bd2c4463fdc4c755c01c799cb4c813c8987085c0a96c80b03d"
+    }
+  }
+]
