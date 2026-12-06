@@ -2,7 +2,9 @@
 
 ## Open a prepared dashboard
 
-Open [Network Nexus](https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net/). Use the Dashboard selector to return to a saved workspace. **Open prepared example** makes a separate copy of the bundled dashboard. Choose a view such as **Activity review**, **API Boundary review**, **Firewall Review** or **Canister fleet**. Within a review view, use the widget controls to load activity and choose a proposal. The connected widgets receive the selection through the dashboard's existing bindings.
+Open [Network Nexus](https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net/). Use the Dashboard selector to return to a saved workspace. **Open prepared example** makes a separate copy of the bundled dashboard. Choose a view such as **Activity review**, **API Boundary review**, **Firewall Review**, **Subnet Split Review** or **Canister fleet**. Within a review view, use the widget controls to load activity and choose a proposal. The connected widgets receive the selection through the dashboard's existing bindings.
+
+Subnet Split Review binds the remaining and destination scenes to independent Map frames. Saved split evidence can reopen at its original pin with separate observed and projected states.
 
 Jump controls scroll to widgets when available for the layout. **Focus** gives a widget the viewport without replacing its frame. **Return to dashboard** restores its arrangement, scroll position and keyboard focus. Escape also returns when keyboard focus is in the host page. In a gallery, **Expand** opens a thumbnail first. Focus is temporary and is excluded from saved and exported dashboards.
 

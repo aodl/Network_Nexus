@@ -16,8 +16,10 @@ Reserve full prepayments for both installation and fallback, the freezing reserv
 
 ## Release records
 
+- [Combined Split Review and Boundary lifecycle production release](https://github.com/aodl/IC_Widgets/tree/e66a0600de348da3c34dfe4b85a939ff30857bcb/combined-split-release/production-installation)
+
 - [Preceding Firewall catalogue production record](production/firewall-review-20261201/README.md)
-- [Current Focus and Return production record](https://github.com/aodl/Network_Nexus/tree/99aaf43f5f786c87afc3b853f1e89c358b3fc274/host-focus-production-20261202), including canonical port compatibility
+- [Focus and Return production record](https://github.com/aodl/Network_Nexus/tree/99aaf43f5f786c87afc3b853f1e89c358b3fc274/host-focus-production-20261202), including canonical port compatibility
 - [Exact Focus and Return package evidence](https://github.com/aodl/Network_Nexus/tree/97651457af419d658210baa25cf2009f1a5b1736/widget-focus-pr11)
 - [Historical production records](production/)
 - [Earlier release candidates](release-candidates/)
