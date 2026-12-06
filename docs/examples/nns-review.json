@@ -231,6 +231,67 @@
         "value": {}
       },
       "downloads": true
+    },
+    {
+      "definition": "split-inspector",
+      "title": "Subnet Split Review",
+      "origin": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net",
+      "path": "/embed",
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "inputs": [
+        {
+          "id": "splitMode",
+          "title": "Review mode",
+          "profile": {
+            "id": "urn:ic-widgets:split-mode",
+            "major": 1
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "id": "remaining",
+          "title": "Remaining subnet",
+          "profile": {
+            "id": "urn:ic-widgets:split-result-map",
+            "major": 1
+          }
+        },
+        {
+          "id": "destination",
+          "title": "New subnet",
+          "profile": {
+            "id": "urn:ic-widgets:split-result-map",
+            "major": 1
+          }
+        }
+      ],
+      "downloads": true
+    },
+    {
+      "definition": "split-map",
+      "title": "Split Result Map",
+      "origin": "https://mnmf6-dqaaa-aaaas-am2da-cai.icp.net",
+      "path": "/embed",
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "inputs": [
+        {
+          "id": "scene",
+          "title": "Result scene",
+          "profile": {
+            "id": "urn:ic-widgets:split-result-map",
+            "major": 1
+          }
+        }
+      ],
+      "outputs": [],
+      "downloads": false
     }
   ],
   "dashboard": {
@@ -741,6 +802,132 @@
             "to": {
               "widget": "firewall-review",
               "port": "proposals"
+            }
+          }
+        ]
+      },
+      {
+        "id": "split-review",
+        "title": "Subnet Split Review",
+        "layout": "stack",
+        "inputs": [
+          {
+            "id": "split-mode",
+            "title": "Subnet Split",
+            "profile": {
+              "id": "urn:ic-widgets:split-mode",
+              "major": 1
+            },
+            "value": "subnet-split"
+          }
+        ],
+        "widgets": [
+          {
+            "definition": "split-inspector",
+            "title": "Subnet Split Review",
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "inputs": [
+              {
+                "id": "splitMode",
+                "title": "Review mode",
+                "profile": {
+                  "id": "urn:ic-widgets:split-mode",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "id": "remaining",
+                "title": "Remaining subnet",
+                "profile": {
+                  "id": "urn:ic-widgets:split-result-map",
+                  "major": 1
+                }
+              },
+              {
+                "id": "destination",
+                "title": "New subnet",
+                "profile": {
+                  "id": "urn:ic-widgets:split-result-map",
+                  "major": 1
+                }
+              }
+            ],
+            "id": "split-inspector"
+          },
+          {
+            "definition": "split-map",
+            "title": "Remaining subnet map",
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "inputs": [
+              {
+                "id": "scene",
+                "title": "Result scene",
+                "profile": {
+                  "id": "urn:ic-widgets:split-result-map",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": [],
+            "id": "split-remaining"
+          },
+          {
+            "definition": "split-map",
+            "title": "New subnet map",
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "inputs": [
+              {
+                "id": "scene",
+                "title": "Result scene",
+                "profile": {
+                  "id": "urn:ic-widgets:split-result-map",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": [],
+            "id": "split-destination"
+          }
+        ],
+        "bindings": [
+          {
+            "from": {
+              "input": "split-mode"
+            },
+            "to": {
+              "widget": "split-inspector",
+              "port": "splitMode"
+            }
+          },
+          {
+            "from": {
+              "widget": "split-inspector",
+              "port": "remaining"
+            },
+            "to": {
+              "widget": "split-remaining",
+              "port": "scene"
+            }
+          },
+          {
+            "from": {
+              "widget": "split-inspector",
+              "port": "destination"
+            },
+            "to": {
+              "widget": "split-destination",
+              "port": "scene"
             }
           }
         ]
