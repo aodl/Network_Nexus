@@ -292,6 +292,50 @@
       ],
       "outputs": [],
       "downloads": false
+    },
+    {
+      "definition": "administration-inspector",
+      "title": "Provider and operator review",
+      "origin": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net",
+      "path": "/embed",
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "inputs": [
+        {
+          "id": "reviewMode",
+          "title": "Review mode",
+          "profile": {
+            "id": "urn:ic-widgets:review-mode",
+            "major": 1
+          }
+        }
+      ],
+      "outputs": [],
+      "downloads": true
+    },
+    {
+      "definition": "subnet-operations-inspector",
+      "title": "Subnet operations review",
+      "origin": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net",
+      "path": "/embed",
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "inputs": [
+        {
+          "id": "reviewMode",
+          "title": "Review mode",
+          "profile": {
+            "id": "urn:ic-widgets:review-mode",
+            "major": 1
+          }
+        }
+      ],
+      "outputs": [],
+      "downloads": true
     }
   ],
   "dashboard": {
@@ -928,6 +972,104 @@
             "to": {
               "widget": "split-destination",
               "port": "scene"
+            }
+          }
+        ]
+      },
+      {
+        "id": "administration",
+        "title": "Provider and operator review",
+        "layout": "stack",
+        "inputs": [
+          {
+            "id": "review-mode",
+            "title": "Provider and operator review",
+            "profile": {
+              "id": "urn:ic-widgets:review-mode",
+              "major": 1
+            },
+            "value": "administration"
+          }
+        ],
+        "widgets": [
+          {
+            "definition": "administration-inspector",
+            "title": "Provider and operator review",
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "inputs": [
+              {
+                "id": "reviewMode",
+                "title": "Review mode",
+                "profile": {
+                  "id": "urn:ic-widgets:review-mode",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": [],
+            "id": "administration-inspector"
+          }
+        ],
+        "bindings": [
+          {
+            "from": {
+              "input": "review-mode"
+            },
+            "to": {
+              "widget": "administration-inspector",
+              "port": "reviewMode"
+            }
+          }
+        ]
+      },
+      {
+        "id": "subnet-operations",
+        "title": "Subnet operations review",
+        "layout": "stack",
+        "inputs": [
+          {
+            "id": "review-mode",
+            "title": "Subnet operations review",
+            "profile": {
+              "id": "urn:ic-widgets:review-mode",
+              "major": 1
+            },
+            "value": "subnet-operations"
+          }
+        ],
+        "widgets": [
+          {
+            "definition": "subnet-operations-inspector",
+            "title": "Subnet operations review",
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "inputs": [
+              {
+                "id": "reviewMode",
+                "title": "Review mode",
+                "profile": {
+                  "id": "urn:ic-widgets:review-mode",
+                  "major": 1
+                }
+              }
+            ],
+            "outputs": [],
+            "id": "subnet-operations-inspector"
+          }
+        ],
+        "bindings": [
+          {
+            "from": {
+              "input": "review-mode"
+            },
+            "to": {
+              "widget": "subnet-operations-inspector",
+              "port": "reviewMode"
             }
           }
         ]
