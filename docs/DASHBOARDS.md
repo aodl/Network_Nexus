@@ -22,3 +22,16 @@ The catalogue limits which widgets can load and which capabilities they have. A 
 Add the same widget twice. Give each instance its own title and configure its subject through **Configuration (JSON)** or through a different typed input, according to the widget's contract. Avoid binding both to the same source if they should follow different subjects. The prepared Canister fleet view uses independent Jupiter Memo Tracker instances with different canister IDs. A bound canister selection takes precedence over a configured subject for that widget.
 
 The host preserves unaffected frames when editing the current view. It retains up to two views in memory and evicts a view when a third needs its place. Saving preserves the layout and configuration across eviction or reload. Live values and widget-owned state follow the widget's own persistence rules.
+
+
+## Prepared Administration and subnet operations views
+
+Open Provider and operator review or Subnet operations review from the prepared
+NNS dashboard. Both views declare the existing widget input contract. The
+widgets retain their own saved cases, drafts and packages in the browser.
+The dashboard export retains widget settings and bindings.
+
+Existing saved dashboards preserve their views and bindings. Open the prepared
+dashboard to use newly declared views. Merge review currently reopens in the
+same browser and origin. Its contextual maps describe the recorded subnets.
+See the [production evidence and capability limits](https://github.com/aodl/IC_Widgets/tree/ec4e4ea3468fa58410706db3ac0229094599a3f8/production-release-20261209).

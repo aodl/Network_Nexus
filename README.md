@@ -10,6 +10,8 @@ Network Nexus arranges and connects independently hosted widgets. The host owns 
 | Build, test or prepare a release | [Release guide](docs/RELEASE_OPERATIONS.md) |
 | Inspect proposal evidence and prepare a review | [IC Widgets](https://github.com/aodl/IC_Widgets) |
 
-The [prepared catalogue](docs/examples/nns-review.json) includes Subnet Activity, API Boundary review, Firewall Review and Jupiter's canister fleet gallery. Development and release candidates are independent of installation decisions. Dated production and candidate records retain the exact packages, measurements and rollback evidence.
+The [prepared catalogue](docs/examples/nns-review.json) includes Subnet Activity, API Boundary review, Firewall Review, Subnet Split Review, Provider and operator review, Subnet operations review, and Jupiter's canister fleet gallery. Development and release candidates are independent of installation decisions. Dated production and candidate records retain the exact packages, measurements and rollback evidence.
 
 See the [consolidation checkpoint](docs/CONSOLIDATION.md) for the outcome of the refactoring programme and the remaining operational limits.
+
+The 9 December 2026 production catalogue uses runtime and qualification revision `e6d5682`. [Production release and compatibility evidence](https://github.com/aodl/IC_Widgets/tree/ec4e4ea3468fa58410706db3ac0229094599a3f8/production-release-20261209)
