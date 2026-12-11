@@ -442,7 +442,8 @@ function draw() {
   instance.widgets.className = 'widgets ' + layoutChoice;
   if (layoutChoice !== 'gallery' || !view().widgets.some(row => row.id === instance.expanded)) instance.expanded = undefined;
   instance.widgets.style.setProperty('--sidebar-rows', Math.max(1, view().widgets.length - 1));
-  instance.navigation.replaceChildren(...view().widgets.map(row => button(row.title, () => {
+  const jumpTargets = view().widgets.length > 1 ? view().widgets : [];
+  instance.navigation.replaceChildren(...jumpTargets.map(row => button(row.title, () => {
     const target = instance.cards.get(row.id)?.widget;
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: 'start' });
