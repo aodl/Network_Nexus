@@ -45,9 +45,9 @@ let editing = false;
 let focused;
 const surrounding = [document.querySelector('.workspace'), document.querySelector('.editor')];
 
-function focusWidget(instance, widget, control, heading) {
+function focusWidget(instance, widget, control, exit, heading) {
   if (focused) { returnToView(); return; }
-  focused = { instance, widget, control, x: scrollX, y: scrollY };
+  focused = { instance, widget, control, exit, x: scrollX, y: scrollY };
   instance.root.classList.add('focus-view');
   instance.root.setAttribute('role', 'dialog');
   instance.root.setAttribute('aria-modal', 'true');
@@ -55,22 +55,22 @@ function focusWidget(instance, widget, control, heading) {
   widget.classList.add('focused-widget');
   document.body.classList.add('widget-focused');
   surrounding.forEach(node => { node.inert = true; });
-  control.textContent = 'Return to dashboard';
-  control.setAttribute('aria-label', 'Return to dashboard');
-  control.focus({ preventScroll: true });
+  exit.hidden = false;
+  exit.focus({ preventScroll: true });
+  control.hidden = true;
 }
 
 function returnToView() {
-  const { instance, widget, control, x, y } = focused;
+  const { instance, widget, control, exit, x, y } = focused;
   focused = undefined;
   instance.root.classList.remove('focus-view');
   for (const attribute of ['role', 'aria-modal', 'aria-label']) instance.root.removeAttribute(attribute);
   widget.classList.remove('focused-widget');
   document.body.classList.remove('widget-focused');
   surrounding.forEach(node => { node.inert = false; });
-  control.textContent = 'Focus';
-  control.setAttribute('aria-label', 'Focus ' + widget.querySelector('h3').textContent);
+  control.hidden = false;
   control.focus({ preventScroll: true });
+  exit.hidden = true;
   scrollTo(x, y);
 }
 
@@ -236,9 +236,12 @@ function card(row, instance) {
   const settings = element('details');
   settings.className = 'edit-only widget-settings';
   const widget = element('article', status, settings);
-  const focus = button('Focus', () => focusWidget(instance, widget, focus, heading));
+  const focus = button('Focus', () => focusWidget(instance, widget, focus, exit, heading));
+  const exit = button('Return to dashboard', returnToView);
   focus.className = 'focus-widget';
-  const header = element('div', heading, focus);
+  exit.className = 'focus-widget';
+  exit.hidden = true;
+  const header = element('div', heading, focus, exit);
   header.className = 'widget-heading';
   widget.prepend(header);
   const thumbnail = supportsThumbnails(catalogue.get(row.definition)?.presentation);
@@ -263,7 +266,7 @@ function card(row, instance) {
     toggle.textContent = expanded ? 'Return to gallery' : 'Expand widget';
     toggle.setAttribute('aria-label', expanded ? 'Return to gallery from ' + heading.textContent : 'Expand ' + heading.textContent);
     toggle.setAttribute('aria-expanded', String(expanded));
-    focus.hidden = mode === 'thumbnail';
+    focus.hidden = mode === 'thumbnail' || focused?.widget === widget;
     focus.setAttribute('aria-label', 'Focus ' + heading.textContent);
     const iframe = panel.querySelector('iframe');
     if (iframe) iframe.tabIndex = mode === 'thumbnail' ? -1 : 0;
