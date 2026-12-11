@@ -1,5 +1,19 @@
 {
+  "readingView": "proposal-overview",
   "widgets": [
+    {
+      "definition": "prepared-overview",
+      "title": "Proposal overview",
+      "origin": "https://mepoc-vyaaa-aaaas-am2cq-cai.icp.net",
+      "path": "/proposals",
+      "configuration": {
+        "version": 1,
+        "value": {}
+      },
+      "inputs": [],
+      "outputs": [],
+      "downloads": true
+    },
     {
       "definition": "map",
       "title": "IC Node Map",
@@ -344,6 +358,26 @@
     "title": "NNS proposal review",
     "revision": 0,
     "views": [
+      {
+        "id": "proposal-overview",
+        "title": "Proposal overview",
+        "layout": "stack",
+        "inputs": [],
+        "widgets": [
+          {
+            "id": "prepared-overview",
+            "title": "Proposal overview",
+            "definition": "prepared-overview",
+            "configuration": {
+              "version": 1,
+              "value": {}
+            },
+            "inputs": [],
+            "outputs": []
+          }
+        ],
+        "bindings": []
+      },
       {
         "id": "activity-review",
         "title": "Activity review",

@@ -40,17 +40,26 @@ export function validateEmbed(origin, path, { local = false } = {}) {
   return entry;
 }
 
-export function mountFrame({ iframe, entry, instance, connect, change, status, local = false, downloads = false, externalLinks = false, presentation }) {
+// A file offer stays outside the JSON value graph. The host never opens the content.
+export function validDownload(name, file) {
+  return typeof name === 'string' && /^[a-z0-9][a-z0-9._-]{0,179}\.(zip|png|json|md|didbin|csv|txt)$/i.test(name)
+    && file instanceof Blob && file.size > 0 && file.size <= 16 * 1024 * 1024;
+}
+
+export function mountFrame({ iframe, entry, instance, connect, change, status, offerDownload, local = false,
+  downloads = false, externalLinks = false, presentation }) {
   const url = validateEmbed(entry.origin, entry.pathname, { local });
   if (entry.href !== url.href || location.origin === url.origin) throw new Error('Widget requires a separate exact origin.');
   let session, channel, timer, poll, input, presentationSequence = 0;
   const configure = () => {
     presentationSequence = 0;
-    sender('configure', { ...input, ...(presentation && { presentation: { version: 1, mode: presentation } }) });
+    sender('configure', { ...input, ...(downloads && offerDownload && { fileOffers: 1 }),
+      ...(presentation && { presentation: { version: 1, mode: presentation } }) });
   };
   const reset = () => {
     channel?.close();
     channel = undefined;
+    offerDownload?.();
     clearTimeout(timer);
     clearInterval(poll);
   };
@@ -80,9 +89,13 @@ export function mountFrame({ iframe, entry, instance, connect, change, status, l
     channel = port1;
     port1.onmessage = frameEvent => {
       const message = frameEvent.data;
-      if (liveSession !== session || !jsonWithin(message) || message.protocol !== protocol || message.session !== liveSession
+      if (port1 !== channel || liveSession !== session || message?.protocol !== protocol || message.session !== liveSession
           || message.instance !== instance || message.generation !== input.generation) return;
-      if (message.type === 'outputs.replace') change(message);
+      if (message.type === 'file.offer' && downloads && offerDownload && validDownload(message.name, message.file)) {
+        offerDownload({ name: message.name, file: message.file });
+      } else if (message.type === 'outputs.replace' && jsonWithin(message)) {
+        change(message);
+      }
     };
     iframe.contentWindow.postMessage({ protocol, type: 'channel', session, instance }, url.origin, [port2]);
     status('Connected');
@@ -96,6 +109,7 @@ export function mountFrame({ iframe, entry, instance, connect, change, status, l
   iframe.src = url.href;
   return {
     configure(snapshot) {
+      if (input?.generation !== snapshot.generation) offerDownload?.();
       input = snapshot;
       configure();
     },
