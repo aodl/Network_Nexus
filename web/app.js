@@ -42,6 +42,7 @@ let selected = savedView();
 let current;
 const views = new Map();
 let editing = false;
+let workspaceOpen = false;
 let focused;
 const surrounding = [document.querySelector('.workspace'), document.querySelector('.editor')];
 
@@ -89,9 +90,23 @@ function markDirty() {
   editRevision++;
 }
 
+function showWorkspace() {
+  const reading = dashboard.id === mainId && dashboard.revision === 0
+    && selected === configuration.readingView && view()?.widgets.length === 1 && !editing && !dirty;
+  $('workspace-tools').hidden = !reading;
+  $('workspace-tools').setAttribute('aria-expanded', String(workspaceOpen));
+  document.body.classList.toggle('reading-shell', reading && !workspaceOpen);
+}
+
+$('workspace-tools').addEventListener('click', () => {
+  workspaceOpen = !workspaceOpen;
+  showWorkspace();
+});
+
 function editingStatus(changed = dirty) {
   dirty = changed;
   document.body.classList.toggle('editing', editing);
+  showWorkspace();
   $('edit').textContent = editing ? 'Done editing' : 'Edit dashboard';
   $('edit').setAttribute('aria-pressed', String(editing));
   $('unsaved').textContent = dirty ? 'Unsaved changes' : '';

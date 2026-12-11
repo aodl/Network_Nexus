@@ -21,6 +21,7 @@ test('the default proposal overview uses the existing Inspector origin with down
   });
   assert.equal(validateEmbed(prepared.origin, prepared.path).href, inspector.origin + '/proposals');
   const parsed = parseDashboard(catalogue.dashboard);
+  assert.equal(catalogue.readingView, parsed.views[0].id);
   assert.deepEqual(parsed.views[0], {
     id: 'proposal-overview',
     title: 'Proposal overview',

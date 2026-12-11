@@ -6,6 +6,8 @@ Open [Network Nexus](https://5i3qr-tyaaa-aaaar-qcjaq-cai.icp.net/). Use the Dash
 
 Subnet Split Review binds the remaining and destination scenes to independent Map frames. Saved split evidence can reopen at its original pin with separate observed and projected states.
 
+The bundled Proposal overview opens directly in reading mode. Choose **Workspace** above the view to switch views, open a saved dashboard or edit the dashboard. Saved and edited dashboards keep their normal controls. Catalogue authors can opt one built-in, single-widget view into this presentation using the top-level `readingView` field with the view ID.
+
 Jump controls scroll to widgets when available for the layout. **Focus** gives a widget the viewport without replacing its frame. **Return to dashboard** restores its arrangement, scroll position and keyboard focus. Escape also returns when keyboard focus is in the host page. In a gallery, **Expand** opens a thumbnail first. Focus is temporary and is excluded from saved and exported dashboards.
 
 ## Compose a view

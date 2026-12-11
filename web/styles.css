@@ -161,3 +161,10 @@ body.widget-focused { overflow: hidden; }
   height: 100%;
   min-height: 0;
 }
+
+.reading-shell .workspace-top { justify-content: space-between; }
+.reading-shell :is(#dashboards, #workspace-actions, #views, .widget-heading) { display: none; }
+.reading-shell main { max-width: none; padding: 0; }
+.reading-shell #current > section { margin: 0; }
+.reading-shell .widgets > article { padding: 0; border: 0; border-radius: 0; }
+.reading-shell .widgets > article iframe { height: calc(100dvh - 3.8rem); border-radius: 0; }
