@@ -16,9 +16,12 @@ A dashboard has `version: 1`, `id`, `title`, `revision` and `views`. A view has 
 | `ready` | Frame to host window | Matching session from the expected window and exact origin |
 | `channel` | Host to frame window | One transferred `MessagePort` |
 | `configure` | Host to widget port | `generation`, `configuration`, and complete `values` |
+| `file.offer` | Widget to host port, when enabled | `generation`, `name`, and a local `Blob` |
 | `outputs.replace` | Widget to host port | `generation`, increasing `sequence`, and complete output `values` |
 
 The host invalidates outputs when the accepted input set changes or a frame reconnects. It discards stale generations and non-increasing sequences. Messages are bounded to 128 KiB of JSON, with a 4 KiB handshake limit at the host. A widget validates its profile payload before use. Transferring a value grants no signing authority.
+
+A host can advertise `fileOffers: 1` on `configure` for a descriptor that already allows downloads. The widget can offer one file at a time on the same exact-origin, session-bound port. Each offer replaces the prior offer for its card. The host accepts a limited file name and a nonempty Blob of at most 16 MiB. The user must select **Save file** in Nexus before any browser download starts. The host does not open the contents, fetch a URL, or store or route the file as a widget value. View changes, generation changes, reloads and disposal clear pending offers. Older hosts omit the capability, so widgets retain their direct download path where the browser supports it.
 
 A value state is `unbound`, `waiting`, `loading`, `unavailable` or `ready`. Ready includes `profile`, `revision` and `value`. An empty ready collection remains empty. It never requests an implicit subnet-wide query.
 

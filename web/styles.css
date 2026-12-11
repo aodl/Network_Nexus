@@ -131,6 +131,8 @@ details > .controls, .editor form { margin-top: .5rem; }
 
 .widget-heading { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .15rem .4rem .45rem; }
 .widget-heading h3 { overflow-wrap: anywhere; }
+.file-offer:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .4rem; }
+.file-offer span { overflow-wrap: anywhere; }
 .focus-widget { flex-shrink: 0; font-size: .83rem; }
 .widget-settings fieldset { min-width: 0; border: 1px solid var(--line); }
 .widget-settings fieldset label { max-width: 100%; }

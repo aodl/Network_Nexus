@@ -236,6 +236,32 @@ function card(row, instance) {
   const settings = element('details');
   settings.className = 'edit-only widget-settings';
   const widget = element('article', status, settings);
+  let pendingFile;
+  const fileName = element('span');
+  const save = button('Save file', () => {
+    if (!pendingFile) return;
+    const { name, file } = pendingFile;
+    const url = URL.createObjectURL(file.slice(0, file.size, 'application/octet-stream'));
+    Object.assign(element('a'), { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    closeFileOffer();
+  });
+  const dismiss = button('Dismiss file', closeFileOffer);
+  const fileOffer = element('div', fileName, save, dismiss);
+  fileOffer.className = 'file-offer';
+  fileOffer.hidden = true;
+  fileName.setAttribute('role', 'status');
+  function offerDownload(file) {
+    if (file && !widget.getClientRects().length) return;
+    pendingFile = file;
+    fileOffer.hidden = !file;
+    fileName.textContent = file ? 'Ready to save ' + file.name : '';
+  }
+  function closeFileOffer() {
+    offerDownload();
+    panel.querySelector('iframe')?.focus({ preventScroll: true });
+  }
+  widget.append(fileOffer);
   const focus = button('Focus', () => focusWidget(instance, widget, focus, exit, heading));
   const exit = button('Return to dashboard', returnToView);
   focus.className = 'focus-widget';
@@ -299,7 +325,7 @@ function card(row, instance) {
         externalLinks: spec.externalLinks === true, presentation: thumbnail ? updatePresentation() : undefined,
         connect: () => instance.live.reconnect(row.id),
         change: output => instance.live.publish(row.id, output),
-        status: showStatus,
+        status: showStatus, offerDownload,
       });
       instance.frames.set(row.id, frame);
       panel.append(iframe);
@@ -311,7 +337,7 @@ function card(row, instance) {
   const retry = button('Retry widget', mount);
   retry.hidden = true;
   widget.append(retry, panel);
-  return { widget, heading, settings, mount, signature: owns(row), updatePresentation, unavailable };
+  return { widget, heading, settings, mount, signature: owns(row), updatePresentation, unavailable, offerDownload };
 }
 
 function dispose(instance) {
@@ -373,7 +399,10 @@ function draw() {
   }
   views.delete(key);
   views.set(key, instance);
-  for (const retained of views.values()) retained.root.hidden = retained !== instance;
+  for (const retained of views.values()) {
+    retained.root.hidden = retained !== instance;
+    if (retained.root.hidden) for (const card of retained.cards.values()) card.offerDownload();
+  }
   if (views.size > 2) {
     const oldest = views.keys().next().value;
     dispose(views.get(oldest));
