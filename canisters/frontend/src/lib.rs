@@ -19,7 +19,7 @@ fn headers() -> Vec<HeaderField> {
     let frames = if option_env!("NEXUS_LOCAL_FRAME").is_some() {
         "http://*.localhost:*"
     } else {
-        "https://*.icp.net"
+        option_env!("NEXUS_HOST_FRAME_ORIGINS").unwrap_or("https://*.icp.net")
     };
     let csp = format!(
         "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src {frames}; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
